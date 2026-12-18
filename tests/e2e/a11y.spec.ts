@@ -5,7 +5,10 @@ import { localePath } from './helpers'
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
-const pages = [{ name: 'pt', path: localePath('pt') }]
+const pages = [
+  { name: 'pt', path: localePath('pt') },
+  { name: 'en', path: localePath('en') },
+]
 const themes = ['light'] as const
 
 for (const { name, path } of pages) {
@@ -23,3 +26,16 @@ for (const { name, path } of pages) {
     })
   }
 }
+
+test('the root language page has no WCAG A/AA violations', async ({ page }) => {
+  // Serve the root page without its redirect so axe can inspect it.
+  await page.route('**/', async (route) => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(/location\.replace\([^)]*\)/, 'void 0')
+    await route.fulfill({ response, body })
+  })
+  await page.goto('/')
+  await expect(page.locator('h1')).toHaveText('WR Tecnologia')
+  const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+  expect(results.violations.map((v) => v.id)).toEqual([])
+})
