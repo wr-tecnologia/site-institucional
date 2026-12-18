@@ -9,14 +9,14 @@ import { expectNoHorizontalScroll, localePath } from './helpers'
 
 const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 const ORDER = [
-  'Kontik',
+  'Grupo Kontik',
   'Zupper',
   'Gráfica Elyon',
   'mr.print',
   'Ampliz',
   'Ticto',
   'CargoBR',
-  'Invisto',
+  'Grupo Invisto',
   'FineWolf',
 ]
 const dictionaries = { pt, en } as const
@@ -147,7 +147,7 @@ test.describe('client logo strip colour', () => {
       .evaluateAll((els) =>
         els.map((el) => /url\("?([^")]+)"?\)/.exec(getComputedStyle(el).maskImage)?.[1] ?? ''),
       )
-    expect(urls).toHaveLength(6)
+    expect(urls).toHaveLength(8)
     for (const url of urls) {
       const response = await request.get(url)
       expect(response.status(), url).toBe(200)
