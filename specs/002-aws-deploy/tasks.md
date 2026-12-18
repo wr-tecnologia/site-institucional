@@ -104,7 +104,7 @@ violations.
   Run it to update `serve.json`, and extend `tests/unit/infra-files.test.mjs` so it fails when
   `serve.json` differs from what the script would write. Commit:
   `feat(security): add response headers policy and mirror it locally`
-- [ ] T006 [US4] Write `tests/e2e/security-headers.spec.ts`:
+- [X] T006 [US4] Write `tests/e2e/security-headers.spec.ts`:
   - On `/`, `/pt/`, `/en/` and `/nope/`, collect `securitypolicyviolation` events with an init script,
     and expect none after the page settles. Violations reach the test through `page.exposeBinding`
     (the root page redirects at once, so an in-page array would be lost). The test also fails on

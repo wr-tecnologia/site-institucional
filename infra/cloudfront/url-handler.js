@@ -31,6 +31,7 @@ function redirect(location) {
   }
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by the CloudFront runtime
 function handler(event) {
   var request = event.request
   var uri = request.uri
