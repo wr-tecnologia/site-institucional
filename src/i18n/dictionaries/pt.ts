@@ -4,7 +4,7 @@ export const pt: Dictionary = {
   meta: {
     title: 'WR Tecnologia · Software sob medida para o seu negócio',
     description:
-      'Sistemas web e mobile sob o seu modelo de negócio, do levantamento ao deploy, com inteligência artificial onde faz diferença.',
+      'Sistemas e aplicativos sob medida para o seu negócio, do planejamento ao lançamento, com inteligência artificial onde faz diferença.',
     ogAlt: 'WR Tecnologia: software sob medida para o seu negócio.',
   },
   nav: {
@@ -29,19 +29,19 @@ export const pt: Dictionary = {
     headlineAccent: 'sob medida',
     headlinePost: ' para o seu negócio.',
     subtitle:
-      'A WR Tecnologia desenvolve sistemas web e mobile sob o seu modelo de negócio — do levantamento ao deploy, com inteligência artificial onde faz diferença.',
+      'A WR Tecnologia cria sistemas e aplicativos sob medida para o seu negócio — do planejamento ao lançamento, com inteligência artificial onde faz diferença.',
     ctaWhatsapp: 'WhatsApp',
     ctaEmail: 'Enviar e-mail',
     stats: [
-      { value: '6+', label: 'anos de experiência' },
-      { value: 'Full stack', label: 'web · mobile · IA' },
-      { value: 'Grande escala', label: 'sistemas de missão crítica' },
+      { value: '6+', label: 'anos de atuação no mercado' },
+      { value: 'Web e mobile', label: 'todas as plataformas, com IA' },
+      { value: 'Grande escala', label: 'sistemas que não podem parar' },
     ],
     visual: {
       dashboardTitle: 'Painel',
-      codeFile: 'app.ts',
-      codeStatus: 'testes passando',
-      liveChip: 'em produção',
+      codeFile: 'Seu sistema',
+      codeStatus: 'tudo certo',
+      liveChip: 'no ar',
     },
   },
   services: {
@@ -56,9 +56,9 @@ export const pt: Dictionary = {
       },
       {
         id: 'migration',
-        title: 'Migração & gestão',
+        title: 'Modernização & manutenção',
         description:
-          'Já tem um sistema? Assumimos a manutenção, modernizamos e migramos para uma stack estável e escalável.',
+          'Já tem um sistema? Assumimos a manutenção, modernizamos e levamos para uma base mais estável e pronta para crescer.',
       },
       {
         id: 'applied-ai',
@@ -68,9 +68,9 @@ export const pt: Dictionary = {
       },
       {
         id: 'full-stack',
-        title: 'Full stack de ponta a ponta',
+        title: 'Do começo ao fim',
         description:
-          'PHP, Laravel, React, React Native, WordPress e Docker. Do banco de dados à interface final.',
+          'Da ideia e do desenho das telas ao sistema no ar e à manutenção: uma única equipe cuida de tudo.',
       },
     ],
   },
@@ -100,9 +100,9 @@ export const pt: Dictionary = {
           soon: false,
         },
         {
-          title: 'Servidor MCP',
+          title: 'No seu assistente de IA',
           detail:
-            'Pergunte sobre as finanças da família direto do seu assistente de IA, como o Claude ou o ChatGPT.',
+            'Pergunte sobre as finanças da família direto do Claude ou do ChatGPT, pelo servidor MCP do Juntos.',
           soon: true,
         },
       ],
@@ -122,9 +122,9 @@ export const pt: Dictionary = {
   },
   about: {
     eyebrow: 'QUEM ESTÁ POR TRÁS',
-    role: 'Fundador & CEO · Desenvolvedor Full Stack',
-    bio1Pre: 'À frente da WR Tecnologia está Wesley Ribeiro — desenvolvedor fullstack de ',
-    bio1Post: ' anos, de João Pessoa (PB), formado em Ciência da Computação pela UFPB.',
+    role: 'Fundador & CEO · Desenvolvedor de software',
+    bio1Pre: 'À frente da WR Tecnologia está Wesley Ribeiro, ',
+    bio1Post: ' anos, natural de João Pessoa (PB) e formado em Ciência da Computação pela UFPB.',
     bio2: 'São mais de 6 anos atuando em times de alto desempenho, resolvendo problemas de grande escala e liderando equipes de desenvolvimento. É essa bagagem que a WR aplica em cada projeto sob medida.',
     photoAlt: 'Foto de Wesley Ribeiro',
   },
@@ -143,7 +143,7 @@ export const pt: Dictionary = {
   footer: {
     location: 'João Pessoa, PB · Brasil',
     description:
-      'Sistemas web, mobile e com IA, feitos sob medida para empresas do Brasil e dos Estados Unidos.',
+      'Sistemas, aplicativos e soluções com IA, feitos sob medida para empresas do Brasil e dos Estados Unidos.',
     navLabel: 'Rodapé',
     headings: { site: 'NAVEGAÇÃO', solutions: 'SOLUÇÕES', contact: 'CONTATO' },
     contactLink: 'Contato',

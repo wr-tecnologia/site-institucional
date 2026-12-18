@@ -60,7 +60,8 @@ test.describe('English page', () => {
   test('shows no Portuguese-only copy', async ({ page }) => {
     const englishStrings = new Set(stringLeaves(en))
     const portugueseOnly = stringLeaves(pt).filter(
-      (s) => !englishStrings.has(s) && s.trim().length > 3,
+      // 'Software ' (the PT headline start) is also an English word, as in "Software Developer".
+      (s) => !englishStrings.has(s) && s.trim().length > 3 && s !== pt.hero.headlinePre,
     )
     await page.goto(localePath('en'))
     const text = await page.locator('body').innerText()
