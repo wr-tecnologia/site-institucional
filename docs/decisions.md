@@ -514,3 +514,10 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 - **Alternativas:** "Todas as plataformas" e "Multiplataforma" como valor do número do meio (ficavam longos demais: quebravam no celular); "tudo funcionando" no cartão (estourava o cartão a 320 px).
 - **Consequência:** o id interno `full-stack` do serviço continua (ele escolhe o ícone); só o texto mudou.
 
+## 041 — Brilho do hero na largura da tela
+
+- **Contexto:** num monitor de ~2300 px, o brilho violeta no canto superior direito do hero terminava numa linha reta. Ele era o fundo da seção, que tem no máximo 1200 px de largura.
+- **Decisão:** a própria seção do hero passa a ocupar a largura toda e pinta o brilho; o conteúdo foi para um bloco interno que continua com 1200 px. O brilho fica preso ao mesmo ponto sobre a coluna (até 1200 px de tela ele é idêntico ao de antes) e cresce com a tela, com limite de 1600 × 900 px para não virar um borrão em 4K.
+- **Alternativas:** uma caixa por fora da seção (a revisão cega mostrou que quebrava a estrutura `main > section` usada nos testes e na navegação); deixar o brilho fixo e só esconder a borda (continuaria pequeno em tela grande).
+- **Consequência:** um teste a 2560 px, nos dois temas, compara a cor dos pixels dos dois lados da borda antiga e reprova se houver degrau; ele falha com o código antigo.
+
