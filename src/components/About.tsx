@@ -5,6 +5,7 @@ import type { Dictionary } from '@/i18n/types'
 import { ageOn } from '@/lib/age'
 
 import { FounderPlaceholder } from './FounderPlaceholder'
+import { LiveAge } from './LiveAge'
 
 export function About({ t }: { t: Dictionary }) {
   const { founder } = site
@@ -46,7 +47,7 @@ export function About({ t }: { t: Dictionary }) {
           <p className="font-display text-primary mt-2 text-base font-semibold">{t.about.role}</p>
           <p className="text-ink-2 mt-5 max-w-[560px] text-[17px] leading-[1.65]">
             {t.about.bio1Pre}
-            <span data-testid="founder-age">{age}</span>
+            <LiveAge birthDate={founder.birthDate} buildAge={age} />
             {t.about.bio1Post}
           </p>
           <p className="text-muted mt-4 max-w-[560px] text-[17px] leading-[1.65]">{t.about.bio2}</p>
