@@ -402,3 +402,15 @@
     transform: translateX(-50%);
   }
 }
+
+/* Hero glow (feature 011): painted by the full-width hero section so it never ends in a straight
+   line on screens wider than the 1200 px column. Up to 1200 px it matches the old glow exactly
+   (anchor 92 % across); wider, it stays over the column's right side (50 % + 504 px = 92 % of
+   1200 px) and grows with the screen, capped for 4K. */
+.hero-glow {
+  background-image: radial-gradient(
+    min(max(820px, 50vw), 1600px) min(max(460px, 28vw), 900px) at min(92%, calc(50% + 504px)) -12%,
+    rgb(124 92 252 / 0.14),
+    transparent 62%
+  );
+}
