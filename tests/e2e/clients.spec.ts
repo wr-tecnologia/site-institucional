@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 
+import { site } from '../../src/content/site'
 import { en } from '../../src/i18n/dictionaries/en'
 import { pt } from '../../src/i18n/dictionaries/pt'
 
@@ -201,4 +202,142 @@ test.describe('client logo strip without JavaScript', () => {
     }
     // axe needs JavaScript; this static layout is the reduced-motion one that a11y.spec audits.
   })
+})
+
+test.describe('bigger strip and hidden pause control (feature 007)', () => {
+  test.beforeEach(({}, info) =>
+    test.skip(info.project.name !== 'desktop', 'sets its own viewports'),
+  )
+
+  for (const { width, scale } of [
+    { width: 390, scale: 0.75 },
+    { width: 1280, scale: 1 },
+  ]) {
+    test(`logos use their display height at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(localePath('pt'))
+      const list = page.getByRole('list', { name: pt.clients.marquee.label })
+      for (const logo of site.clientLogos.filter((l) => l.logo)) {
+        const box = await list.getByRole('img', { name: logo.name }).boundingBox()
+        expect(box?.height, logo.name).toBeCloseTo(logo.displayHeight * scale, 0)
+        const ratio = logo.width / logo.height
+        expect((box?.width ?? 0) / (box?.height ?? 1), logo.name).toBeCloseTo(ratio, 1)
+      }
+    })
+  }
+
+  test('each copy is wider than the strip, so the loop has no gap', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(localePath('pt'))
+    const widths = await strip(page).evaluate((el) => ({
+      viewport: el.querySelector('.client-marquee__viewport')!.getBoundingClientRect().width,
+      copies: [...el.querySelectorAll('.client-marquee__list')].map(
+        (ul) => ul.getBoundingClientRect().width,
+      ),
+      track: el.querySelector('.client-marquee__track')!.getBoundingClientRect().width,
+    }))
+    expect(widths.copies).toHaveLength(2)
+    expect(widths.copies[0]).toBeCloseTo(widths.copies[1]!, 1)
+    expect(widths.track).toBeCloseTo(widths.copies[0]! * 2, 1)
+    expect(widths.copies[0]).toBeGreaterThan(widths.viewport)
+  })
+
+  for (const theme of ['light', 'dark'] as const) {
+    test(`the pause button appears only for keyboard focus and while paused (${theme})`, async ({
+      page,
+    }) => {
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'no-preference' })
+      await page.goto(localePath('pt'))
+      const button = strip(page).getByRole('button', { name: pt.clients.marquee.pause })
+      expect((await button.boundingBox())?.width).toBeLessThanOrEqual(2)
+
+      // Real Tab from the clients title: the pause button is the next stop.
+      await page.locator('#clients-title').evaluate((el) => {
+        ;(el as HTMLElement).tabIndex = -1
+        ;(el as HTMLElement).focus()
+      })
+      await page.keyboard.press('Tab')
+      await expect(button).toBeFocused()
+      // Motion is allowed, so focus scrolls smoothly: wait until the button settles on screen.
+      await expect.poll(async () => (await button.boundingBox())?.y ?? -1).toBeGreaterThan(0)
+      await expect
+        .poll(async () => {
+          const y1 = (await button.boundingBox())?.y
+          await page.waitForTimeout(100)
+          return y1 === (await button.boundingBox())?.y
+        })
+        .toBe(true)
+      const box = await button.boundingBox()
+      expect(box?.width).toBeGreaterThanOrEqual(44)
+      expect(box?.height).toBeGreaterThanOrEqual(44)
+      const header = await page.locator('body > header').boundingBox()
+      expect(box!.y).toBeGreaterThanOrEqual(header!.y + header!.height)
+      const onTop = await button.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)
+        return hit !== null && el.contains(hit)
+      })
+      expect(onTop).toBe(true)
+      const results = await new AxeBuilder({ page })
+        .include('#clients')
+        .withTags(WCAG_TAGS)
+        .analyze()
+      expect(results.violations.map((v) => v.id)).toEqual([])
+
+      await page.keyboard.press('Enter')
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      await page.keyboard.press('Tab')
+      await expect(button).not.toBeFocused()
+      expect((await button.boundingBox())?.width).toBeGreaterThanOrEqual(44)
+
+      await page.keyboard.press('Shift+Tab')
+      await expect(button).toBeFocused()
+      await page.keyboard.press('Enter')
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+      await page.keyboard.press('Tab')
+      expect((await button.boundingBox())?.width).toBeLessThanOrEqual(2)
+    })
+  }
+})
+
+test.describe('clients title keeps "WR" on its line (feature 007)', () => {
+  test.beforeEach(({}, info) =>
+    test.skip(info.project.name !== 'desktop', 'sets its own viewports'),
+  )
+
+  for (const locale of ['pt', 'en'] as const) {
+    for (const width of [768, 1024, 1280]) {
+      test(`fits on one line at ${width}px (${locale})`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto(localePath(locale))
+        const { height, lineHeight } = await page.locator('#clients-title').evaluate((el) => ({
+          height: el.getBoundingClientRect().height,
+          lineHeight: parseFloat(getComputedStyle(el).lineHeight),
+        }))
+        expect(height).toBeLessThanOrEqual(lineHeight * 1.3)
+      })
+    }
+
+    for (const width of [320, 390]) {
+      test(`"WR" never sits alone on a line at ${width}px (${locale})`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 })
+        await page.goto(localePath(locale))
+        const tops = await page.locator('#clients-title').evaluate((el) => {
+          const node = el.firstChild as Text
+          const text = node.data
+          const wr = text.lastIndexOf('WR')
+          const before = text.lastIndexOf(' ', wr - 2) + 1
+          const top = (start: number, end: number) => {
+            const range = document.createRange()
+            range.setStart(node, start)
+            range.setEnd(node, end)
+            return range.getBoundingClientRect().top
+          }
+          return { previousWord: top(before, wr - 1), wr: top(wr, wr + 2) }
+        })
+        expect(tops.wr).toBeCloseTo(tops.previousWord, 0)
+      })
+    }
+  }
 })
