@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+import { en } from '../../src/i18n/dictionaries/en'
+
 import { localePath } from './helpers'
 
 const visualBoxes = () => {
@@ -119,7 +121,7 @@ test.describe('hero visual', () => {
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto(localePath('en'))
       const { items } = await page.evaluate(visualBoxes)
-      const chip = items.find((item) => item.text.includes('live in production'))!
+      const chip = items.find((item) => item.text.trim() === en.hero.visual.liveChip)!
       const dashboard = items.find((item) => item.text.includes('Dashboard'))!
       const overlap =
         chip.left < dashboard.right &&

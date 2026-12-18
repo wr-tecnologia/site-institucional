@@ -4,7 +4,7 @@ export const en: Dictionary = {
   meta: {
     title: 'WR Tecnologia · Custom software for your business',
     description:
-      'Web and mobile systems built around your business model, from discovery to deploy, with AI embedded where it matters.',
+      'Custom systems and apps for your business, from planning to launch, with AI where it makes a difference.',
     ogAlt: 'WR Tecnologia: custom software for your business.',
   },
   nav: {
@@ -29,19 +29,19 @@ export const en: Dictionary = {
     headlineAccent: 'software',
     headlinePost: ' for your business.',
     subtitle:
-      'WR Tecnologia builds web and mobile systems around your business model — from discovery to deploy, with AI embedded where it matters.',
+      'WR Tecnologia builds custom systems and apps for your business — from planning to launch, with AI where it makes a difference.',
     ctaWhatsapp: 'WhatsApp',
     ctaEmail: 'Send e-mail',
     stats: [
-      { value: '6+', label: 'years of experience' },
-      { value: 'Full stack', label: 'web · mobile · AI' },
-      { value: 'Large scale', label: 'mission-critical systems' },
+      { value: '6+', label: 'years in the industry' },
+      { value: 'Web & mobile', label: 'every platform, with AI' },
+      { value: 'Large scale', label: "systems that can't go down" },
     ],
     visual: {
       dashboardTitle: 'Dashboard',
-      codeFile: 'app.ts',
-      codeStatus: 'tests passing',
-      liveChip: 'live in production',
+      codeFile: 'Your system',
+      codeStatus: 'all good',
+      liveChip: 'live',
     },
   },
   services: {
@@ -56,9 +56,9 @@ export const en: Dictionary = {
       },
       {
         id: 'migration',
-        title: 'Migration & maintenance',
+        title: 'Upgrades & maintenance',
         description:
-          'Already have a system? We take over maintenance, modernize it and migrate to a stable, scalable stack.',
+          'Already have a system? We take over its upkeep, modernize it and move it to a more stable base, ready to grow.',
       },
       {
         id: 'applied-ai',
@@ -68,9 +68,9 @@ export const en: Dictionary = {
       },
       {
         id: 'full-stack',
-        title: 'End-to-end full stack',
+        title: 'Start to finish',
         description:
-          'PHP, Laravel, React, React Native, WordPress and Docker. From the database to the final interface.',
+          'From the idea and screen design to launch and upkeep: one team takes care of it all.',
       },
     ],
   },
@@ -100,9 +100,9 @@ export const en: Dictionary = {
           soon: false,
         },
         {
-          title: 'MCP server',
+          title: 'In your AI assistant',
           detail:
-            'Ask about your family finances right from your AI assistant, like Claude or ChatGPT.',
+            'Ask about your family finances right from Claude or ChatGPT, through the Juntos MCP server.',
           soon: true,
         },
       ],
@@ -122,11 +122,10 @@ export const en: Dictionary = {
   },
   about: {
     eyebrow: 'THE TEAM BEHIND IT',
-    role: 'Founder & CEO · Full-Stack Developer',
-    bio1Pre: 'WR Tecnologia is led by Wesley Ribeiro — a ',
-    bio1Post:
-      '-year-old full-stack developer from João Pessoa, Brazil, with a Computer Science degree from UFPB.',
-    bio2: 'Over 6 years working in high-performance teams, solving large-scale problems and leading development squads. That experience is what WR brings to every custom project.',
+    role: 'Founder & CEO · Software Developer',
+    bio1Pre: 'WR Tecnologia is led by Wesley Ribeiro, ',
+    bio1Post: ', from João Pessoa, Brazil, with a Computer Science degree from UFPB.',
+    bio2: 'Over 6 years working in high-performance teams, solving large-scale problems and leading developers. That experience is what WR brings to every custom project.',
     photoAlt: 'Photo of Wesley Ribeiro',
   },
   clients: {
@@ -144,7 +143,7 @@ export const en: Dictionary = {
   footer: {
     location: 'João Pessoa, Brazil',
     description:
-      'Web, mobile and AI systems, custom-built for companies in Brazil and the United States.',
+      'Systems, apps and AI solutions, custom-built for companies in Brazil and the United States.',
     navLabel: 'Footer',
     headings: { site: 'NAVIGATION', solutions: 'SOLUTIONS', contact: 'CONTACT' },
     contactLink: 'Contact',
