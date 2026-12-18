@@ -11,7 +11,7 @@ There is no database. The "data" is typed content compiled into the static pages
 
 ## Dictionary (one per locale)
 
-`Dictionary` is the type of `pt.ts`; `en.ts` must `satisfies Dictionary`. A missing or extra key fails
+`Dictionary` is an explicit type in `src/i18n/types.ts`; `pt.ts` and `en.ts` are typed with it. A missing or extra key fails
 `npm run typecheck`.
 
 | Group | Keys |
@@ -26,7 +26,7 @@ There is no database. The "data" is typed content compiled into the static pages
 | `finalCta` | `title`, `subtitle`, `ctaWhatsapp` |
 | `footer` | `location` |
 | `whatsappGreeting` | pre-filled message |
-| `root` | `title`, `chooseLanguage`, `linkPt`, `linkEn` (root page; both dictionaries are shown) |
+| `root` | `chooseLanguage`, `link` (root page shows both dictionaries, each linking to its own locale) |
 | `notFound` | `title`, `message`, `homeLink` (404 page; both dictionaries are shown) |
 
 Rules:
