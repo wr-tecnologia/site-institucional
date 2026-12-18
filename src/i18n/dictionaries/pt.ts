@@ -10,6 +10,7 @@ export const pt: Dictionary = {
   nav: {
     ariaLabel: 'Principal',
     services: 'Serviços',
+    solutions: 'Soluções',
     about: 'Sobre',
     clients: 'Clientes',
     cta: 'Fale com a gente',
@@ -36,6 +37,12 @@ export const pt: Dictionary = {
       { value: 'Full stack', label: 'web · mobile · IA' },
       { value: 'Grande escala', label: 'sistemas de missão crítica' },
     ],
+    visual: {
+      dashboardTitle: 'Painel',
+      phoneLabel: 'Saldo do mês',
+      phoneValue: 'R$ 12.480',
+      aiChip: 'IA · categorizado',
+    },
   },
   services: {
     eyebrow: 'O QUE FAZEMOS',
@@ -66,6 +73,52 @@ export const pt: Dictionary = {
           'PHP, Laravel, React, React Native, WordPress e Docker. Do banco de dados à interface final.',
       },
     ],
+  },
+  solutions: {
+    eyebrow: 'NOSSAS SOLUÇÕES',
+    title: 'Também construímos produtos próprios',
+    support: 'Além dos projetos sob medida, a WR mantém produtos próprios. O primeiro é o Juntos.',
+    juntos: {
+      headline: 'As finanças da família, num lugar só.',
+      leadQuestion: 'Quanto vai sobrar no fim do mês?',
+      leadAnswer:
+        ' O Juntos reúne as contas, os cartões e os lançamentos de toda a família e responde antes de o mês acabar.',
+      highlights: [
+        {
+          title: 'Família no mesmo orçamento',
+          detail: 'Convide quem divide as contas: cada um lança, todos veem.',
+          soon: false,
+        },
+        {
+          title: 'Previsão de sobra',
+          detail: 'O saldo projetado mês a mês, para os próximos 12 meses.',
+          soon: false,
+        },
+        {
+          title: 'Categorização com IA',
+          detail: 'Descreva o gasto e a IA coloca na categoria certa.',
+          soon: false,
+        },
+        {
+          title: 'Servidor MCP',
+          detail:
+            'Pergunte sobre as finanças da família direto do seu assistente de IA, como o Claude ou o ChatGPT.',
+          soon: true,
+        },
+      ],
+      soon: 'em breve',
+      cta: 'Conhecer o Juntos',
+      note: 'Gratuito, na web. iOS e Android em breve.',
+    },
+    mock: {
+      balanceLabel: 'Sobra prevista em março',
+      balanceValue: 'R$ 1.240',
+      forecastLabel: 'Próximos meses',
+      expense: 'Padaria',
+      category: 'Alimentação',
+      ai: 'IA',
+      familyLabel: 'Família',
+    },
   },
   about: {
     eyebrow: 'QUEM ESTÁ POR TRÁS',

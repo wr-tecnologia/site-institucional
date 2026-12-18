@@ -13,7 +13,7 @@ test:unit and test:e2e green.
 
 ## Phase 1: Foundation
 
-- [ ] T001 Add tokens (`--color-juntos`, `--color-juntos-tile`, `--color-juntos-soft`,
+- [X] T001 Add tokens (`--color-juntos`, `--color-juntos-tile`, `--color-juntos-soft`,
   `--ease-out-soft`) to `src/app/globals.css` (light, both dark blocks, `@theme inline`), and the
   types for the new copy in `src/i18n/types.ts` with PT/EN text in both dictionaries (plan
   "Content"), plus `juntosUrl` in `src/content/site.ts`. No visible change yet.

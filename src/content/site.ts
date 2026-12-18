@@ -29,6 +29,8 @@ export type ClientGroup = {
 export type SiteConfig = {
   url: string
   domainLabel: string
+  /** WR's own product (section #solutions). */
+  juntosUrl: string
   contact: {
     whatsappNumber: string
     phoneDisplay: string
@@ -49,6 +51,7 @@ const brand = (name: string): Brand => ({ name, logo: null, logoTile: null })
 export const site: SiteConfig = {
   url: 'https://wrtecnologia.app',
   domainLabel: 'wrtecnologia.app',
+  juntosUrl: 'https://juntos.wrtecnologia.app',
   contact: {
     whatsappNumber: '5583991784922',
     phoneDisplay: '+55 83 99178-4922',

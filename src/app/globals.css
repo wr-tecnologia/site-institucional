@@ -28,6 +28,9 @@
   --color-on-action: #ffffff;
   --color-tile-dark: #0a0a0a;
   --color-tile-light: #f2f0fa;
+  --color-juntos: #0b6e55;
+  --color-juntos-tile: #16a075;
+  --color-juntos-soft: rgb(14 138 107 / 0.14);
   --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.32);
 }
 
@@ -50,6 +53,8 @@
   --color-focus: #a58dff;
   --color-success: #34d399;
   --color-tile-light: #f4f2ff;
+  --color-juntos: #34c79a;
+  --color-juntos-soft: rgb(52 199 154 / 0.14);
   --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
 }
 
@@ -74,6 +79,8 @@
     --color-focus: #a58dff;
     --color-success: #34d399;
     --color-tile-light: #f4f2ff;
+    --color-juntos: #34c79a;
+    --color-juntos-soft: rgb(52 199 154 / 0.14);
     --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
   }
 }
@@ -98,6 +105,10 @@
   --color-on-action: var(--color-on-action);
   --color-tile-dark: var(--color-tile-dark);
   --color-tile-light: var(--color-tile-light);
+  --color-juntos: var(--color-juntos);
+  --color-juntos-tile: var(--color-juntos-tile);
+  --color-juntos-soft: var(--color-juntos-soft);
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
