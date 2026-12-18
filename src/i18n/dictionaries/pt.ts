@@ -140,7 +140,15 @@ export const pt: Dictionary = {
     subtitle: 'Conte o desafio do seu negócio — a WR responde rápido.',
     ctaWhatsapp: 'Chamar no WhatsApp',
   },
-  footer: { location: 'João Pessoa, PB · Brasil' },
+  footer: {
+    location: 'João Pessoa, PB · Brasil',
+    description:
+      'Sistemas web, mobile e com IA, feitos sob medida para empresas do Brasil e dos Estados Unidos.',
+    navLabel: 'Rodapé',
+    headings: { site: 'NAVEGAÇÃO', solutions: 'SOLUÇÕES', contact: 'CONTATO' },
+    contactLink: 'Contato',
+    privacy: 'Este site não usa cookies.',
+  },
   whatsappGreeting: 'Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto.',
   root: { chooseLanguage: 'Escolha o idioma:', link: 'Ver o site em português' },
   notFound: {

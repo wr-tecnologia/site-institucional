@@ -141,7 +141,15 @@ export const en: Dictionary = {
     subtitle: 'Tell us your business challenge — WR replies fast.',
     ctaWhatsapp: 'Message on WhatsApp',
   },
-  footer: { location: 'João Pessoa, Brazil' },
+  footer: {
+    location: 'João Pessoa, Brazil',
+    description:
+      'Web, mobile and AI systems, custom-built for companies in Brazil and the United States.',
+    navLabel: 'Footer',
+    headings: { site: 'NAVIGATION', solutions: 'SOLUTIONS', contact: 'CONTACT' },
+    contactLink: 'Contact',
+    privacy: 'This site uses no cookies.',
+  },
   whatsappGreeting: "Hi! I found WR Tecnologia's website and would like to talk about a project.",
   root: { chooseLanguage: 'Choose your language:', link: 'View the site in English' },
   notFound: {
