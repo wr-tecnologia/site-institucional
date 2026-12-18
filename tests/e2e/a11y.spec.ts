@@ -9,7 +9,7 @@ const pages = [
   { name: 'pt', path: localePath('pt') },
   { name: 'en', path: localePath('en') },
 ]
-const themes = ['light'] as const
+const themes = ['light', 'dark'] as const
 
 for (const { name, path } of pages) {
   for (const theme of themes) {
