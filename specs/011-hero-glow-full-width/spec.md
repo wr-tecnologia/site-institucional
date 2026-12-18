@@ -18,11 +18,12 @@
 
 ## Requirements *(mandatory)*
 
-- **FR-001**: The glow is painted by a full-width layer behind the hero, not by the 1200 px section.
-- **FR-002**: Size: `max(820px, 50vw)` × `max(460px, 28vw)`; anchor x: `min(92%, 50% + 540px)`; colour and fade stop unchanged (violet at 14 % opacity, transparent at 62 %). Same in both themes (unchanged).
+- **FR-001**: The hero `<section>` itself spans the full width and paints the glow; its content moves into an inner `<div>` that keeps the 1200 px column, padding and grid (no extra wrapper, so `main > section` and the landmarks are unchanged).
+- **FR-002**: Size: `min(max(820px, 50vw), 1600px)` × `min(max(460px, 28vw), 900px)` (capped for 4K); anchor x: `min(92%, 50% + 504px)` (504 = 92 % of 1200 − 600, so up to 1200 px it is pixel-identical to before); colour and fade stop unchanged (violet at 14 % opacity, transparent at 62 %). Same in both themes (unchanged).
 - **FR-003**: No layout change: the section keeps its width, padding and grid.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: At 2560 px the glow layer spans the full viewport width, the section paints no background, and a test checks both.
+- **SC-001**: At 2560 px, in both themes, the hero section spans `documentElement.clientWidth` and the screen colour just left and right of the old column edge (x = W/2 + 600) differs by at most 3 per channel, while it is tinted compared with the far left. The test fails on the old markup.
+- Note: at 2560 px the fade still shows faintly at the screen's right edge; that is the screen edge, not a cut.
 - **SC-002**: Existing hero tests, axe and Lighthouse unchanged.
