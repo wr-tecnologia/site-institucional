@@ -25,6 +25,8 @@ There is no database. The "data" is typed content compiled into the static pages
 | `finalCta` | `title`, `subtitle`, `ctaWhatsapp` |
 | `footer` | `location` |
 | `whatsappGreeting` | pre-filled message |
+| `root` | `title`, `chooseLanguage`, `linkPt`, `linkEn` (root page; both dictionaries are shown) |
+| `notFound` | `title`, `message`, `homeLink` (404 page; both dictionaries are shown) |
 
 Rules:
 - Copy comes from `brand/prototipo-site.html` with the spec's FR-002 changes.
