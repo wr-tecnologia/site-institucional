@@ -83,7 +83,14 @@ export type Dictionary = {
     countryUs: { short: string; full: string }
   }
   finalCta: { title: string; subtitle: string; ctaWhatsapp: string }
-  footer: { location: string }
+  footer: {
+    location: string
+    description: string
+    navLabel: string
+    headings: { site: string; solutions: string; contact: string }
+    contactLink: string
+    privacy: string
+  }
   whatsappGreeting: string
   root: { chooseLanguage: string; link: string }
   notFound: { title: string; message: string; homeLink: string }

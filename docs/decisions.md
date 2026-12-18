@@ -478,3 +478,14 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 - **Consequência:**
   - **Concessão em acessibilidade (WCAG 2.2.2):** quem usa teclado ou leitor de tela consegue parar a faixa, e quem pede "reduzir movimento" no sistema a vê parada. Quem usa celular sem tecnologia assistiva não tem um botão visível para pausar. Foi uma escolha consciente do dono do site.
   - **Troca de idioma em monitor alto (1920×1200):** sem os cards, a página chega ao fim antes de Clientes alcançar o topo. Nesse caso a troca de idioma leva para Contato, pela regra "no fim da página vale a última seção". O teste passou a esperar isso. O rodapé maior da feature 008 deve devolver a altura.
+
+## 038 — Rodapé em colunas
+
+- **Contexto:** o Wesley pediu um rodapé inspirado no do orddum.com (coluna da marca com uma frase, colunas de links com títulos pequenos, linha divisória, linha final com o copyright). Usei só a estrutura; textos e visual são da WR.
+- **Decisão:**
+  - **Colunas:** WR (logo e uma frase sobre a empresa), Navegação (Serviços, Soluções, Sobre, Clientes, Contato), Soluções (Juntos, abre em nova aba) e Contato (WhatsApp com o número, e-mail e a cidade). A cidade aparece uma vez só, na coluna Contato.
+  - **Layout:** quatro colunas numa linha a partir de 1024 px; entre 768 e 1023 px a marca ocupa a linha de cima e as três colunas ficam lado a lado embaixo; no celular, Navegação e Soluções dividem uma linha e Contato vem depois.
+  - **Acessibilidade:** Navegação e Soluções ficam num `nav` chamado "Rodapé" (diferente do "Principal" do cabeçalho), feito como item normal da grade (sem `display: contents`, que já fez o Safari perder o papel de landmark). Os títulos das colunas são `h2`, os links têm no mínimo 24 px de altura (WCAG 2.5.8) e os que abrem em nova aba avisam isso ao leitor de tela.
+  - **Linha final:** "© ano WR Tecnologia" e "Este site não usa cookies. · wrtecnologia.app". Troquei "sem rastreamento" por "não usa cookies" porque é isso que os testes garantem (nenhum cookie e nenhuma chamada a terceiros); "rastreamento" é uma promessa mais ampla.
+- **Alternativas:** manter o rodapé de uma linha (o Wesley pediu mais conteúdo); repetir a frase do hero na descrição (quebrava um teste e repetia texto).
+- **Consequência:** o teste do menu do celular que falhava às vezes ("fecha ao crescer a janela") foi corrigido nesta feature: ele voltava a janela antes de o menu fechar, e sob carga o evento chegava atrasado. Agora ele espera o menu fechar na largura de desktop, encontrando o botão pelo menu que ele controla (o nome muda para "Fechar menu" com o menu aberto, e a 1100 px o botão fica escondido). A primeira tentativa procurava o botão pelo nome e falhava sempre; a revisão cega do PR pegou.
