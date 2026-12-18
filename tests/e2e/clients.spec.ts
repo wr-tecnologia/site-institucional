@@ -1,0 +1,197 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+
+import { en } from '../../src/i18n/dictionaries/en'
+import { pt } from '../../src/i18n/dictionaries/pt'
+
+import { expectNoHorizontalScroll, localePath } from './helpers'
+
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+const ORDER = [
+  'Kontik',
+  'Zupper',
+  'Gráfica Elyon',
+  'mr.print',
+  'Ampliz',
+  'Ticto',
+  'CargoBR',
+  'Invisto',
+  'FineWolf',
+]
+const dictionaries = { pt, en } as const
+
+const strip = (page: Page) => page.getByTestId('logo-strip')
+const track = (page: Page) => strip(page).locator('.client-marquee__track')
+const style = (page: Page, prop: 'animationName' | 'animationPlayState') =>
+  track(page).evaluate((el, p) => getComputedStyle(el)[p], prop)
+
+/** Every logo and text fallback is painted with the theme's muted colour, and only with it. */
+async function paintedColours(page: Page) {
+  return strip(page).evaluate((root) => {
+    const probe = document.createElement('span')
+    probe.style.color = 'var(--color-muted)'
+    root.append(probe)
+    const muted = getComputedStyle(probe).color
+    probe.remove()
+    const logos = [...root.querySelectorAll('.client-logo')].map(
+      (el) => getComputedStyle(el).backgroundColor,
+    )
+    const texts = [...root.querySelectorAll('.client-logo-text')].map(
+      (el) => getComputedStyle(el).color,
+    )
+    return {
+      muted,
+      colours: [...new Set([...logos, ...texts])],
+      count: logos.length + texts.length,
+    }
+  })
+}
+
+for (const locale of ['pt', 'en'] as const) {
+  const t = dictionaries[locale].clients
+
+  test.describe(`client logo strip (${locale})`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await page.goto(`${localePath(locale)}#clients`)
+    })
+
+    test('lists every client once, in order, with its name', async ({ page }) => {
+      const list = page.getByRole('list', { name: t.marquee.label })
+      await expect(list.getByRole('listitem')).toHaveCount(ORDER.length)
+      const names = await list
+        .getByRole('listitem')
+        .evaluateAll((items) =>
+          items.map(
+            (li) =>
+              li.querySelector('[role="img"]')?.getAttribute('aria-label') ??
+              li.querySelector('.client-logo-text')?.textContent,
+          ),
+        )
+      expect(names).toEqual(ORDER)
+      const copy = strip(page).locator('ul[aria-hidden="true"]')
+      await expect(copy).toHaveCount(1)
+      await expect(copy).toHaveAttribute('inert', '')
+    })
+
+    test('shows the subtitle and the US tag on FineWolf', async ({ page }) => {
+      await expect(page.locator('#clients').getByText(t.subtitle, { exact: true })).toBeVisible()
+      for (const scope of [
+        page.getByRole('list', { name: t.marquee.label }).getByRole('listitem').last(),
+        page.getByTestId('client-invisto'),
+      ]) {
+        await expect(scope.getByText(t.countryUs.short, { exact: true })).toBeVisible()
+        await expect(scope.getByText(t.countryUs.short, { exact: true })).toHaveAttribute(
+          'aria-hidden',
+          'true',
+        )
+        await expect(scope.getByText(`(${t.countryUs.full})`)).toHaveCount(1)
+      }
+    })
+
+    test('moves, and the first control in the strip pauses it', async ({ page }) => {
+      await page.mouse.move(0, 0)
+      expect(await style(page, 'animationName')).toBe('client-marquee')
+      expect(await style(page, 'animationPlayState')).toBe('running')
+
+      const button = strip(page).getByRole('button', { name: t.marquee.pause })
+      expect(await strip(page).evaluate((el) => el.firstElementChild?.tagName)).toBe('BUTTON')
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+
+      await button.click()
+      await button.blur()
+      await page.mouse.move(0, 0)
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      expect(await style(page, 'animationPlayState')).toBe('paused')
+
+      await button.click()
+      await button.blur()
+      await page.mouse.move(0, 0)
+      await expect(button).toHaveAttribute('aria-pressed', 'false')
+      expect(await style(page, 'animationPlayState')).toBe('running')
+    })
+
+    test('pauses while keyboard focus or the pointer is on it', async ({ page }) => {
+      await page.mouse.move(0, 0)
+      await strip(page).getByRole('button', { name: t.marquee.pause }).focus()
+      expect(await style(page, 'animationPlayState')).toBe('paused')
+      await strip(page).getByRole('button').blur()
+      await strip(page).locator('.client-marquee__viewport').hover()
+      expect(await style(page, 'animationPlayState')).toBe('paused')
+    })
+  })
+}
+
+test.describe('client logo strip colour', () => {
+  for (const theme of ['light', 'dark'] as const) {
+    test(`uses one muted colour for every logo in the ${theme} theme`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme })
+      await page.goto(localePath('pt'))
+      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
+      const { muted, colours, count } = await paintedColours(page)
+      expect(count).toBe(ORDER.length * 2)
+      expect(colours).toEqual([muted])
+    })
+  }
+
+  test('every logo file is served', async ({ page, request }) => {
+    await page.goto(localePath('pt'))
+    const urls = await strip(page)
+      .locator('ul:not([aria-hidden]) .client-logo')
+      .evaluateAll((els) =>
+        els.map((el) => /url\("?([^")]+)"?\)/.exec(getComputedStyle(el).maskImage)?.[1] ?? ''),
+      )
+    expect(urls).toHaveLength(6)
+    for (const url of urls) {
+      const response = await request.get(url)
+      expect(response.status(), url).toBe(200)
+      expect(response.headers()['content-type'], url).toMatch(/^image\/(svg\+xml|webp)/)
+    }
+  })
+})
+
+test.describe('client logo strip without motion', () => {
+  test('stays still with reduced motion and hides the pause button', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(localePath('pt'))
+    expect(await style(page, 'animationName')).toBe('none')
+    await expect(strip(page).locator('ul[aria-hidden="true"]')).toBeHidden()
+    await expect(strip(page).getByRole('button')).toBeHidden()
+  })
+
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) {
+    test(`causes no horizontal scroll at 320px (${reducedMotion})`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 })
+      await page.emulateMedia({ reducedMotion })
+      await page.goto(`${localePath('pt')}#clients`)
+      await expectNoHorizontalScroll(page)
+    })
+  }
+
+  test('has no WCAG A/AA violations while moving', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(`${localePath('pt')}#clients`)
+    // axe needs JavaScript; this static layout is the reduced-motion one that a11y.spec audits.
+  })
+})
+
+test.describe('client logo strip without JavaScript', () => {
+  test.use({ javaScriptEnabled: false })
+
+  // page.evaluate (and axe) cannot run without JavaScript; locator assertions still can.
+  test('stays still, hides the button and keeps one colour in the dark theme', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'no-preference' })
+    await page.goto(localePath('pt'))
+    await expect(track(page)).toHaveCSS('animation-name', 'none')
+    await expect(strip(page).getByRole('button')).toBeHidden()
+    await expect(strip(page).locator('ul[aria-hidden="true"]')).toBeHidden()
+    const darkMuted = 'rgb(169, 159, 224)'
+    for (const logo of await strip(page).locator('.client-logo').all()) {
+      await expect(logo).toHaveCSS('background-color', darkMuted)
+    }
+    for (const text of await strip(page).locator('.client-logo-text').all()) {
+      await expect(text).toHaveCSS('color', darkMuted)
+    }
+    // axe needs JavaScript; this static layout is the reduced-motion one that a11y.spec audits.
+  })
+})

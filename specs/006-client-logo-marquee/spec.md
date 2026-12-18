@@ -80,7 +80,7 @@ A visitor who finds motion distracting can stop it, and visitors who asked their
 ## Success Criteria *(mandatory)*
 
 - **SC-001**: axe reports no WCAG 2.2 AA violations on /pt/ and /en/ in both themes.
-- **SC-001b**: axe also reports no violations on #clients with motion allowed, and with JavaScript off in dark mode.
+- **SC-001b**: axe also reports no violations on #clients with motion allowed. The no-JS static layout is the same as the reduced-motion one audited by SC-001 in both themes (axe cannot run without JavaScript); its colours are asserted directly.
 - **SC-002**: Lighthouse mobile stays ≥ 95 in every category (its CLS audit covers the strip).
 - **SC-003**: No horizontal page scroll at 320, 768, 1024 and 1280 px, with motion allowed and with reduced motion.
 - **SC-004**: Automated tests cover US1–US3 (names exposed once, single painted colour per theme incl. no-JS dark, pause/resume, focus pause, reduced motion and no-JS static, US tag, subtitle), plus a unit test enforcing FR-004 (size and SVG safety).
