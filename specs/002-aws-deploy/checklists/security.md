@@ -36,4 +36,4 @@ implemented.
 
 ## Notes
 
-- All items passed on the first evaluation. No spec change was needed.
+- CHK016 and CHK017 were added after the blind design review. They are closed by the FR-021 wording, research R3/R4 and the runbook step 9.

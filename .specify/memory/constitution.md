@@ -88,8 +88,8 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every locale page ships canonical URL, `hreflang` alternates and Open Graph image; the build
   produces `sitemap.xml`, `robots.txt` and a 404 page. URLs use a trailing slash (`/pt/`).
 - CloudFront serves security headers through a response headers policy (HSTS, CSP, X-Content-Type-
-  Options, Referrer-Policy, frame protection). A CloudFront Function only rewrites directory URLs
-  to `index.html`; it holds no business logic.
+  Options, Referrer-Policy, frame protection). A CloudFront Function only normalizes URLs (folder
+  index, trailing slash, canonical host); it holds no business logic.
 - No Docker: there is no server to package (recorded in `docs/decisions.md`).
 - The agent MUST NOT create or change AWS resources, DNS records, secrets or real `.env` files.
   Infrastructure changes are documented for the maintainer to apply.
@@ -122,4 +122,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-18
+**Version**: 1.0.1 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-18
