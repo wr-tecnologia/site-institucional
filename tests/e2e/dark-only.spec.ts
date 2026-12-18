@@ -7,7 +7,7 @@ import { localePath } from './helpers'
 
 // Feature 012: one dark theme for everyone, whatever the device setting, with or without JS.
 const DARK_BG = 'rgb(10, 8, 22)'
-const toggleName = /tema|theme/i
+const toggleName = /\b(tema|theme)\b/i
 
 async function expectDark(page: Page) {
   await expect(page.locator('body')).toHaveCSS('background-color', DARK_BG)
@@ -61,10 +61,24 @@ test.describe('dark theme only', () => {
     expect(classes).not.toMatch(/\bno-js\b/)
   })
 
-  test('declares the dark theme colour for the browser UI', async ({ page }) => {
-    await page.goto(localePath('pt'))
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0a0816')
-    await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark')
+  test('every root layout declares the dark theme colour for the browser UI', async ({
+    browser,
+  }) => {
+    // No JavaScript, so "/" shows its own page instead of redirecting.
+    const context = await browser.newContext({ javaScriptEnabled: false })
+    const page = await context.newPage()
+    for (const path of [localePath('pt'), localePath('en'), '/', '/does-not-exist/']) {
+      await page.goto(path)
+      await expect(page.locator('meta[name="theme-color"]'), path).toHaveAttribute(
+        'content',
+        '#0a0816',
+      )
+      await expect(page.locator('meta[name="color-scheme"]'), path).toHaveAttribute(
+        'content',
+        'dark',
+      )
+    }
+    await context.close()
   })
 
   test('no theme labels remain in the dictionaries', () => {

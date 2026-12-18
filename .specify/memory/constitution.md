@@ -4,7 +4,8 @@ Sync Impact Report — 2.0.0 (feature 012)
 - Updated: II (theme no longer computed at visit time), III (contrast and axe for one theme),
   VI (smoke tests cover the single dark theme instead of the toggle).
 - MAJOR because a MUST was redefined and a required smoke test removed.
-- Templates and docs: README, .github/pull_request_template.md, docs/decisions.md (042).
+- Templates (`.specify/templates/*`): checked, no theme references, no change.
+- Docs: README, .github/pull_request_template.md, docs/decisions.md (042).
 -->
 # WR Tecnologia Institutional Site Constitution
 
