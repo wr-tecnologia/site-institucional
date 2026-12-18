@@ -46,7 +46,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
   `scripts/prepare-founder-photo.mjs` (plan "Founder photo"; npm script `photo:founder`) and generate
   `public/founder/wesley.webp` from `~/Downloads/perfil_2.jpg` (expected 674×780).
   Commit: `chore(about): add the founder photo and the script that prepares it`
-- [ ] T003 [US2] Set `founder.photo`, remove `githubUrl`, `githubLabel` and `techTags` from
+- [X] T003 [US2] Set `founder.photo`, remove `githubUrl`, `githubLabel` and `techTags` from
   `src/content/site.ts` (type and data) and remove the tag list and GitHub paragraph from
   `src/components/About.tsx`. Update `tests/e2e/about.spec.ts`:
   - replace "role and tags" with "role, no tags": the role is visible, `#about` has no list items and

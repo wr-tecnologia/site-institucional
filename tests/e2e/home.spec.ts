@@ -58,14 +58,7 @@ test.describe('home page (pt)', () => {
     await expect(about.getByText('Fundador & CEO · Desenvolvedor Full Stack')).toBeVisible()
     await expect(about.getByText('João Pessoa (PB)', { exact: false })).toBeVisible()
     await expect(about.getByText('São mais de 6 anos', { exact: false })).toBeVisible()
-    await expect(about.locator('li')).toHaveText([
-      'PHP',
-      'Laravel',
-      'React',
-      'React Native',
-      'WordPress',
-      'Docker',
-    ])
+    await expect(about.getByRole('img', { name: 'Foto de Wesley Ribeiro' })).toBeVisible()
   })
 
   test('shows the five client groups with their brands', async ({ page }) => {

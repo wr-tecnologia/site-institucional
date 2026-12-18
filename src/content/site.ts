@@ -38,9 +38,6 @@ export type SiteConfig = {
     name: string
     /** ISO date (YYYY-MM-DD). */
     birthDate: string
-    githubUrl: string
-    githubLabel: string
-    techTags: string[]
     /** Path under /public, e.g. '/founder/wesley.webp'. null → branded placeholder. */
     photo: string | null
   }
@@ -61,10 +58,7 @@ export const site: SiteConfig = {
   founder: {
     name: 'Wesley Ribeiro',
     birthDate: '1997-07-28',
-    githubUrl: 'https://github.com/wesley-rfa',
-    githubLabel: 'github.com/wesley-rfa',
-    techTags: ['PHP', 'Laravel', 'React', 'React Native', 'WordPress', 'Docker'],
-    photo: null,
+    photo: '/founder/wesley.webp',
   },
   clientGroups: [
     {
