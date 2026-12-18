@@ -9,3 +9,5 @@ Decisões de produto que dependem do Wesley.
 - [ ] **Textos novos** que não existem no protótipo (títulos e descrições para busca, página 404, links sem JavaScript): escritos no mesmo tom do protótipo. Revisar quando o site estiver no ar.
 - [ ] **Cargo x bio:** o cargo "Fundador & CEO · Desenvolvedor Full Stack" repete "desenvolvedor fullstack" do primeiro parágrafo do Sobre. Manter os dois ou tirar "Desenvolvedor Full Stack" do cargo? A grafia no site fica padronizada como "Full Stack" (PT) e "Full-Stack" (EN).
 - [ ] **Imagem de compartilhamento (OG):** fundo escuro com o título do hero e o domínio. Trocar se preferir outra arte (ver `npm run og`).
+- [ ] **CSP com `'unsafe-inline'`** (clarificação da spec 002): o build estático tem scripts inline que mudam a cada build, então a política de segurança libera scripts inline do próprio site. Dá para endurecer depois com hashes, se valer o esforço.
+- [ ] **Conta AWS:** a criação dos recursos segue `docs/deploy.md` e fica com o Wesley (região `us-east-1`, todos os pontos de presença da CDN). Custo esperado: menos de US$ 2/mês.

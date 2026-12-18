@@ -277,3 +277,104 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** desligar as regras de lint (perderia o aviso para os próximos casos).
 
 **Consequência:** nenhuma mudança visível para o visitante.
+
+---
+
+## 023 — Deploy como um job dentro do CI, publicando o build testado
+
+**Contexto:** o site só pode ir ao ar depois de passar em lint, tipos, testes e Lighthouse, e o que vai ao ar tem que ser exatamente o que foi testado.
+
+**Decisão:** o `ci.yml` ganhou o job `deploy`, que depende de `checks` e `lighthouse` e só roda na `main` (push ou execução manual). O job `checks` guarda o `out/` como artefato, e o `deploy` baixa esse mesmo artefato, sem fazer outro build. Enquanto as variáveis da AWS não existem, o deploy mostra um aviso e termina verde.
+
+**Alternativas:** um workflow separado disparado por `workflow_run` (mais difícil de seguir, e roda o arquivo da branch padrão); fazer o build de novo no deploy (o publicado não seria o testado).
+
+**Consequência:** um único workflow para ler. O PR que trouxe o deploy pôde ser mergeado antes de a AWS existir.
+
+---
+
+## 024 — Na `main`, uma execução nova espera a anterior em vez de cancelar
+
+**Contexto:** o CI cancelava execuções antigas da mesma branch. Na `main`, isso poderia interromper um upload no meio e deixar o bucket pela metade.
+
+**Decisão:** o cancelamento automático vale só para PRs. Na `main` as execuções fazem fila, e o deploy tem o próprio grupo `deploy-production`, que nunca cancela. Se chegarem três merges seguidos, o do meio é descartado e o último vence (o que inclui rollbacks manuais).
+
+**Alternativas:** manter o cancelamento (risco de site quebrado).
+
+**Consequência:** um merge logo depois de outro demora um pouco mais para ir ao ar, porque espera o anterior.
+
+---
+
+## 025 — Login na AWS por OIDC, preso ao ambiente `production` e à branch `main`
+
+**Contexto:** guardar uma chave da AWS no GitHub é o jeito mais comum de vazar acesso.
+
+**Decisão:** o GitHub prova a identidade a cada execução (OIDC) e recebe uma credencial de uma hora. A role `wr-site-deploy` só aceita o `sub` `repo:wr-tecnologia/site-institucional:environment:production`. O ambiente `production` só aceita a branch `main` (regra configurada no GitHub, passo 9 do `docs/deploy.md`). A role só pode listar, ler, gravar e apagar arquivos daquele bucket e invalidar aquela distribuição.
+
+**Alternativas:** chave de acesso nos secrets (proibida pela spec); confiar na branch (`ref:refs/heads/main`) em vez do ambiente (não cobriria a execução manual e perderia o histórico de deploys do ambiente).
+
+**Consequência:** sem a regra de branch no ambiente, um workflow em outra branch poderia pedir o ambiente e ganhar acesso. Por isso o runbook marca o passo como obrigatório.
+
+---
+
+## 026 — Upload em três categorias, com apagamento só no fim
+
+**Contexto:** arquivos com hash no nome (`_next/static`) nunca mudam e podem ficar em cache por um ano; as páginas mudam a cada deploy e precisam ser revalidadas sempre.
+
+**Decisão:** `.github/scripts/sync-site.sh` sincroniza três categorias, cada uma com seu `Cache-Control`:
+- estáticos com hash: 1 ano, `immutable`;
+- outros arquivos (imagens, ícones): 1 dia;
+- páginas, `.txt`, sitemap e robots: `max-age=0, must-revalidate`.
+
+A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, depois páginas); depois a CDN é invalidada com um único `/*` (conta como 1 caminho); só então os arquivos que saíram do build são apagados. As cópias `404/` e `_not-found/` que o Next gera não são publicadas (e o `postbuild` já as remove), para `/404/` não responder 200.
+
+**Alternativas:** um `sync --delete` único (cache errado para metade dos arquivos e risco de uma página nova apontar para arquivo ainda não enviado); actions de terceiros para deploy (mais código de terceiros com acesso à AWS).
+
+**Consequência:** uma página aberta durante o deploy continua funcionando, e o visitante vê a versão nova na próxima visita.
+
+---
+
+## 027 — CSP com `'unsafe-inline'` para scripts e estilos
+
+**Contexto:** a política de segurança de conteúdo (CSP) diz ao navegador de onde pode vir código. O build estático do Next coloca uns 17 scripts inline em cada página, e o conteúdo deles muda a cada build. Um header global da CDN não consegue listar hashes que mudam por página e por build.
+
+**Decisão:** liberar scripts e estilos inline **do próprio site**, e mais nada externo (`default-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`, `form-action 'none'`, `base-uri 'self'`). O site não carrega código de terceiros nem recebe dados do visitante, o que mantém o risco baixo. Os testes rodam com os mesmos headers e falham se o navegador bloquear qualquer coisa.
+
+**Alternativas:** CSP por página com hashes num `<meta>` gerado depois do build (não suporta `frame-ancestors` e adiciona um passo de build; possível melhoria futura); sem CSP (perde proteção e nota em scanners).
+
+**Consequência:** nota A (não A+) no securityheaders.com. Está registrado em `docs/open-questions.md` para revisar se valer o esforço.
+
+---
+
+## 028 — CloudFront Function só normaliza URLs (constituição 1.0.1)
+
+**Contexto:** o S3 privado não entende `/pt/` como `/pt/index.html`. A constituição dizia que a função "só reescreve URLs de pasta para index.html", mas o site também precisa adicionar a barra final e mandar `www` para o domínio principal.
+
+**Decisão:** a função `infra/cloudfront/url-handler.js` faz três coisas: `www` → domínio sem `www` (301), `/pt/` → `/pt/index.html`, e `/pt` → `/pt/` (301), mantendo a query string. A constituição passou para a versão 1.0.1, com o texto "só normaliza URLs (índice de pasta, barra final, domínio canônico)". O código tem testes unitários com `node --test`.
+
+**Alternativas:** Lambda@Edge (mais caro e pesado); redirecionar `www` por uma regra do Cloudflare (exigiria ligar o proxy, a nuvem laranja).
+
+**Consequência:** nenhuma lógica de idioma na CDN; a escolha de idioma continua no navegador (decisão 011).
+
+---
+
+## 029 — Bucket com versionamento e só 404 mapeado para a página de erro
+
+**Contexto:** um arquivo apagado por engano não tem volta sem versionamento. E, com OAC, o S3 responde 403 para arquivo inexistente se o CloudFront não puder listar o bucket.
+
+**Decisão:** versionamento ligado, com versões antigas apagadas depois de 30 dias (`infra/s3/lifecycle.json`). A política do bucket dá ao CloudFront `GetObject` e `ListBucket`, então arquivo inexistente vira 404. Só o 404 é mapeado para `/404.html`; um 403 continua 403 e indica problema de permissão.
+
+**Alternativas:** mapear 403 e 404 para a página de erro (esconderia um bucket mal configurado atrás de "página não encontrada").
+
+**Consequência:** custo extra de centavos pelo versionamento; diagnóstico mais fácil.
+
+---
+
+## 030 — Arquivos de infraestrutura no repositório, com placeholders
+
+**Contexto:** a infraestrutura é criada à mão (decisão 008), mas as políticas precisam ser revisadas e testadas como código.
+
+**Decisão:** tudo que o runbook manda colar fica em `infra/`, com placeholders no formato `<<ACCOUNT_ID>>`, `<<BUCKET_NAME>>`, `<<DISTRIBUTION_ID>>`. Testes unitários garantem que os JSON são válidos, que só esses placeholders existem, que a role só tem as seis permissões previstas e que o `serve.json` local manda os mesmos headers que o CloudFront.
+
+**Alternativas:** colar as políticas direto no runbook (ficariam sem teste e sairiam do controle de versão).
+
+**Consequência:** cada arquivo corresponde a um recurso, o que facilita a tradução futura para Terraform.

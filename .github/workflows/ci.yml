@@ -6,13 +6,22 @@ on:
     types: [opened, edited, synchronize, reopened]
   push:
     branches: [main]
+  # Manual deploy, also used for rollback: pick an earlier commit of main (docs/deploy.md).
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Full commit SHA on main to deploy; empty = latest main
+        required: false
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Cancel superseded runs on pull requests only. On main a run may be deploying, and stopping it
+  # halfway would leave the bucket half synced; newer runs wait instead (specs/002 research R2).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   pr-title:
@@ -44,6 +53,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - uses: actions/setup-node@v7
         with:
@@ -59,14 +70,36 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
+      - name: Unit tests
+        run: npm run test:unit
+
       - name: Build (static export)
         run: npm run build
+
+      # The deploy job publishes exactly this build, the one the tests below check.
+      - name: Upload build for deploy
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-build
+          path: out/
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
       - name: E2E and accessibility tests
         run: npm run test:e2e
+
+      - name: Live-site check against the local build
+        run: |
+          npx serve out -l 3002 -c ../serve.json --no-port-switching > /dev/null 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -fsS -o /dev/null http://localhost:3002/pt/ && break
+            sleep 1
+          done
+          npm run check-site -- http://localhost:3002
 
       - name: Upload Playwright report
         if: failure()
@@ -82,6 +115,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - uses: actions/setup-node@v7
         with:
@@ -104,3 +139,129 @@ jobs:
           name: lighthouse-reports
           path: .lighthouseci/reports/
           retention-days: 14
+
+  deploy:
+    name: Deploy to production
+    needs: [checks, lighthouse]
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    permissions:
+      contents: read
+      id-token: write
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      AWS_ROLE_ARN: ${{ vars.AWS_ROLE_ARN }}
+      AWS_S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
+      AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      # Until the AWS resources and variables exist (docs/deploy.md), skip the deploy and stay green.
+      - name: Check deploy configuration
+        id: vars
+        run: |
+          missing=()
+          for name in AWS_REGION AWS_ROLE_ARN AWS_S3_BUCKET AWS_CLOUDFRONT_DISTRIBUTION_ID SITE_URL; do
+            [ -z "${!name}" ] && missing+=("$name")
+          done
+          if [ ${#missing[@]} -gt 0 ]; then
+            echo "::notice title=Deploy skipped::Missing variables: ${missing[*]}. See docs/deploy.md."
+            {
+              echo "### Deploy skipped"
+              echo "Missing variables on the \`production\` environment: \`${missing[*]}\`."
+              echo "Follow docs/deploy.md to create the AWS resources and set them."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.vars.outputs.configured == 'true'
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+
+      # A manual run may only publish a commit that is already on main.
+      - name: Verify the commit is on main
+        if: steps.vars.outputs.configured == 'true'
+        env:
+          REF: ${{ inputs.ref || github.sha }}
+        run: |
+          if ! [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::ref must be a full commit SHA (40 hex characters), got: $REF"
+            exit 1
+          fi
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$REF" origin/main; then
+            echo "::error::$REF is not on main; only commits already on main can be deployed."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v7
+        if: steps.vars.outputs.configured == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies (for the live check)
+        if: steps.vars.outputs.configured == 'true'
+        run: npm ci
+
+      - name: Download the tested build
+        if: steps.vars.outputs.configured == 'true'
+        uses: actions/download-artifact@v8
+        with:
+          name: site-build
+          path: out/
+
+      - name: Configure AWS credentials (OIDC)
+        if: steps.vars.outputs.configured == 'true'
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: wr-site-deploy-${{ github.run_id }}
+
+      # Upload order: hashed static files, then other assets, then pages, all without deleting.
+      # A new page only goes live after every file it references exists (research R6).
+      - name: Upload files (no deletions yet)
+        if: steps.vars.outputs.configured == 'true'
+        run: bash .github/scripts/sync-site.sh upload
+
+      - name: Refresh the CDN cache
+        id: invalidation
+        if: steps.vars.outputs.configured == 'true'
+        run: |
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "$AWS_CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths "/*" --query Invalidation.Id --output text)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "$AWS_CLOUDFRONT_DISTRIBUTION_ID" --id "$id"
+
+      - name: Delete files that are no longer in the build
+        if: steps.vars.outputs.configured == 'true'
+        run: bash .github/scripts/sync-site.sh delete
+
+      - name: Check the live site
+        if: steps.vars.outputs.configured == 'true'
+        run: npm run check-site -- "$SITE_URL" --expect-hsts --expect-cache
+
+      - name: Summary
+        if: steps.vars.outputs.configured == 'true'
+        env:
+          INVALIDATION_ID: ${{ steps.invalidation.outputs.id }}
+        run: |
+          {
+            echo "### Deployed"
+            echo "- Commit: \`$(git rev-parse --short HEAD)\`"
+            echo "- Site: $SITE_URL"
+            echo "- Invalidation: \`$INVALIDATION_ID\`"
+          } >> "$GITHUB_STEP_SUMMARY"
