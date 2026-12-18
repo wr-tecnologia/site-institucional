@@ -85,8 +85,8 @@ brand/               prototype and brand guide (visual reference)
 
 - **Copy:** edit `src/i18n/dictionaries/pt.ts` and `en.ts`. Both must have the same keys (the
   `Dictionary` type enforces it). After changing the headline, run `npm run og`.
-- **Founder photo:** put the image in `public/` (for example `public/founder.jpg`) and set
-  `founder.photo: '/founder.jpg'` in `src/content/site.ts`. Until then a branded placeholder is shown.
+- **Founder photo:** put the image in `public/founder/` (for example `public/founder/wesley.webp`)
+  and set `founder.photo: '/founder/wesley.webp'` in `src/content/site.ts`. Until then a branded placeholder is shown.
 - **Client logos:** put each file in `public/clients/` and set `logo` on the group or brand in
   `src/content/site.ts`. `logoTile: 'light' | 'dark'` picks the tile behind the logo, and
   `logoReplacesName: true` is for wordmarks that already contain the name. Until a logo exists, the
