@@ -125,7 +125,7 @@ export const en: Dictionary = {
     role: 'Founder & CEO · Software Developer',
     bio1Pre: 'WR Tecnologia is led by Wesley Ribeiro, ',
     bio1Post: ', from João Pessoa, Brazil, with a Computer Science degree from UFPB.',
-    bio2: 'Over 6 years working in high-performance teams, solving large-scale problems and leading development teams. That experience is what WR brings to every custom project.',
+    bio2: 'Over 6 years working in high-performance teams, solving large-scale problems and leading developers. That experience is what WR brings to every custom project.',
     photoAlt: 'Photo of Wesley Ribeiro',
   },
   clients: {

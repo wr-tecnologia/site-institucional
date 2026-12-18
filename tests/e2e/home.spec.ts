@@ -81,16 +81,3 @@ test.describe('home page (pt)', () => {
     await expect(page.getByTestId('year')).toHaveText(String(new Date().getFullYear()))
   })
 })
-
-// Business readers, not developers: no developer jargon in the visible copy (feature 010).
-// tests/unit/plain-language.test.mjs checks the dictionaries, which also cover meta and alt text.
-const JARGON =
-  /full[\s-]?stack|\bdeploy|\bstack\b|app\.ts|testes passando|tests passing|em produção|in production|anos de experiência|years of experience/iu
-
-for (const locale of ['pt', 'en'] as const) {
-  test(`no developer jargon in the visible ${locale} copy`, async ({ page }) => {
-    await page.goto(localePath(locale))
-    const text = await page.locator('body').evaluate((body) => (body as HTMLElement).innerText)
-    expect(text.match(JARGON)).toBeNull()
-  })
-}
