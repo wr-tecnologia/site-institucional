@@ -200,7 +200,7 @@ with a notice. `check-site` passes against the local server in CI.
 **Independent Test**: someone reading only `docs/deploy.md` and `infra/` can build the stack; every
 step has a check.
 
-- [ ] T010 [P] [US3] Add `infra/iam/github-oidc-trust-policy.json` (research R4: federated principal
+- [X] T010 [P] [US3] Add `infra/iam/github-oidc-trust-policy.json` (research R4: federated principal
   `arn:aws:iam::<<ACCOUNT_ID>>:oidc-provider/token.actions.githubusercontent.com`, `aud` and `sub`
   conditions with `StringEquals`) and `infra/iam/deploy-permissions-policy.json` (research R13).
   Commit: `feat(infra): add least-privilege deploy role policies`

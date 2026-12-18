@@ -46,3 +46,45 @@ test('serve.json sends the same security headers as CloudFront', async () => {
   const actual = JSON.parse(readFileSync(servePath, 'utf8'))
   assert.deepEqual(actual, serveConfig(policy), 'run `npm run serve-headers` to update serve.json')
 })
+
+test('the deploy role trusts only the production environment of this repository', () => {
+  const trust = JSON.parse(
+    readFileSync(path.join(root, 'infra/iam/github-oidc-trust-policy.json'), 'utf8'),
+  )
+  const [statement] = trust.Statement
+  assert.equal(trust.Statement.length, 1)
+  assert.equal(statement.Action, 'sts:AssumeRoleWithWebIdentity')
+  assert.deepEqual(statement.Condition, {
+    StringEquals: {
+      'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
+      'token.actions.githubusercontent.com:sub':
+        'repo:wr-tecnologia/site-institucional:environment:production',
+    },
+  })
+})
+
+test('the deploy role can only touch the site bucket and distribution', () => {
+  const policy = JSON.parse(
+    readFileSync(path.join(root, 'infra/iam/deploy-permissions-policy.json'), 'utf8'),
+  )
+  const actions = policy.Statement.flatMap((statement) => [statement.Action].flat()).sort()
+  assert.deepEqual(actions, [
+    'cloudfront:CreateInvalidation',
+    'cloudfront:GetInvalidation',
+    's3:DeleteObject',
+    's3:GetObject',
+    's3:ListBucket',
+    's3:PutObject',
+  ])
+  for (const statement of policy.Statement) {
+    assert.equal(statement.Effect, 'Allow')
+    assert.ok(
+      [
+        'arn:aws:s3:::<<BUCKET_NAME>>',
+        'arn:aws:s3:::<<BUCKET_NAME>>/*',
+        'arn:aws:cloudfront::<<ACCOUNT_ID>>:distribution/<<DISTRIBUTION_ID>>',
+      ].includes(statement.Resource),
+      `unexpected resource ${statement.Resource}`,
+    )
+  }
+})
