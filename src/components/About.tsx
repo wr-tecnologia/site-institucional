@@ -51,27 +51,6 @@ export function About({ t }: { t: Dictionary }) {
             {t.about.bio1Post}
           </p>
           <p className="text-muted mt-4 max-w-[560px] text-[17px] leading-[1.65]">{t.about.bio2}</p>
-          <ul className="mt-7 flex flex-wrap gap-2.5">
-            {founder.techTags.map((tag) => (
-              <li
-                key={tag}
-                className="border-tag-line bg-tag-bg text-tag rounded-full border px-4 py-2 font-mono text-[13px]"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-7">
-            <a
-              href={founder.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="interactive font-display text-primary inline-block py-1 text-[15px] font-semibold"
-            >
-              {founder.githubLabel} <span aria-hidden="true">→</span>
-              <span className="sr-only"> {t.a11y.newTab}</span>
-            </a>
-          </p>
         </div>
       </div>
     </section>

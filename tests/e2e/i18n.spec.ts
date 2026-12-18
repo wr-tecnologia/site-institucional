@@ -1,7 +1,8 @@
-import { expect, test, type Browser } from '@playwright/test'
+import { expect, test, type Browser, type Page } from '@playwright/test'
 
 import { en } from '../../src/i18n/dictionaries/en'
 import { pt } from '../../src/i18n/dictionaries/pt'
+import { currentSectionId } from '../../src/lib/current-section'
 import { localePath } from './helpers'
 
 function stringLeaves(value: unknown): string[] {
@@ -9,6 +10,19 @@ function stringLeaves(value: unknown): string[] {
   if (Array.isArray(value)) return value.flatMap(stringLeaves)
   if (value && typeof value === 'object') return Object.values(value).flatMap(stringLeaves)
   return []
+}
+
+/** Waits until a smooth scroll (the page uses `scroll-behavior: smooth`) has finished. */
+async function waitForScrollToSettle(page: Page) {
+  let last = -1
+  await expect
+    .poll(async () => {
+      const now = await page.evaluate(() => window.scrollY)
+      const settled = now === last && now > 0
+      last = now
+      return settled
+    })
+    .toBe(true)
 }
 
 async function landingPathFor(browser: Browser, browserLocale: string) {
@@ -129,6 +143,7 @@ test.describe('language switch', () => {
 
   test('keeps the current section and remembers the choice', async ({ page }) => {
     await page.goto(`${localePath('pt')}#clients`)
+    await waitForScrollToSettle(page)
     await page
       .getByRole('group', { name: pt.nav.languageLabel })
       .first()
@@ -170,6 +185,7 @@ test.describe('language switch keeps the page state', () => {
       })
       const page = await context.newPage()
       await page.goto(`${localePath('pt')}#clients`)
+      await waitForScrollToSettle(page)
       await page.getByRole('button', { name: pt.nav.themeToLight }).first().click()
       await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
 
@@ -210,6 +226,118 @@ test.describe('language switch keeps the page state', () => {
     const link = page.locator('body > header').getByRole('link', { name: 'EN – English' })
     await expect(link).toBeVisible()
     await expect(link).toHaveAttribute('href', '/en/')
+    await context.close()
+  })
+})
+
+test.describe('currentSectionId', () => {
+  // A pure function: one browser project is enough.
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'runs once'))
+  const sections = [
+    { id: 'services', top: -900 },
+    { id: 'about', top: 100 },
+    { id: 'clients', top: 700 },
+  ]
+  test('is null without sections', () => {
+    expect(currentSectionId([], 200, false)).toBeNull()
+    expect(currentSectionId([], 200, true)).toBeNull()
+  })
+  test('counts a section whose top is exactly on the line', () => {
+    expect(currentSectionId(sections, 100, false)).toBe('about')
+  })
+  test('is null before the first section reaches the line', () => {
+    expect(currentSectionId([{ id: 'services', top: 850 }], 200, false)).toBeNull()
+  })
+  test('picks the last section above the line', () => {
+    expect(currentSectionId(sections, 2000, false)).toBe('clients')
+    expect(currentSectionId(sections, 200, false)).toBe('about')
+  })
+  test('picks the last section at the bottom of the page', () => {
+    expect(currentSectionId(sections, 0, true)).toBe('clients')
+  })
+})
+
+test.describe('language switch follows the section on screen', () => {
+  // Each test sets its own viewport, so running it in both browser projects would only repeat it.
+  test.beforeEach(({}, info) =>
+    test.skip(info.project.name !== 'desktop', 'sets its own viewports'),
+  )
+  const viewports = [
+    { name: 'mobile', width: 390, height: 844 },
+    { name: 'desktop', width: 1280, height: 800 },
+    { name: 'tall desktop', width: 1920, height: 1200 },
+  ]
+
+  async function switchToEnglish(page: Page, mobile: boolean) {
+    if (mobile) {
+      await page.getByRole('button', { name: pt.nav.menuOpen }).click()
+      await page.locator('#mobile-menu').getByRole('link', { name: 'EN – English' }).click()
+    } else {
+      await page
+        .getByRole('group', { name: pt.nav.languageLabel })
+        .first()
+        .getByRole('link', { name: 'EN – English' })
+        .click()
+    }
+  }
+
+  for (const viewport of viewports) {
+    const mobile = viewport.name === 'mobile'
+    const size = { width: viewport.width, height: viewport.height }
+
+    // The address keeps #contact (as after a menu click) while the visitor scrolls elsewhere.
+    for (const section of ['services', 'about', 'clients']) {
+      test(`scrolling to ${section} after a menu link wins (${viewport.name})`, async ({
+        browser,
+      }) => {
+        const context = await browser.newContext({ viewport: size })
+        const page = await context.newPage()
+        await page.goto(localePath('pt'))
+        await page.evaluate(() => history.replaceState(null, '', '#contact'))
+        await page
+          .locator(`#${section}`)
+          .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }))
+        await switchToEnglish(page, mobile)
+        await page.waitForURL(new RegExp(`/en/#${section}$`))
+        await expect
+          .poll(() => page.locator(`#${section}`).evaluate((el) => el.getBoundingClientRect().top))
+          .toBeLessThan(viewport.height / 2)
+        await context.close()
+      })
+    }
+
+    test(`the top of the page has no section (${viewport.name})`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: size })
+      const page = await context.newPage()
+      await page.goto(localePath('pt'))
+      await page.evaluate(() => history.replaceState(null, '', '#services'))
+      await switchToEnglish(page, mobile)
+      await page.waitForURL((url) => url.pathname === '/en/' && url.hash === '')
+      await context.close()
+    })
+
+    test(`the bottom of the page is the contact section (${viewport.name})`, async ({
+      browser,
+    }) => {
+      const context = await browser.newContext({ viewport: size })
+      const page = await context.newPage()
+      await page.goto(localePath('pt'))
+      await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+      )
+      await switchToEnglish(page, mobile)
+      await page.waitForURL(/\/en\/#contact$/)
+      await context.close()
+    })
+  }
+
+  test('arriving at #contact on a tall screen keeps it', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1920, height: 1200 } })
+    const page = await context.newPage()
+    await page.goto(`${localePath('pt')}#contact`)
+    await waitForScrollToSettle(page)
+    await switchToEnglish(page, false)
+    await page.waitForURL(/\/en\/#contact$/)
     await context.close()
   })
 })

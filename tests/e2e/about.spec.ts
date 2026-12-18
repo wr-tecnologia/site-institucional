@@ -37,26 +37,27 @@ test.describe('founder section', () => {
     ['pt', pt],
     ['en', en],
   ] as const) {
-    test(`shows the role and tags in ${locale}`, async ({ page }) => {
+    test(`shows the role, without personal links or technology tags, in ${locale}`, async ({
+      page,
+    }) => {
       await page.goto(localePath(locale))
       const about = page.locator('#about')
       await expect(about.getByText(t.about.role, { exact: true })).toBeVisible()
-      await expect(about.getByRole('listitem')).toHaveCount(6)
+      await expect(about.getByRole('listitem')).toHaveCount(0)
+      await expect(about.locator('a[href*="github.com"]')).toHaveCount(0)
+    })
+
+    test(`shows the founder photo with ${locale} alt text, loaded lazily`, async ({ page }) => {
+      await page.goto(localePath(locale))
+      const photo = page.locator('#about img')
+      await expect(photo).toHaveCount(1)
+      await expect(photo).toHaveAttribute('alt', t.about.photoAlt)
+      await expect(photo).toHaveAttribute('loading', 'lazy')
+      await expect(page.getByTestId('founder-placeholder')).toHaveCount(0)
+      await photo.scrollIntoViewIfNeeded()
+      await expect
+        .poll(() => photo.evaluate((img) => (img as HTMLImageElement).naturalWidth))
+        .toBeGreaterThan(0)
     })
   }
-
-  test('the GitHub link opens safely in a new tab', async ({ page }) => {
-    await page.goto(localePath('pt'))
-    const link = page.locator('#about a[href="https://github.com/wesley-rfa"]')
-    await expect(link).toHaveAttribute('target', '_blank')
-    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
-  })
-
-  test('the photo placeholder is visible and hidden from assistive tech', async ({ page }) => {
-    await page.goto(localePath('pt'))
-    const placeholder = page.getByTestId('founder-placeholder')
-    await expect(placeholder).toBeVisible()
-    await expect(placeholder).toHaveAttribute('aria-hidden', 'true')
-    await expect(page.locator('#about img')).toHaveCount(0)
-  })
 })

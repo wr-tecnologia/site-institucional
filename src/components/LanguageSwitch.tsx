@@ -5,6 +5,7 @@ import type { MouseEvent } from 'react'
 
 import { htmlLang, locales, type Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/types'
+import { sectionOnScreen } from '@/lib/current-section'
 import { LOCALE_STORAGE_KEY } from '@/lib/inline-scripts'
 
 type LanguageSwitchProps = {
@@ -14,7 +15,8 @@ type LanguageSwitchProps = {
 
 /**
  * Plain links to /pt/ and /en/ (they work without JavaScript). With JavaScript, the click also
- * remembers the choice for the root redirect and keeps the current section (#hash).
+ * remembers the choice for the root redirect and opens the other language at the section on screen
+ * (measured at click time: the address #hash may point to a section visited earlier).
  */
 export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
   const onClick = (target: Locale) => (event: MouseEvent<HTMLAnchorElement>) => {
@@ -27,8 +29,9 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
     event.preventDefault()
     // A full page load, not a client-side navigation: both locales share one root layout, and a
     // client navigation would re-render <html> and drop the theme and js state set before paint.
+    const section = sectionOnScreen()
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(`/${target}/${window.location.hash}`)
+    window.location.assign(`/${target}/${section ? `#${section}` : ''}`)
   }
 
   return (
