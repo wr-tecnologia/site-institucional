@@ -2,6 +2,8 @@ import type { ReactNode } from 'react'
 
 import '../globals.css'
 
+import { fontVariables } from '../fonts'
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -17,7 +19,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params
   return (
-    <html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
+    <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className={fontVariables}>
       <body>{children}</body>
     </html>
   )
