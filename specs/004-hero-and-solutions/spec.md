@@ -54,7 +54,7 @@ composition appears directly.
    lines and the WR gradient stays the same.
 5. **Given** a screen reader, **When** it reads the hero, **Then** the visual is skipped entirely
    (decorative), and the headline, subtitle, buttons and numbers read as today.
-6. The headline keeps its accent and gains a gradient underline under the accented words that grows
+6. The headline keeps its accent and gains a brand-colored underline under the accented words that grows
    once from left to right (static with reduced motion).
 
 ### User Story 2 - Discover Juntos, WR's own product (Priority: P1)

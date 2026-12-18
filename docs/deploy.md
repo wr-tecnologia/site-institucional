@@ -337,6 +337,9 @@ existir, clique em New environment.
 
 ## 10. Primeiro deploy
 
+> **Antes do primeiro deploy:** confira `docs/open-questions.md`. Há um item marcado como "bloqueia o
+> primeiro deploy" (a IA do Juntos anunciada no site precisa estar ligada no app).
+
 **O que fazer:** Actions → CI → **Run workflow** → branch `main` → deixe `ref` vazio → Run.
 
 **Como conferir:**

@@ -17,6 +17,7 @@ test.describe('hero visual', () => {
 
   for (const [name, width, height] of [
     ['mobile', 390, 260],
+    ['grid switch', 1024, 460],
     ['desktop', 1280, 460],
   ] as const) {
     test(`has a fixed height on ${name} (no layout shift)`, async ({ browser }) => {
@@ -50,13 +51,16 @@ test.describe('hero visual', () => {
     const context = await browser.newContext({ reducedMotion: 'reduce' })
     const page = await context.newPage()
     await page.goto(localePath('pt'))
-    const names = await page.evaluate(() =>
-      ['.hero-card', '.hero-mark path', '.hero-underline'].map(
-        (selector) => getComputedStyle(document.querySelector(selector)!).animationName,
+    const styles = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.hero-card, .hero-mark path, .hero-underline')).map(
+        (element) => {
+          const style = getComputedStyle(element)
+          return `${style.animationName} ${style.opacity}`
+        },
       ),
     )
-    expect(names).toEqual(['none', 'none', 'none'])
-    await expect(page.locator('.hero-card').first()).toHaveCSS('opacity', '1')
+    expect(styles.length).toBe(7)
+    expect(new Set(styles)).toEqual(new Set(['none 1']))
     await context.close()
   })
 })

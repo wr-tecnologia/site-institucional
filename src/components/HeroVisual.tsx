@@ -26,7 +26,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       <svg
         viewBox="0 0 196 120"
         fill="none"
-        className="hero-mark absolute top-[6%] left-1/2 w-[46%] -translate-x-1/2 lg:top-[4%] lg:w-[68%]"
+        className="hero-mark absolute top-[6%] left-1/2 w-[46%] max-w-[220px] -translate-x-1/2 lg:top-[4%] lg:w-[68%] lg:max-w-none"
         focusable="false"
       >
         <defs>
@@ -77,7 +77,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line absolute top-[44%] right-[4%] w-[44%] max-w-[200px] rounded-[26px] border p-3 shadow-[0_18px_40px_rgb(20_18_42/0.12)] lg:top-[40%] lg:right-0 lg:w-[42%]"
+        className="hero-card bg-surface border-line absolute top-[44%] right-0 w-[42%] max-w-[200px] rounded-[26px] border p-3 shadow-[0_18px_40px_rgb(20_18_42/0.12)] lg:top-[40%] lg:right-0 lg:w-[42%]"
         style={delay(620)}
       >
         <div className="bg-line mx-auto mb-3 h-1.5 w-10 rounded-full" />
@@ -93,7 +93,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line text-ink absolute bottom-[14%] left-[4%] inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-xs shadow-[0_12px_28px_rgb(20_18_42/0.10)] lg:right-[6%] lg:bottom-[4%] lg:left-auto"
+        className="hero-card bg-surface border-line text-ink absolute top-[50%] left-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[11px] shadow-[0_12px_28px_rgb(20_18_42/0.10)] lg:top-auto lg:right-[6%] lg:bottom-[4%] lg:left-auto lg:gap-2 lg:px-3.5 lg:text-xs"
         style={delay(740)}
       >
         <span className="bg-success size-2 rounded-full" />

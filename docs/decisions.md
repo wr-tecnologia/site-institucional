@@ -413,7 +413,7 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 **Alternativas:** cartões flutuando sem parar como na referência (movimento automático de mais de 5 s exige botão de pausa, WCAG 2.2.2); bibliotecas de animação (GSAP, Framer Motion: peso de JavaScript para um efeito que o CSS faz); WebGL.
 
-**Consequência:** os testes de acessibilidade (axe) rodam com "reduzir movimento" para medir as cores finais, não um cartão no meio do fade. O título do hero diminuiu de 78 px para 64–70 px no desktop para caber na coluna. O menu completo do cabeçalho passou a aparecer a partir de 1024 px (com o quarto link, quebrava em duas linhas a 768 px).
+**Consequência:** os testes de acessibilidade (axe) rodam com "reduzir movimento" para medir as cores finais, não um cartão no meio do fade. O título do hero diminuiu de 78 px para 64–70 px no desktop para caber na coluna. O menu completo do cabeçalho passou a aparecer a partir de 1024 px (com o quarto link, quebrava em duas linhas a 768 px); o menu de celular fecha sozinho ao passar desse tamanho, com o mesmo limite no JavaScript.
 
 ---
 

@@ -77,6 +77,18 @@ test.describe('layout', () => {
 test.describe('mobile menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
+  test('closes when the window grows to the desktop layout (1024px)', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 800 })
+    await page.goto(localePath('pt'))
+    const button = page.getByRole('button', { name: 'Abrir menu' })
+    await button.click()
+    await expect(page.locator('#mobile-menu')).toBeVisible()
+    await page.setViewportSize({ width: 1100, height: 800 })
+    await page.setViewportSize({ width: 900, height: 800 })
+    await expect(page.locator('#mobile-menu')).toBeHidden()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
+
   test('opens, focuses the first link, closes with Escape and returns focus', async ({ page }) => {
     await page.goto(localePath('pt'))
     const button = page.getByRole('button', { name: 'Abrir menu' })

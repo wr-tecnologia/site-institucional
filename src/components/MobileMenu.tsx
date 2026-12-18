@@ -13,7 +13,7 @@ type MobileMenuProps = {
   children?: ReactNode
 }
 
-/** Menu for screens below 768px. Hidden without JavaScript; the header shows plain links instead. */
+/** Menu for screens below 1024px (Tailwind `lg`, where the header shows the full nav). Hidden without JavaScript; the header shows plain links instead. */
 export function MobileMenu({ openLabel, closeLabel, navLabel, links, children }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -31,7 +31,7 @@ export function MobileMenu({ openLabel, closeLabel, navLabel, links, children }:
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close(true)
     }
-    const desktop = window.matchMedia('(min-width: 768px)')
+    const desktop = window.matchMedia('(min-width: 1024px)')
     const onResize = () => {
       if (desktop.matches) close(false)
     }
