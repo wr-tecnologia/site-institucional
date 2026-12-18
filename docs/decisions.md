@@ -78,3 +78,25 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 - Idioma: a raiz `/` detecta o idioma do navegador e redireciona para `/pt` ou `/en`. A troca manual fica salva.
 - Sem analytics por enquanto.
 - Clientes: todos os do protótipo serão exibidos.
+
+---
+
+## 007 — Infra da AWS criada à mão primeiro, Terraform depois
+
+**Contexto:** o Wesley quer usar Terraform na WR no futuro, mas ainda está aprendendo. Na entrevista ele precisa saber explicar cada peça da infraestrutura.
+
+**Decisão:** o primeiro deploy é feito à mão pelo console da AWS, seguindo um passo a passo documentado em `docs/deploy.md` (S3, CloudFront, OAC, ACM, CloudFront Function, IAM com OIDC e DNS no Cloudflare). Depois, como projeto de estudo separado, essa mesma infraestrutura é reescrita em Terraform e importada (`terraform import`).
+
+**Alternativas:** escrever o Terraform agora (ficaria código que ele ainda não sabe explicar); AWS CDK (menos comum em vagas internacionais que o Terraform).
+
+**Consequência:** ele entende cada recurso antes de automatizar. Migrar para Terraform depois vira um bom exercício e um bom post no LinkedIn ("de ClickOps para IaC").
+
+---
+
+## 008 — Proteção da `main` com conta gratuita
+
+**Contexto:** a conta do GitHub é gratuita.
+
+**Decisão:** usar regras de proteção (rulesets) na `main`. No plano gratuito elas funcionam em repositórios **públicos**, e este repositório será público.
+
+**Consequência:** se o repositório virar privado, a proteção para de valer e o fluxo de PR passa a depender só de disciplina.
