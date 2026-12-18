@@ -187,6 +187,11 @@ alternate-language links, and check the sitemap and robots files.
   custom software, migration & maintenance, applied AI, end-to-end full stack.
 - **FR-005**: The clients section MUST show the five groups listed in User Story 1, scenario 6. Each group
   MUST show its logo if a logo file is present, and otherwise its name as styled text.
+- **FR-005a**: Services and clients are laid out as one card per row below 768px and two cards per row
+  from 768px. The Grupo Invisto card spans the full row from 768px, as in the prototype.
+- **FR-005b**: Every link and button MUST have distinct hover, keyboard-focus and pressed states. The focus
+  indicator MUST be visible in both themes, and controls with an on/off or current state (language
+  switch, theme toggle, menu button) MUST show that state visually and to assistive technology.
 - **FR-006**: The final call to action MUST show the title, subtitle, a WhatsApp action and the e-mail
   address as an e-mail action.
 - **FR-007**: The footer MUST show the WR logo, "WR TECNOLOGIA · wrtecnologia.app", "© {current year}" and
@@ -235,6 +240,8 @@ alternate-language links, and check the sitemap and robots files.
 - **FR-020**: Each language page MUST have its own title, description, preview image (Open Graph, 1200×630,
   logo plus that language's headline), canonical address and alternate-language declarations (including
   a default for the root).
+- **FR-020a**: Page titles MUST be at most 60 characters and descriptions at most 160 characters, in each
+  language.
 - **FR-021**: The site MUST publish a sitemap listing both language pages and a robots file that allows
   crawling and points to the sitemap.
 - **FR-022**: Unknown addresses MUST show a branded "page not found" page with its message in Portuguese and
@@ -295,5 +302,7 @@ alternate-language links, and check the sitemap and robots files.
 - The production domain is wrtecnologia.app, with pages at https://wrtecnologia.app/pt/ and
   https://wrtecnologia.app/en/. These absolute addresses are used for canonical links, sitemap and
   previews.
+- Structured data (e.g. schema.org Organization) is out of scope for this feature. It can be added later
+  without changing the page content.
 - Out of scope: hosting and deployment (feature 002), contact forms, blog, analytics, cookie banner, and
   languages other than Portuguese and English.
