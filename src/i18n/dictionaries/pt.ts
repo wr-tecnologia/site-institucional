@@ -134,8 +134,6 @@ export const pt: Dictionary = {
     subtitle: 'Clientes no Brasil e nos Estados Unidos.',
     marquee: { label: 'Clientes da WR', pause: 'Pausar animação' },
     countryUs: { short: 'EUA', full: 'Estados Unidos' },
-    brandsLabel: 'Marcas',
-    ticto: { category: 'Plataforma digital', description: 'Infoprodutos & pagamentos' },
   },
   finalCta: {
     title: 'Vamos construir seu próximo sistema?',

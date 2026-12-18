@@ -83,7 +83,6 @@ for (const locale of ['pt', 'en'] as const) {
       await expect(page.locator('#clients').getByText(t.subtitle, { exact: true })).toBeVisible()
       for (const scope of [
         page.getByRole('list', { name: t.marquee.label }).getByRole('listitem').last(),
-        page.getByTestId('client-invisto'),
       ]) {
         await expect(scope.getByText(t.countryUs.short, { exact: true })).toBeVisible()
         await expect(scope.getByText(t.countryUs.short, { exact: true })).toHaveAttribute(

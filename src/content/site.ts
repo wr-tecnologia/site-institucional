@@ -3,17 +3,6 @@
  * To add the founder photo or a client logo: put the file under public/ and set its path here.
  */
 
-export type LogoTile = 'light' | 'dark' | null
-
-export type Brand = {
-  name: string
-  /** Path under /public, e.g. '/clients/zupper.png'. null → the name is shown as text. */
-  logo: string | null
-  logoTile: LogoTile
-  /** Marks a company outside Brazil (shown as a small country tag). */
-  country?: 'us'
-}
-
 /** One company in the client logo strip (feature 006). */
 export type ClientLogo = {
   name: string
@@ -25,20 +14,6 @@ export type ClientLogo = {
   /** Display height in px (20–36), tuned so marks and wordmarks look the same size. */
   displayHeight: number
   country?: 'us'
-}
-
-export type ClientGroup = {
-  id: 'kontik' | 'elyon' | 'bbr' | 'ticto' | 'invisto'
-  name: string
-  logo: string | null
-  logoTile: LogoTile
-  /** Wordmark logos (Ticto) replace the visible name; the name stays as alt text. */
-  logoReplacesName: boolean
-  brands: Brand[]
-  /** 'platform' shows the dictionary's category/description instead of a brand list. */
-  kind: 'brands' | 'platform'
-  /** Spans the full row from 768px. */
-  wide: boolean
 }
 
 export type SiteConfig = {
@@ -58,12 +33,9 @@ export type SiteConfig = {
     /** Path under /public, e.g. '/founder/wesley.webp'. null → branded placeholder. */
     photo: string | null
   }
-  clientGroups: ClientGroup[]
   /** Logo strip order (spec 006, US1-1). Sources: docs/decisions.md, decision 036. */
   clientLogos: ClientLogo[]
 }
-
-const brand = (name: string): Brand => ({ name, logo: null, logoTile: null })
 
 export const site: SiteConfig = {
   url: 'https://wrtecnologia.app',
@@ -80,58 +52,6 @@ export const site: SiteConfig = {
     birthDate: '1997-07-28',
     photo: '/founder/wesley.webp',
   },
-  clientGroups: [
-    {
-      id: 'kontik',
-      name: 'Grupo Kontik',
-      logo: null,
-      logoTile: 'light',
-      logoReplacesName: false,
-      brands: [brand('Zupper')],
-      kind: 'brands',
-      wide: false,
-    },
-    {
-      id: 'elyon',
-      name: 'Grupo Elyon',
-      logo: null,
-      logoTile: 'dark',
-      logoReplacesName: false,
-      brands: [brand('Gráfica Elyon'), brand('mr.print'), brand('Ampliz')],
-      kind: 'brands',
-      wide: false,
-    },
-    {
-      id: 'bbr',
-      name: 'Grupo BBR',
-      logo: null,
-      logoTile: 'light',
-      logoReplacesName: false,
-      brands: [brand('CargoBR')],
-      kind: 'brands',
-      wide: false,
-    },
-    {
-      id: 'ticto',
-      name: 'Ticto',
-      logo: null,
-      logoTile: 'dark',
-      logoReplacesName: true,
-      brands: [],
-      kind: 'platform',
-      wide: false,
-    },
-    {
-      id: 'invisto',
-      name: 'Grupo Invisto',
-      logo: null,
-      logoTile: null,
-      logoReplacesName: false,
-      brands: [{ ...brand('FineWolf'), country: 'us' }, brand('Invisto')],
-      kind: 'brands',
-      wide: true,
-    },
-  ],
   clientLogos: [
     { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 30 },
     { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 20 },
