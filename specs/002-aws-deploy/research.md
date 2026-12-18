@@ -158,7 +158,7 @@
 - Why `'unsafe-inline'`: the static build has about 17 inline scripts per page, and they change every
   build (spec clarification). `style-src 'unsafe-inline'` is needed for React's `style` attributes
   and any inline style tags.
-- **Local parity**: `scripts/serve-headers.ts` reads the policy file and writes the `headers` section
+- **Local parity**: `scripts/serve-headers.mjs` reads the policy file and writes the `headers` section
   of `serve.json`, so the Playwright server sends the same headers. Two exceptions: HSTS, which
   browsers ignore on `http://localhost`, and `upgrade-insecure-requests`, which would break plain
   HTTP locally. `tests/unit/infra-files.test.mjs` fails if `serve.json` drifts from the policy file.
@@ -166,7 +166,7 @@
   `page.exposeBinding`, because the root page navigates away at once and an in-page array would be
   lost. It also fails on console messages that mention "Content Security Policy". It covers `/`,
   `/pt/`, `/en/` and the 404 (FR-020).
-- `serve-headers.ts` formats its output with Prettier's API, so `lint` and the drift test stay stable.
+- `serve-headers.mjs` formats its output with Prettier's API, so `lint` and the drift test stay stable.
 - **Alternatives**:
   - The managed `SecurityHeadersPolicy` (has no CSP).
   - A per-page `<meta>` CSP with hashes injected after build (cannot set `frame-ancestors`, and adds

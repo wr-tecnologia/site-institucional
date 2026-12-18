@@ -106,7 +106,7 @@ infra/
 
 scripts/
 ├── check-site.ts                          # checks a base URL: statuses, redirects, headers
-└── serve-headers.ts                       # writes serve.json headers from the policy file
+└── serve-headers.mjs                       # writes serve.json headers from the policy file
 
 tests/
 ├── unit/

@@ -50,4 +50,4 @@ Exactly those in `infra/iam/deploy-permissions-policy.json`:
 | `test:unit` | `node --test tests/unit/` |
 | `test` | `npm run build && npm run test:unit && npm run test:e2e` |
 | `check-site` | `tsx scripts/check-site.ts` |
-| `serve-headers` | `tsx scripts/serve-headers.ts` (rewrites `serve.json`) |
+| `serve-headers` | `node scripts/serve-headers.mjs` (rewrites `serve.json`; plain JS so the unit test can import it) |

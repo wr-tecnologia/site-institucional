@@ -39,3 +39,10 @@ test('placeholders use only the documented tokens', () => {
     )
   }
 })
+
+test('serve.json sends the same security headers as CloudFront', async () => {
+  const { serveConfig, policyPath, servePath } = await import('../../scripts/serve-headers.mjs')
+  const policy = JSON.parse(readFileSync(policyPath, 'utf8'))
+  const actual = JSON.parse(readFileSync(servePath, 'utf8'))
+  assert.deepEqual(actual, serveConfig(policy), 'run `npm run serve-headers` to update serve.json')
+})

@@ -88,14 +88,14 @@ triggers a CSP violation.
 **Independent Test**: `npm test` passes with the headers on, and `security-headers.spec.ts` sees zero
 violations.
 
-- [ ] T005 [US4] Add `infra/cloudfront/response-headers-policy.json` with:
+- [X] T005 [US4] Add `infra/cloudfront/response-headers-policy.json` with:
   - The `ResponseHeadersPolicyConfig` shape.
   - Name `wr-site-security-headers`.
   - The `SecurityHeadersConfig` values from contracts/cdn.md and the exact CSP string from research
     R11, all with `Override: true`.
   - `Permissions-Policy` as a `CustomHeadersConfig` item.
 
-  Add `scripts/serve-headers.ts` (`npm run serve-headers`):
+  Add `scripts/serve-headers.mjs` (`npm run serve-headers`):
   - It rewrites the `headers` entry of `serve.json` (`source: "**"`) from the policy.
   - It skips HSTS and removes `upgrade-insecure-requests` from the CSP, with a comment explaining why
     (research R11).
