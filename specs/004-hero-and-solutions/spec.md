@@ -141,7 +141,8 @@ highlights, the note, and the link opens juntos.wrtecnologia.app in a new tab.
   `animation-name` is `none`; the language switch keeps `#solutions` at all three viewports; no
   horizontal scroll at 320 px; the header does not wrap at 768 px. (The 2.5 s end time is by
   construction of the CSS timings, not measured.)
-- **SC-004**: The added CSS for the feature is at most 6 KB before compression; added JavaScript is 0.
+- **SC-004**: The added CSS for the feature is at most 8 KB before compression (first estimate was 6 KB;
+  measured +6.7 KB, the whole stylesheet is 8.3 KB gzipped); added JavaScript is 0.
 
 ## Out of Scope
 

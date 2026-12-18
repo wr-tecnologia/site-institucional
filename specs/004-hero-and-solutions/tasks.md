@@ -43,7 +43,7 @@ test:unit and test:e2e green.
   section and Juntos identity as accent) in `docs/decisions.md`; Juntos copy and the AI-available
   claim to `docs/open-questions.md` for review; README section list.
   Commit: `docs: record hero and solutions decisions`
-- [ ] T005 Validate: `npm test`; local Lighthouse on `/pt/` (mobile) ≥ 95 and CLS ≤ 0.02; measure
+- [X] T005 Validate: `npm test`; local Lighthouse on `/pt/` (mobile) ≥ 95 and CLS ≤ 0.02; measure
   added CSS (SC-004); view both themes, desktop and mobile; mark tasks done.
   Commit: `chore: validate and close 004 tasks`
 
