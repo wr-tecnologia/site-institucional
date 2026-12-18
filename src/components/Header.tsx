@@ -33,16 +33,12 @@ export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) 
   return (
     <header className="border-line bg-header sticky top-0 z-50 border-b backdrop-blur-md">
       <div className="relative mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 md:px-12">
-        <a
-          href={`/${locale}/`}
-          aria-label="WR Tecnologia"
-          className="interactive flex items-center gap-3"
-        >
+        <a href={`/${locale}/`} className="interactive flex items-center gap-3">
           <span className="bg-brand shadow-brand grid size-10 place-items-center rounded-[11px] text-white">
             <WrMark className="h-4 w-[26px]" />
           </span>
-          <span className="flex flex-col" aria-hidden="true">
-            <span className="font-display text-ink text-[17px] leading-[0.95] font-bold">WR</span>
+          <span className="flex flex-col">
+            <span className="font-display text-ink text-[17px] leading-[0.95] font-bold">WR</span>{' '}
             <span className="text-primary mt-0.5 font-mono text-[8px] tracking-[0.34em]">
               TECNOLOGIA
             </span>

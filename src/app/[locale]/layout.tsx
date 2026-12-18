@@ -1,12 +1,25 @@
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 import '../globals.css'
 
 import { fontVariables } from '../fonts'
 import { htmlLang, isLocale, locales } from '@/i18n/config'
+import { getDictionary } from '@/i18n/dictionaries'
 import { themeScript } from '@/lib/inline-scripts'
 
 export const dynamicParams = false
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const t = getDictionary(locale)
+  return { title: t.meta.title, description: t.meta.description }
+}
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }))

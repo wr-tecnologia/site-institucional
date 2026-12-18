@@ -7,7 +7,7 @@ this contract holds.
 
 1. Skip link "Pular para o conteúdo" / "Skip to content" → `#main`. It is the first focusable element.
 2. `<header>` (banner), sticky. It contains:
-   - Logo link to `/<locale>/`, with accessible name "WR Tecnologia".
+   - Logo link to `/<locale>/`, whose accessible name is its visible text "WR TECNOLOGIA".
    - `<nav aria-label>` with links `#services`, `#about`, `#clients`.
    - Language switch: a group (labelled by `nav.languageLabel`) with links showing "PT" and "EN"; their
      accessible names start with the visible text ("PT – Português", "EN – English", WCAG 2.5.3), each
