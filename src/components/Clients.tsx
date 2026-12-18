@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { site, type Brand, type ClientGroup, type LogoTile } from '@/content/site'
 import type { Dictionary } from '@/i18n/types'
 
+import { LogoMarquee } from './LogoMarquee'
 import { Section } from './Section'
 
 const tileClass: Record<Exclude<LogoTile, null>, string> = {
@@ -84,6 +85,14 @@ function GroupCard({ group, t }: { group: ClientGroup; t: Dictionary }) {
 export function Clients({ t }: { t: Dictionary }) {
   return (
     <Section id="clients" eyebrow={t.clients.eyebrow} title={t.clients.title}>
+      <p className="text-muted mt-4 text-lg">{t.clients.subtitle}</p>
+      <div className="mt-10">
+        <LogoMarquee
+          logos={site.clientLogos}
+          label={t.clients.marquee.label}
+          pauseLabel={t.clients.marquee.pause}
+        />
+      </div>
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {site.clientGroups.map((group) => (
           <GroupCard key={group.id} group={group} t={t} />

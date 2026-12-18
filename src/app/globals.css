@@ -252,3 +252,115 @@
     transform: scaleX(0);
   }
 }
+
+/*
+ * Client logo strip (feature 006). Logos are painted with --color-muted through a CSS mask, so
+ * they share one colour in every theme. The strip only moves when JavaScript is on (the pause
+ * button works) and motion is allowed; otherwise the logos sit in static, centred rows.
+ */
+.client-marquee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.client-marquee__pause {
+  display: none;
+}
+
+.client-marquee__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.client-marquee__track {
+  display: flex;
+  justify-content: center;
+}
+
+.client-marquee__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 28px 48px;
+}
+
+.client-marquee__list[aria-hidden='true'] {
+  display: none;
+}
+
+.client-marquee__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.client-logo {
+  display: block;
+  background-color: var(--color-muted);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+}
+
+.client-logo-text {
+  color: var(--color-muted);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .client-marquee__pause {
+    display: grid;
+  }
+
+  html.js .client-marquee__viewport {
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  /* Two identical copies with no gap between them: -50% lands exactly on the second copy. */
+  html.js .client-marquee__track {
+    width: max-content;
+    justify-content: flex-start;
+    animation: client-marquee 45s linear infinite;
+  }
+
+  html.js .client-marquee__list {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  html.js .client-marquee__list[aria-hidden='true'] {
+    display: flex;
+  }
+
+  html.js .client-marquee__item {
+    padding-inline-end: 40px;
+  }
+
+  @media (min-width: 768px) {
+    html.js .client-marquee__item {
+      padding-inline-end: 56px;
+    }
+  }
+
+  html.js .client-marquee:hover .client-marquee__track,
+  html.js .client-marquee:focus-within .client-marquee__track,
+  html.js .client-marquee[data-paused='true'] .client-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes client-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

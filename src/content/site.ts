@@ -133,7 +133,7 @@ export const site: SiteConfig = {
     },
   ],
   clientLogos: [
-    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1789, height: 335, displayHeight: 26 },
+    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 30 },
     { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 20 },
     {
       name: 'Gráfica Elyon',
@@ -145,8 +145,8 @@ export const site: SiteConfig = {
     { name: 'mr.print', logo: '/clients/mrprint.webp', width: 359, height: 96, displayHeight: 26 },
     { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 26 },
     { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 30 },
-    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 24 },
-    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 24 },
-    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 24, country: 'us' },
+    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 22 },
+    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 22 },
+    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 22, country: 'us' },
   ],
 }
