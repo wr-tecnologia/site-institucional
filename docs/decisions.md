@@ -465,3 +465,16 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
   - Recolorir pode contrariar o manual de marca de algum cliente; se isso acontecer, usar a versão monocromática oficial.
   - Trocar ou adicionar uma logo: colocar o arquivo em `public/clients/` e ajustar `clientLogos` (tamanho do arquivo e `displayHeight` para equilíbrio visual).
   - O loop sem emenda precisa que uma cópia da lista seja mais larga que a faixa (hoje ≈ 1 400 px contra 1 048 px). Se a lista encolher muito (remover várias empresas), aparece um vão: aí repetir os itens dentro de cada cópia.
+
+## 037 — Seção Clientes só com a faixa, maior, e pausa escondida até o Tab
+
+- **Contexto:** o Wesley gostou da faixa de logos (036) e pediu para tirar o botão de pausa, tirar os cards dos grupos que vinham depois, aumentar a faixa e deixar o "WR" na mesma linha do título "Empresas que confiam na WR".
+- **Decisão:**
+  - **Cards removidos:** a seção tem só título, subtítulo e a faixa. Saíram os dados dos grupos (`clientGroups`), os textos "Marcas" e a descrição da Ticto, e as cores de "tile" que só eles usavam. O site não mostra mais qual marca é de qual grupo.
+  - **Faixa maior:** as logos ficaram 1,5× maiores (30 a 54 px de altura a partir de 768 px; 0,75 disso no celular), com mais espaço entre elas. A animação passou de 45 s para 65 s por volta, para manter a mesma velocidade com a faixa mais longa.
+  - **Botão de pausa:** o Wesley escolheu deixá-lo invisível até alguém chegar nele com o Tab, como o "Pular para o conteúdo". Ele aparece por cima da ponta esquerda da faixa (44×44 px, com o anel de foco) e continua visível enquanto a faixa estiver pausada, para dar para retomar. O mouse continua pausando a faixa ao passar sobre as logos.
+  - **Título:** espaço que não quebra entre "na" e "WR" ("trust" e "WR" em inglês), e o título da seção pode passar de 640 px a partir de 768 px, então fica numa linha só.
+- **Alternativas:** tirar o botão de vez (o Wesley preferiu a versão escondida até o Tab); manter os cards abaixo da faixa (repetiam as mesmas empresas).
+- **Consequência:**
+  - **Concessão em acessibilidade (WCAG 2.2.2):** quem usa teclado ou leitor de tela consegue parar a faixa, e quem pede "reduzir movimento" no sistema a vê parada. Quem usa celular sem tecnologia assistiva não tem um botão visível para pausar. Foi uma escolha consciente do dono do site.
+  - **Troca de idioma em monitor alto (1920×1200):** sem os cards, a página chega ao fim antes de Clientes alcançar o topo. Nesse caso a troca de idioma leva para Contato, pela regra "no fim da página vale a última seção". O teste passou a esperar isso. O rodapé maior da feature 008 deve devolver a altura.

@@ -76,7 +76,7 @@ src/
     sitemap.ts · robots.ts · icon.png · apple-icon.png
   components/        Header, Hero (+ HeroVisual), Services, Solutions (Juntos), About, Clients
                      (+ LogoMarquee), FinalCta, Footer, toggles
-  content/site.ts    language-neutral data: contact, founder, client groups, client logos
+  content/site.ts    language-neutral data: contact, founder, client logos
   i18n/              locales, dictionary type, pt and en dictionaries
   lib/               links, age, inline scripts
 scripts/generate-og.tsx    Open Graph image generator
