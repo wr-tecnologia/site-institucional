@@ -286,7 +286,7 @@ test.describe('language switch follows the section on screen', () => {
     const size = { width: viewport.width, height: viewport.height }
 
     // The address keeps #contact (as after a menu click) while the visitor scrolls elsewhere.
-    for (const section of ['services', 'about', 'clients']) {
+    for (const section of ['services', 'solutions', 'about', 'clients']) {
       test(`scrolling to ${section} after a menu link wins (${viewport.name})`, async ({
         browser,
       }) => {

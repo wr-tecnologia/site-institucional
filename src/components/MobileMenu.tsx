@@ -44,7 +44,7 @@ export function MobileMenu({ openLabel, closeLabel, navLabel, links, children }:
   }, [open, close])
 
   return (
-    <div className="js-only md:hidden">
+    <div className="js-only lg:hidden">
       <button
         ref={buttonRef}
         type="button"

@@ -30,7 +30,7 @@ test:unit and test:e2e green.
 
 ## Phase 3: User Story 2 - Our solutions: Juntos (P1)
 
-- [ ] T003 [US2] Add `JuntosIcon.tsx`, `JuntosPhone.tsx`, `Solutions.tsx`; render `Solutions` between
+- [X] T003 [US2] Add `JuntosIcon.tsx`, `JuntosPhone.tsx`, `Solutions.tsx`; render `Solutions` between
   Services and About in `src/app/[locale]/page.tsx`; add the nav item in `Header.tsx`. Tests: new
   `tests/e2e/solutions.spec.ts`; update section order and nav expectations in `home.spec.ts`; add
   `solutions` to the 003 language-switch section loop in `i18n.spec.ts`.

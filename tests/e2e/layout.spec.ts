@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { expectNoHorizontalScroll, localePath } from './helpers'
 
 test.describe('layout', () => {
-  for (const width of [320, 1280]) {
+  for (const width of [320, 768, 1024, 1280]) {
     test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(localePath('pt'))
@@ -45,8 +45,24 @@ test.describe('layout', () => {
     ).toBe('smooth')
   })
 
+  for (const width of [768, 1024, 1280]) {
+    test(`the header stays on one row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(localePath('pt'))
+      const height = await page
+        .locator('body > header')
+        .evaluate((el) => el.getBoundingClientRect().height)
+      expect(height).toBeLessThanOrEqual(80)
+    })
+  }
+
   test('every image loads', async ({ page }) => {
     await page.goto(localePath('pt'), { waitUntil: 'load' })
+    // Lazy images (the founder photo) only load near the viewport: bring each one into view.
+    for (const img of await page.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded()
+      await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete)).toBe(true)
+    }
     const broken = await page
       .locator('img')
       .evaluateAll(
