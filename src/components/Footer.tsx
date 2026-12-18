@@ -49,7 +49,7 @@ export function Footer({ t }: { t: Dictionary }) {
             </p>
           </div>
 
-          <nav aria-label={f.navLabel} className="col-span-2 grid grid-cols-2 gap-10">
+          <nav aria-label={f.navLabel} className="col-span-2 grid grid-cols-2 gap-10 lg:col-span-1">
             <Column id="footer-site" heading={f.headings.site}>
               {sections.map((section) => (
                 <li key={section.href}>
@@ -78,7 +78,8 @@ export function Footer({ t }: { t: Dictionary }) {
             <Column id="footer-contact" heading={f.headings.contact}>
               <li>
                 <WhatsAppLink t={t} className={linkClass}>
-                  WhatsApp · {site.contact.phoneDisplay}
+                  WhatsApp ·&nbsp;
+                  <span className="whitespace-nowrap">{site.contact.phoneDisplay}</span>
                 </WhatsAppLink>
               </li>
               <li>
