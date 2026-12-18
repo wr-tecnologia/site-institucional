@@ -22,7 +22,7 @@
 - **FR-002**: The pre-paint inline script keeps only its other job (swap `no-js` for `js`); it no longer reads storage or sets `data-theme`.
 - **FR-003**: The theme toggle component, its labels in both dictionaries and the dictionary type, and the toggle CSS are removed.
 - **FR-004**: Accessibility (WCAG 2.2 AA contrast, axe) and Lighthouse ≥ 95 hold in the single theme.
-- **FR-005**: The constitution's Brand Fidelity principle is amended: the site has a single dark theme from `brand/identidade-visual.html`; references to both themes, the toggle and the persisted choice are updated (MINOR version bump, the constitution had marked this as an open decision).
+- **FR-005**: The constitution's Brand Fidelity principle is amended: the site has a single dark theme from `brand/identidade-visual.html`; references to both themes, the toggle and the persisted choice are updated (MAJOR bump to 2.0.0: per the constitution's own rule, redefining a MUST and dropping a required smoke test is MAJOR). Principles II, III and VI lose their theme references too.
 - **FR-006**: The PR template, README and tests stop referring to a light theme or the toggle.
 
 ## Success Criteria *(mandatory)*

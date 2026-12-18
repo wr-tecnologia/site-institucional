@@ -6,7 +6,7 @@ Decisões de produto que dependem do Wesley.
 - [ ] **Logo que falta (features 006 e 009):** só a CargoBR aparece como nome escrito na faixa de clientes. Mandar o site oficial ou o arquivo (de preferência SVG). As outras vieram dos sites oficiais, dos repositórios do Grupo Elyon e do Grupo Invisto e da imagem do Grupo Kontik que você mandou (decisões 036 e 039).
 - [ ] **Faixa de clientes (feature 006):** revisar o subtítulo "Clientes no Brasil e nos Estados Unidos." / "Clients in Brazil and the United States." e a etiqueta "EUA"/"USA" na FineWolf (só na faixa; os cards dos grupos saíram na feature 007). Confirmar que cada cliente aceita ter a logo no site (Elyon e Grupo Invisto inclusive, já que mr.print, Ampliz, Grupo Invisto e FineWolf vieram de repositórios internos).
 - [x] **Foto do fundador:** `perfil_2.jpg` (a mais clara e mais recente), publicada na feature 003.
-- [ ] **Tema final:** claro, escuro ou manter os dois com botão.
+- [x] **Tema final:** só o escuro (feature 012, decisão 042).
 - [ ] **Mensagem pré-preenchida do WhatsApp** (decidida na clarificação da spec 001): "Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto." / "Hi! I found WR Tecnologia's website and would like to talk about a project." Ajustar o texto se quiser.
 - [ ] **Textos novos** que não existem no protótipo (títulos e descrições para busca, página 404, links sem JavaScript): escritos no mesmo tom do protótipo. Revisar quando o site estiver no ar.
 - [x] **Cargo x bio:** resolvido na feature 010: o cargo é "Fundador & CEO · Desenvolvedor de software" e a bio não repete mais o cargo.

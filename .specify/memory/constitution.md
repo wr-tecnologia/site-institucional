@@ -1,3 +1,11 @@
+<!--
+Sync Impact Report — 2.0.0 (feature 012)
+- Redefined: IV. Brand Fidelity — single dark theme instead of light + dark with a toggle.
+- Updated: II (theme no longer computed at visit time), III (contrast and axe for one theme),
+  VI (smoke tests cover the single dark theme instead of the toggle).
+- MAJOR because a MUST was redefined and a required smoke test removed.
+- Templates and docs: README, .github/pull_request_template.md, docs/decisions.md (042).
+-->
 # WR Tecnologia Institutional Site Constitution
 
 ## Core Principles
@@ -22,8 +30,8 @@ Rationale: visitors are companies in Brazil and abroad; each language needs its 
 
 - The site MUST build with `output: 'export'` into plain HTML, CSS, JS and assets.
 - No server runtime, API routes, database, server actions or middleware that requires a server.
-- Anything that must be computed at visit time (e.g. the founder's age, current year, theme,
-  locale redirect) MUST run in the browser. The HTML MUST carry a correct build-time value or
+- Anything that must be computed at visit time (e.g. the founder's age, current year, locale
+  redirect) MUST run in the browser. The HTML MUST carry a correct build-time value or
   fallback first, which the script then updates, so the page is complete without JavaScript.
 
 Rationale: the site is hosted as static files on S3 + CloudFront; there is no server to run code.
@@ -32,10 +40,9 @@ Rationale: the site is hosted as static files on S3 + CloudFront; there is no se
 
 - Lighthouse scores MUST be 95 or higher for Performance, Accessibility, Best Practices and SEO on
   both locales, with the mobile preset, measured in CI against the static build on every PR.
-- Accessibility MUST meet WCAG 2.2 AA: text contrast in both themes, full keyboard navigation,
+- Accessibility MUST meet WCAG 2.2 AA: text contrast in the site's theme, full keyboard navigation,
   visible focus, semantic landmarks and headings, alt text, and respect for
-  `prefers-reduced-motion`. Automated accessibility checks (axe) run in the Playwright suite, in
-  both themes.
+  `prefers-reduced-motion`. Automated accessibility checks (axe) run in the Playwright suite.
 - Layout MUST be mobile first and work from 320px wide to large desktop without horizontal scroll.
   The prototype in `brand/prototipo-site.html` is the visual and content reference, not a fixed
   pixel layout.
@@ -47,14 +54,13 @@ Rationale: the site is a portfolio piece; quality must be verifiable, not claime
 - Colors, gradients and typography MUST come from design tokens derived from
   `brand/identidade-visual.html` (gradient `#7C5CFC → #C13BFF`, Sora, JetBrains Mono,
   IBM Plex Sans). No ad-hoc colors in components.
-- The site MUST support a light theme and a dark theme driven by the same tokens. Dark tokens come
-  from `brand/identidade-visual.html`; light tokens come from `brand/prototipo-site.html`. The
-  default follows the visitor's system preference, a toggle lets the visitor override it, and the
-  choice persists in `localStorage`. Keeping both themes or fixing one is an open product
-  decision; dropping one later is a token and toggle change, not a rewrite.
+- The site MUST have a single dark theme, with tokens from `brand/identidade-visual.html`, applied
+  from CSS alone (no script, no toggle, no stored choice) and declared to the browser
+  (`color-scheme` and `theme-color`), whatever the visitor's device setting. The owner fixed this
+  choice in feature 012; adding a light theme back would be a new feature and an amendment.
 - Fonts MUST be self-hosted through `next/font`; no runtime requests to third-party font CDNs.
 
-Rationale: one source of truth for the brand makes theme changes a token change, not a rewrite.
+Rationale: one source of truth for the brand; one theme keeps the identity consistent and the code simple.
 
 ### V. Privacy and Security by Default
 
@@ -70,7 +76,7 @@ Rationale: there is no consent mechanism, so nothing that needs consent ships.
 - Every change MUST pass `npm run lint`, `npm run typecheck`, `npm run build` (static export) and
   `npm test` (Playwright) locally and in CI before merge.
 - Smoke tests MUST cover, at minimum: both locales render their sections, the root redirect, the
-  locale switch, the theme toggle, and the contact links.
+  locale switch, the single dark theme on any device setting, and the contact links.
 - Prefer the platform and the framework over extra dependencies. Every new dependency needs a
   reason recorded in `docs/decisions.md`.
 - Dependencies use the latest stable versions; a downgrade is allowed only with a recorded reason.
@@ -122,4 +128,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-18
+**Version**: 2.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-18

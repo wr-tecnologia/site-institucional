@@ -1,12 +1,12 @@
 # WR Tecnologia — institutional website
 
 One-page website for [WR Tecnologia](https://wrtecnologia.app), a custom software studio from João
-Pessoa, Brazil. It exists in Portuguese and English, has light and dark themes, and is exported as
+Pessoa, Brazil. It exists in Portuguese and English, has a single dark theme, and is exported as
 plain static files: no server, no database, no tracking.
 
 - **Stack:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript, Tailwind CSS 4.
 - **Quality gates in CI:** ESLint + Prettier, type check, Playwright end-to-end tests with axe
-  (WCAG 2.2 AA, both themes), and Lighthouse CI (mobile, 95+ in every category).
+  (WCAG 2.2 AA), and Lighthouse CI (mobile, 95+ in every category).
 - **Process:** every change follows [Spec Kit](https://github.com/github/spec-kit): spec → plan →
   tasks → implementation, each reviewed before code, and merged through a pull request.
 
@@ -29,10 +29,9 @@ flowchart LR
   `<html lang>`. `src/app/(root)/` renders `/`, a non-indexed page whose inline script sends the
   visitor to the saved language, else the browser language, else Portuguese. Without JavaScript it
   shows a link to each language.
-- **Themes without a flash.** An inline script in `<head>` sets `data-theme` before the first
-  paint, from the saved choice or the device preference. Colors are CSS custom properties in
-  `src/app/globals.css`; without JavaScript the `prefers-color-scheme` media query applies the
-  same tokens.
+- **One dark theme.** Colors are CSS custom properties in `src/app/globals.css`, applied by CSS
+  alone, so there is no flash and nothing depends on JavaScript. The page declares
+  `color-scheme: dark` and a dark `theme-color` for the browser UI.
 - **Values that change with time** (founder age, footer year) are computed at build time and
   updated in the browser.
 - **Open Graph images** are generated once by `npm run og` and committed to `public/og/`.

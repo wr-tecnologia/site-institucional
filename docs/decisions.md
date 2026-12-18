@@ -521,3 +521,15 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 - **Alternativas:** uma caixa por fora da seção (a revisão cega mostrou que quebrava a estrutura `main > section` usada nos testes e na navegação); deixar o brilho fixo e só esconder a borda (continuaria pequeno em tela grande).
 - **Consequência:** um teste a 2560 px, nos dois temas, compara a cor dos pixels dos dois lados da borda antiga e reprova se houver degrau; ele falha com o código antigo.
 
+## 042 — Só o tema escuro
+
+- **Contexto:** o site tinha tema claro e escuro com botão para alternar, e a escolha final estava em aberto. O Wesley decidiu ficar só com o escuro.
+- **Decisão:**
+  - Um único conjunto de cores (os valores escuros) no `:root`, aplicado só pelo CSS: sem script de tema, sem botão, sem escolha salva. A página declara `color-scheme: dark` e `theme-color` escuro (barra do navegador no celular, barras de rolagem e campos).
+  - O script do `<head>` continua, só para trocar `no-js` por `js`.
+  - A constituição foi para a versão 2.0.0: a regra dela trata a mudança de um "deve" (dois temas) como versão maior.
+  - Visitantes antigos podem ter `wr-theme` salvo no navegador; o valor é ignorado e não faz mal.
+  - Substitui a parte de temas das decisões anteriores (cores do tema claro na 014, os dois temas, o axe nos dois temas e o botão de tema).
+- **Alternativas:** manter o botão com o escuro como padrão (o Wesley preferiu uma identidade só).
+- **Consequência:** os testes simulam um aparelho no modo claro (com e sem JavaScript, na página 404 também) e conferem que o site continua escuro; o teste novo também confirma que a marca `js` entra antes da primeira pintura, que era coberto pelo teste antigo do tema.
+
