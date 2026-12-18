@@ -73,6 +73,9 @@ vale para o domínio com e sem `www`.
 
 **O que fazer:**
 1. Confira que a região é `us-east-1`.
+   - **CAA:** no Cloudflare (DNS → Records), veja se o domínio tem registros do tipo `CAA`. Se tiver,
+     adicione um `CAA` em `@` com tag `issue` e valor `amazon.com` **antes** de pedir o
+     certificado, senão a AWS não consegue emiti-lo. Sem nenhum `CAA`, não precisa fazer nada.
 2. Certificate Manager → Request → **Request a public certificate**.
 3. Fully qualified domain name: `wrtecnologia.app`. Clique em "Add another name to this certificate"
    e adicione `www.wrtecnologia.app`.
@@ -250,6 +253,10 @@ que o acesso direto é proibido.
 `wr-tecnologia/site-institucional`, no ambiente `production`" e recebe uma credencial que vale uma
 hora. Não existe chave guardada.
 
+**Antes de criar a role:** faça o item 1 do passo 9 (ambiente `production` com a regra de branch
+`main`). A role vai confiar nesse ambiente. Se a regra vier depois, existe um intervalo em que um
+workflow em outra branch poderia pedir o ambiente e ganhar acesso.
+
 **O que fazer:**
 1. IAM → Identity providers → **Add provider**:
    - Provider type: **OpenID Connect**.
@@ -295,8 +302,9 @@ hora. Não existe chave guardada.
 - No domínio raiz, o Cloudflare aceita CNAME e o "achata" (CNAME flattening). Pode ignorar o aviso.
 - **A nuvem tem que ficar cinza.** Com a nuvem laranja, o tráfego passa pelo proxy do Cloudflare
   antes do CloudFront: duas CDNs, certificados misturados e headers diferentes.
-- Se o domínio tiver registros **CAA**, adicione um `CAA` em `@` com tag `issue` e valor
-  `amazon.com`. Sem CAA nenhum, não precisa.
+- Do momento em que o DNS aponta para o CloudFront até o primeiro deploy (passo 10), o domínio
+  responde erro, porque o bucket ainda está vazio. Se hoje houver algum site no domínio, faça os
+  passos 9 e 10 logo em seguida.
 
 **Como conferir:**
 - `dig +short wrtecnologia.app` devolve IPs da AWS.
@@ -308,8 +316,9 @@ hora. Não existe chave guardada.
 **Para que serve:** liga o deploy. Enquanto essas variáveis não existem, o job de deploy só mostra
 um aviso e termina verde.
 
-**O que fazer:** GitHub → repositório → Settings → **Environments** → New environment →
-`production`.
+**O que fazer:** GitHub → repositório → Settings → **Environments** → `production`. Ele pode já
+existir, porque o GitHub cria o ambiente sozinho na primeira execução do job de deploy. Se não
+existir, clique em New environment.
 1. **Deployment branches and tags** → **Selected branches and tags** → Add rule → `main`.
    - **Obrigatório.** A role confia no ambiente, não na branch. Sem essa regra, um workflow em outra
      branch que pedisse o ambiente `production` ganharia acesso à AWS.
@@ -358,8 +367,13 @@ Se uma versão com problema for ao ar:
 3. O workflow testa e publica aquele commit do mesmo jeito que um deploy normal. Ele recusa commits
    que não estão na `main`.
 
-Também dá para abrir uma execução antiga do deploy e clicar em **Re-run all jobs**, enquanto o
-artefato dela não expirar (7 dias).
+Também dá para abrir uma execução antiga do CI e clicar em **Re-run all jobs**. Isso refaz o build
+e os testes daquele commit e publica. Rodar de novo só o job de deploy funciona apenas enquanto o
+artefato do build existir (7 dias).
+
+Confira se a execução terminou e **não foi cancelada**. O GitHub guarda só uma execução esperando
+na fila da `main`. Se outro merge chegar enquanto o rollback espera, o rollback é descartado, e você
+precisa rodar de novo.
 
 > O rollback só funciona para commits **depois** desta feature (002). Commits anteriores não têm
 > o job de deploy nem o script de verificação.
@@ -377,7 +391,7 @@ Depois, corrija o problema com um PR normal. O próximo merge volta a publicar a
 | Deploy falha em "Configure AWS credentials" com `AccessDenied` / "Not authorized to perform sts:AssumeRoleWithWebIdentity" | `sub` diferente na trust policy, ou job rodando fora da `main` | Confira o `sub` letra por letra (passo 7) e a regra de branch do ambiente (passo 9) |
 | Deploy falha no sync com `AccessDenied` | Nome do bucket diferente na política da role ou na variável | Compare `AWS_S3_BUCKET` com o `<<BUCKET_NAME>>` usado no passo 7 |
 | Site mostra versão antiga | Cache do navegador ou invalidação pendente | Veja a invalidação em CloudFront → Invalidations; recarregue com Ctrl+Shift+R |
-| Job "Deploy to production" verde, mas não publicou | Variáveis faltando | O resumo do job lista quais; passo 9 |
+| Job "Deploy to production" verde, mas não publicou | Variáveis faltando. O GitHub registra um "deployment" no ambiente mesmo assim | O resumo do job lista quais; passo 9 |
 | "Check the live site" falha só no HSTS | Política de headers não associada | Passo 5, Response headers policy |
 
 ## 14. Desmontar tudo

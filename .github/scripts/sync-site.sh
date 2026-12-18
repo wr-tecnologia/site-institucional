@@ -6,6 +6,13 @@
 set -euo pipefail
 
 mode="${1:?usage: sync-site.sh upload|delete}"
+case "$mode" in
+  upload | delete) ;;
+  *)
+    echo "unknown mode: $mode (expected upload or delete)" >&2
+    exit 2
+    ;;
+esac
 bucket="s3://${AWS_S3_BUCKET:?AWS_S3_BUCKET is not set}/"
 delete_flag=()
 [ "$mode" = "delete" ] && delete_flag=(--delete)

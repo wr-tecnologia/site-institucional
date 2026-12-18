@@ -84,6 +84,8 @@ async function main() {
     const response = await expectStatus(path, 404, 'text/html')
     const body = await response.text()
     record(`${path} shows the 404 page`, body.includes('Page not found'), 'text not found')
+    // Security headers apply to every response, error pages included (spec FR-019).
+    if (path === '/does-not-exist/') expectSecurityHeaders('404 page', response.headers)
   }
 
   const html = await ptPage.text()

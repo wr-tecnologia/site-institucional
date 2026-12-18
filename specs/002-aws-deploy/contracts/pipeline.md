@@ -15,7 +15,7 @@ Workflow `.github/workflows/ci.yml`.
 - `checks`: as today, plus:
   - `npm run test:unit`.
   - `check-site` against the local server.
-  - Upload of `out/` as artifact `site-build` (retention 7 days).
+  - Upload of `out/` as artifact `site-build` (retention 7 days), except on pull requests.
 - `deploy` (`needs: [checks, lighthouse]`; `if: push to main or workflow_dispatch`):
   - `environment: production` (URL = `vars.SITE_URL`).
   - `permissions: contents: read, id-token: write`.
@@ -47,7 +47,7 @@ Exactly those in `infra/iam/deploy-permissions-policy.json`:
 
 | Script | Command |
 |---|---|
-| `test:unit` | `node --test tests/unit/` |
+| `test:unit` | `node --test "tests/unit/**/*.test.mjs"` |
 | `test` | `npm run build && npm run test:unit && npm run test:e2e` |
 | `check-site` | `tsx scripts/check-site.ts` |
 | `serve-headers` | `node scripts/serve-headers.mjs` (rewrites `serve.json`; plain JS so the unit test can import it) |
