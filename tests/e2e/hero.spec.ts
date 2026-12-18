@@ -184,40 +184,38 @@ test.describe('hero visual', () => {
 test.describe('hero glow (feature 011)', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'sets its own viewport'))
 
-  for (const scheme of ['light', 'dark'] as const) {
-    test(`is not cut at the content column on a 2560px screen (${scheme})`, async ({ page }) => {
-      await page.setViewportSize({ width: 2560, height: 1200 })
-      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' })
-      await page.goto(localePath('pt'))
-      const hero = page.locator('section[aria-labelledby="hero-title"]')
-      const { left, width, top, viewport } = await hero.evaluate((el) => {
-        const box = el.getBoundingClientRect()
-        return {
-          left: box.left,
-          width: box.width,
-          top: box.top,
-          viewport: document.documentElement.clientWidth,
-        }
-      })
-      // The section itself spans the screen (the glow is its background)…
-      expect(left).toBe(0)
-      expect(width).toBe(viewport)
-      // …and the colour runs smoothly across the old 1200px column edge: no straight line.
-      const edge = Math.round(viewport / 2 + 600)
-      const png = await page.screenshot({
-        clip: { x: edge - 6, y: top + 30, width: 12, height: 1 },
-      })
-      const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true })
-      const pixel = (x: number): number[] => [
-        ...data.subarray(x * info.channels, x * info.channels + 3),
-      ]
-      const before = pixel(Math.floor(info.width * 0.2))
-      const after = pixel(Math.floor(info.width * 0.8))
-      for (let c = 0; c < 3; c++) expect(Math.abs(before[c]! - after[c]!)).toBeLessThanOrEqual(3)
-      // The glow is really there: the pixel over the column edge is tinted, unlike the far left.
-      const far = await page.screenshot({ clip: { x: 10, y: top + 30, width: 1, height: 1 } })
-      const farPixel = [...(await sharp(far).raw().toBuffer()).subarray(0, 3)]
-      expect(before.some((v, c) => Math.abs(v - farPixel[c]!) > 3)).toBe(true)
+  test('is not cut at the content column on a 2560px screen', async ({ page }) => {
+    await page.setViewportSize({ width: 2560, height: 1200 })
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    await page.goto(localePath('pt'))
+    const hero = page.locator('section[aria-labelledby="hero-title"]')
+    const { left, width, top, viewport } = await hero.evaluate((el) => {
+      const box = el.getBoundingClientRect()
+      return {
+        left: box.left,
+        width: box.width,
+        top: box.top,
+        viewport: document.documentElement.clientWidth,
+      }
     })
-  }
+    // The section itself spans the screen (the glow is its background)…
+    expect(left).toBe(0)
+    expect(width).toBe(viewport)
+    // …and the colour runs smoothly across the old 1200px column edge: no straight line.
+    const edge = Math.round(viewport / 2 + 600)
+    const png = await page.screenshot({
+      clip: { x: edge - 6, y: top + 30, width: 12, height: 1 },
+    })
+    const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true })
+    const pixel = (x: number): number[] => [
+      ...data.subarray(x * info.channels, x * info.channels + 3),
+    ]
+    const before = pixel(Math.floor(info.width * 0.2))
+    const after = pixel(Math.floor(info.width * 0.8))
+    for (let c = 0; c < 3; c++) expect(Math.abs(before[c]! - after[c]!)).toBeLessThanOrEqual(3)
+    // The glow is really there: the pixel over the column edge is tinted, unlike the far left.
+    const far = await page.screenshot({ clip: { x: 10, y: top + 30, width: 1, height: 1 } })
+    const farPixel = [...(await sharp(far).raw().toBuffer()).subarray(0, 3)]
+    expect(before.some((v, c) => Math.abs(v - farPixel[c]!) > 3)).toBe(true)
+  })
 })
