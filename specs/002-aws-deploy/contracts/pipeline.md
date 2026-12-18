@@ -22,7 +22,7 @@ Workflow `.github/workflows/ci.yml`.
   - `concurrency: deploy-production`, no cancel.
   - Steps, in order:
     1. Check variables. If any is missing: notice plus job summary, stop green.
-    2. Checkout with full history; validate `ref` (`^[0-9a-f]{7,40}$`, passed via `env:`) and verify
+    2. Checkout with full history; validate `ref` (`^[0-9a-f]{40}$`, passed via `env:`) and verify
        it is on `main`.
     3. `setup-node` + `npm ci` (for `tsx`, used by the live check).
     4. Download `site-build` into `out/`.

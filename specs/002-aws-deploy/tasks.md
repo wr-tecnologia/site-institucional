@@ -181,11 +181,11 @@ with a notice. `check-site` passes against the local server in CI.
 **Independent Test**: the workflow shows "Run workflow" with a `ref` input. A SHA that is not on
 `main` fails the ancestry step.
 
-- [ ] T009 [US5] Add `workflow_dispatch` with input `ref` (string, optional, description "Commit SHA
+- [X] T009 [US5] Add `workflow_dispatch` with input `ref` (string, optional, description "Commit SHA
   on main to deploy; empty = latest main") to `.github/workflows/ci.yml`:
   - Every `actions/checkout` uses `ref: ${{ inputs.ref || github.sha }}`.
   - The `deploy` job checks out with `fetch-depth: 0`. It passes the input through `env:`, validates
-    it against `^[0-9a-f]{7,40}$`, and fails unless `git merge-base --is-ancestor "$REF" origin/main`
+    it against `^[0-9a-f]{40}$`, and fails unless `git merge-base --is-ancestor "$REF" origin/main`
     succeeds (research R3).
   - `pr-title` keeps running only on `pull_request`.
 

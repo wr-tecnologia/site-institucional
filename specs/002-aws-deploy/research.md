@@ -33,7 +33,7 @@
   `git merge-base --is-ancestor <ref> origin/main`; if the commit is not on `main`, it fails
   (FR-009). Without `ref`, it uses the head of `main`.
 - The input reaches shell steps only through `env:` (never `${{ inputs.ref }}` inside `run:`, which
-  allows script injection). The step validates it against `^[0-9a-f]{7,40}$` first.
+  allows script injection). The step validates it against `^[0-9a-f]{40}$` first.
 - Limit: the workflow file comes from `main`, but scripts come from the old commit. Rollback works for
   commits made after this feature; the runbook says so.
 - **Alternatives**: re-run an old workflow run in the Actions UI (works too, and the runbook mentions
