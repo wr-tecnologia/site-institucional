@@ -107,7 +107,7 @@ switch in US2 and the theme toggle in US3 (FR-003 is fully met after both).
 **Independent Test**: spec US4 scenarios 1–4.
 
 - [X] T026 [US4] Create `src/components/LiveAge.tsx` (client; receives the build-time `ageOn` number and data-model.md SiteConfig.founder.birthDate, recomputes on mount, renders inside `data-testid="founder-age"`) and use it between `about.bio1Pre` and `about.bio1Post` in `src/components/About.tsx`. Commit: `feat(about): compute the founder's age in the browser`
-- [ ] T027 [US4] Write `tests/e2e/about.spec.ts` (`page.clock.setFixedTime` on 2026-12-18 → 29, 2027-07-27 → 29, 2027-07-28 → 30; role text in both locales; tags; GitHub link `target`/`rel`; placeholder visible and hidden from the accessibility tree) and pure `ageOn` cases in the same file without a page. Commit: `test(about): cover live age and founder details`
+- [X] T027 [US4] Write `tests/e2e/about.spec.ts` (`page.clock.setFixedTime` on 2026-12-18 → 29, 2027-07-27 → 29, 2027-07-28 → 30; role text in both locales; tags; GitHub link `target`/`rel`; placeholder visible and hidden from the accessibility tree) and pure `ageOn` cases in the same file without a page. Commit: `test(about): cover live age and founder details`
 
 ---
 
