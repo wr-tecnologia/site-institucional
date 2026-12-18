@@ -56,6 +56,8 @@ SiteConfig
 
 ## ClientGroup
 
+> Superseded: the group cards were removed in feature 007 (`specs/007-clients-strip-only`); clients are now `clientLogos` (feature 006).
+
 | Field | Type | Notes |
 |---|---|---|
 | `id` | string | `kontik`, `elyon`, `bbr`, `ticto`, `invisto` |

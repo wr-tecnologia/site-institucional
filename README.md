@@ -94,10 +94,12 @@ brand/               prototype and brand guide (visual reference)
   `founder.photo` in `src/content/site.ts` points to it (set it to `null` for the branded
   placeholder). Browsers cache files in `public/` for a day, so a new photo under the same name can
   take up to a day to show for returning visitors; use a new file name to change it at once.
-- **Client logos:** put each file in `public/clients/` and set `logo` on the group or brand in
-  `src/content/site.ts`. `logoTile: 'light' | 'dark'` picks the tile behind the logo, and
-  `logoReplacesName: true` is for wordmarks that already contain the name. Until a logo exists, the
-  name is shown as text.
+- **Client logos:** put the file (SVG with shapes only, or WebP with transparency, at most 12 KB)
+  in `public/clients/` and add or edit its entry in `clientLogos` in `src/content/site.ts`: `logo`
+  (path), `width`/`height` (the file's intrinsic size, for the aspect ratio), `displayHeight`
+  (30–54 px from 768 px wide, 0.75× below, tuned so logos look the same size) and `country: 'us'`
+  for the US tag. `logo: null` shows the name as text in the same colour. Sources and colour
+  treatment: decisions 036 and 037.
 - **Contact:** WhatsApp number and e-mail are in `src/content/site.ts`; the WhatsApp greeting is
   `whatsappGreeting` in each dictionary.
 

@@ -319,7 +319,11 @@ test.describe('clients title keeps "WR" on its line (feature 007)', () => {
       })
     }
 
-    for (const width of [320, 390]) {
+    test(`the title binds "WR" to the word before it (${locale})`, () => {
+      expect(dictionaries[locale].clients.title).toMatch(/\S\u00a0WR$/)
+    })
+
+    for (const width of [320, 390, 414, 480]) {
       test(`"WR" never sits alone on a line at ${width}px (${locale})`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 })
         await page.goto(localePath(locale))
