@@ -60,8 +60,9 @@ live check verifies their behavior, and the local run of that check needs the he
   - Runtime `cloudfront-js-2.0`, a single `function handler(event)`, no imports.
   - Rules in the order of research R8: `www` → apex 301, trailing slash → `index.html`, no extension
     → 301 with slash.
-  - Query string rebuilt from `event.request.querystring`, including multi-value entries and keys
-    without a value.
+  - Query string rebuilt from `event.request.querystring`, including multi-value entries. Keys
+    without a value come out as `key=`. Encoded values are re-emitted unchanged.
+  - Syntax limited to what `cloudfront-js-2.0` accepts (research R8).
 
   Write `tests/unit/url-handler.test.mjs`:
   - Load the source with `new Function(source + '; return handler;')`.
@@ -72,8 +73,9 @@ live check verifies their behavior, and the local run of that check needs the he
   Commit: `feat(cdn): add url handler function with unit tests`
 - [ ] T004 [P] [US2] Add `infra/s3/lifecycle.json`: non-current versions expire after 30 days, and
   expired delete markers are removed, in the shape `aws s3api put-bucket-lifecycle-configuration`
-  accepts. Add `infra/s3/bucket-policy.json`: `s3:GetObject` for `cloudfront.amazonaws.com` with
-  `AWS:SourceArn` on `<<DISTRIBUTION_ID>>` (research R12). Commit:
+  accepts. Add `infra/s3/bucket-policy.json` for `cloudfront.amazonaws.com`, with `AWS:SourceArn` on
+  `<<DISTRIBUTION_ID>>`: `s3:GetObject` on objects and `s3:ListBucket` on the bucket (research R12,
+  R9). Commit:
   `feat(infra): add bucket policy and lifecycle rule`
 
 ---
@@ -91,18 +93,22 @@ violations.
   - Name `wr-site-security-headers`.
   - The `SecurityHeadersConfig` values from contracts/cdn.md and the exact CSP string from research
     R11, all with `Override: true`.
+  - `Permissions-Policy` as a `CustomHeadersConfig` item.
 
   Add `scripts/serve-headers.ts` (`npm run serve-headers`):
   - It rewrites the `headers` entry of `serve.json` (`source: "**"`) from the policy.
   - It skips HSTS and removes `upgrade-insecure-requests` from the CSP, with a comment explaining why
     (research R11).
+  - It formats its output with Prettier's API, so `lint` stays green.
 
   Run it to update `serve.json`, and extend `tests/unit/infra-files.test.mjs` so it fails when
   `serve.json` differs from what the script would write. Commit:
   `feat(security): add response headers policy and mirror it locally`
 - [ ] T006 [US4] Write `tests/e2e/security-headers.spec.ts`:
   - On `/`, `/pt/`, `/en/` and `/nope/`, collect `securitypolicyviolation` events with an init script,
-    and expect none after the page settles. The root page redirects, so wait for `/pt/`.
+    and expect none after the page settles. Violations reach the test through `page.exposeBinding`
+    (the root page redirects at once, so an in-page array would be lost). The test also fails on
+    console messages mentioning "Content Security Policy". For the root page, wait for `/pt/`.
   - The theme toggle, mobile menu and language switch still work under the policy (one interaction
     each).
   - Responses for `/pt/` and one `/_next/static/` file carry `Content-Security-Policy`,
@@ -123,7 +129,10 @@ with a notice. `check-site` passes against the local server in CI.
 
 - [ ] T007 [US1] Write `scripts/check-site.ts` (`npm run check-site -- <baseUrl> [--expect-hsts]
   [--expect-cache]`):
-  - It covers the checks of research R15 with `fetch` and `redirect: 'manual'`.
+  - It covers the checks of research R15 with `fetch` and `redirect: 'manual'`, including `/404/` →
+    404.
+  - Content types: HTML, one `.txt` payload, one CSS, one JS and one `.woff2` file, found by
+    following the links in `/pt/`.
   - It prints one `ok`/`FAIL` line per check and exits 1 on failure.
 
   In `.github/workflows/ci.yml` (`checks` job), after the Playwright step:
@@ -142,13 +151,16 @@ with a notice. `check-site` passes against the local server in CI.
     - `concurrency: { group: deploy-production, cancel-in-progress: false }`.
   - Steps, in order:
     1. Variable check (notice, job summary and `configured` output, research R5).
-    2. `download-artifact@v8` into `out/`.
-    3. `configure-aws-credentials@v6` with `vars.AWS_ROLE_ARN` and `vars.AWS_REGION`.
-    4. Sync passes 1–3 (research R6).
-    5. `create-invalidation --paths "/*"` plus `wait invalidation-completed`.
-    6. Sync pass 4.
-    7. `check-site` against `vars.SITE_URL` with `--expect-hsts --expect-cache`.
-    8. Job summary.
+    2. `actions/checkout@v7`.
+    3. `setup-node@v7` (`.nvmrc`, npm cache) and `npm ci`.
+    4. `download-artifact@v8` into `out/`.
+    5. `configure-aws-credentials@v6` with `vars.AWS_ROLE_ARN` and `vars.AWS_REGION`.
+    6. Upload static, assets, pages, without delete, excluding `404/*` and `_not-found/*`
+       (research R6).
+    7. `create-invalidation --paths "/*"` plus `wait invalidation-completed`.
+    8. The same syncs with `--delete`.
+    9. `npm run check-site` against `vars.SITE_URL` with `--expect-hsts --expect-cache`.
+    10. Job summary.
   - Every step after the variable check has `if: steps.vars.outputs.configured == 'true'`.
 
   Commit: `ci: deploy the tested build to s3 and cloudfront on main`
@@ -165,8 +177,9 @@ with a notice. `check-site` passes against the local server in CI.
 - [ ] T009 [US5] Add `workflow_dispatch` with input `ref` (string, optional, description "Commit SHA
   on main to deploy; empty = latest main") to `.github/workflows/ci.yml`:
   - Every `actions/checkout` uses `ref: ${{ inputs.ref || github.sha }}`.
-  - The `deploy` job checks out with `fetch-depth: 0` and fails unless
-    `git merge-base --is-ancestor <ref> origin/main` succeeds (research R3).
+  - The `deploy` job checks out with `fetch-depth: 0`. It passes the input through `env:`, validates
+    it against `^[0-9a-f]{7,40}$`, and fails unless `git merge-base --is-ancestor "$REF" origin/main`
+    succeeds (research R3).
   - `pr-title` keeps running only on `pull_request`.
 
   Commit: `ci: allow manual rollback to an earlier commit of main`
@@ -194,18 +207,23 @@ step has a check.
   - 3 function (paste `infra/cloudfront/url-handler.js`, test it in the console with two events,
     publish).
   - 4 headers policy (values from `infra/cloudfront/response-headers-policy.json`).
-  - 5 distribution (OAC, aliases, certificate, viewer protocol, `CachingOptimized`, function on
-    viewer request, headers policy, default root object, error responses 403/404 → `/404.html`
-    with code 404 and TTL 60, price class all, HTTP/2+3, IPv6, TLS policy).
+  - 5 distribution: pay-as-you-go pricing (flat-rate plans mentioned), OAC, aliases, certificate,
+    viewer protocol, `CachingOptimized`, function on viewer request, headers policy, default root
+    object, error response 404 only → `/404.html` with code 404 and TTL 60, price class all,
+    HTTP/2+3, IPv6, TLS policy. Note that `http://www` takes two hops, which is fine.
   - 6 bucket policy (`infra/s3/bucket-policy.json`).
-  - 7 GitHub OIDC provider and role (both `infra/iam` files, max session 1 h).
+  - 7 GitHub OIDC provider and role (both `infra/iam` files, max session 1 h; copy the `sub`
+    exactly, since it is case-sensitive).
   - 8 Cloudflare DNS (apex and `www` CNAMEs, grey cloud, CAA note).
-  - 9 GitHub environment `production` and variables (data-model.md RepositoryVariables).
+  - 9 GitHub environment `production`, with "Deployment branches and tags" set to `main` only
+    (spec FR-021: without it, a workflow on another branch could get credentials), and its variables
+    (data-model.md RepositoryVariables).
   - 10 first deploy.
   - 11 verification (quickstart.md list).
-  - 12 rollback (manual run with `ref`, or re-run).
-  - 13 troubleshooting: orange cloud, pending certificate, 403 everywhere (bucket policy or OAC),
-    `AccessDenied` in the pipeline (trust `sub`), stale content (invalidation).
+  - 12 rollback: manual run with `ref` (only for commits after this feature), or re-run.
+  - 13 troubleshooting: orange cloud, pending certificate, 403 on every page (bucket policy or OAC,
+    since missing pages are 404), `AccessDenied` in the pipeline (trust `sub`, environment branch
+    rule), stale content (invalidation).
   - 14 teardown, in reverse order.
 
   Each step says what the piece is for, what to fill in, and how to check it. CLI equivalents go in
@@ -221,7 +239,8 @@ step has a check.
   - Add `test:unit`, `check-site` and `serve-headers` to the commands table.
 
   Commit: `docs: document deployment in the readme`
-- [ ] T013 [P] Record decisions in `docs/decisions.md`:
+- [ ] T013 [P] Record decisions in `docs/decisions.md`, including the accepted queueing on `main`
+  (research R2) and the constitution 1.0.1 wording:
   - Deploy job inside CI with the tested artifact.
   - No cancel on `main`.
   - OIDC trust on the `production` environment.

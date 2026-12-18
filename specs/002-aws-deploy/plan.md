@@ -67,7 +67,11 @@ feature 001 unchanged.
 | Constraints | Hosting exactly as the constitution states; agent does not touch AWS/DNS; no Docker | PASS |
 | Workflow | Spec → clarify → plan → checklist → tasks → analyze → blind review → implement → PR | PASS |
 
-Re-check after Phase 1 design: PASS, with no deviations.
+Re-check after Phase 1 design: PASS. The constitution said the function "only rewrites directory
+URLs to index.html", while this design also adds the trailing slash and redirects `www`. Both are URL
+normalization with no business logic, so the constitution gets a PATCH amendment (1.0.1) that words
+the constraint as "only normalizes URLs (folder index, trailing slash, canonical host)". The amendment
+is in this feature's PR.
 
 ## Project Structure
 
@@ -94,7 +98,7 @@ infra/
 │   ├── url-handler.js                     # CloudFront Function (viewer request)
 │   └── response-headers-policy.json       # security headers (also used by local tests)
 ├── s3/
-│   ├── bucket-policy.json                 # OAC read for the distribution only
+│   ├── bucket-policy.json                 # OAC read + list for the distribution only
 │   └── lifecycle.json                     # delete non-current versions after 30 days
 └── iam/
     ├── github-oidc-trust-policy.json      # who may assume the deploy role

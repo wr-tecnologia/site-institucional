@@ -22,16 +22,21 @@ Workflow `.github/workflows/ci.yml`.
   - `concurrency: deploy-production`, no cancel.
   - Steps, in order:
     1. Check variables. If any is missing: notice plus job summary, stop green.
-    2. Checkout (for the ancestry check and scripts); verify `ref` is on `main`.
-    3. Download `site-build` into `out/`.
-    4. Configure AWS credentials (OIDC, role from `vars.AWS_ROLE_ARN`).
-    5. Sync passes 1–3 (research R6).
-    6. Invalidate `/*` and wait.
-    7. Sync pass 4 (delete stale static).
-    8. `npx tsx scripts/check-site.ts "$SITE_URL" --expect-hsts --expect-cache`.
-    9. Job summary: commit, URL, invalidation ID.
+    2. Checkout with full history; validate `ref` (`^[0-9a-f]{7,40}$`, passed via `env:`) and verify
+       it is on `main`.
+    3. `setup-node` + `npm ci` (for `tsx`, used by the live check).
+    4. Download `site-build` into `out/`.
+    5. Configure AWS credentials (OIDC, role from `vars.AWS_ROLE_ARN`).
+    6. Upload static, assets, pages, without delete (research R6).
+    7. Invalidate `/*` and wait.
+    8. Same three syncs with `--delete` (stale files removed).
+    9. `npm run check-site -- "$SITE_URL" --expect-hsts --expect-cache`.
+    10. Job summary: commit, URL, invalidation ID.
 
 ## Permissions used in AWS
+
+The `production` environment accepts deployments only from `main` (set in the runbook), so the
+role's `environment:production` trust cannot be used from another branch.
 
 Exactly those in `infra/iam/deploy-permissions-policy.json`:
 - `s3:ListBucket` on the bucket.

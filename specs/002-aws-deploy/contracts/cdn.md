@@ -11,10 +11,11 @@ Base: `https://wrtecnologia.app`. "→ 301 X" means status 301 with `Location: X
 | `/` | 200, `index.html` (root redirect page) |
 | `/pt/`, `/en/` | 200, `pt/index.html`, `en/index.html` |
 | `/pt` | → 301 `/pt/` |
-| `/pt?x=1&x=2&flag` | → 301 `/pt/?x=1&x=2&flag` |
+| `/pt?x=1&x=2&flag` | → 301 `/pt/?x=1&x=2&flag=` (CloudFront parses `flag` as an empty value) |
 | `/pt/index.html` | 200 (served as is, no redirect) |
 | `/sitemap.xml`, `/robots.txt`, `/og/pt.png`, `/_next/static/...` | 200, file as is |
-| `/does-not-exist/`, `/nope`→`/nope/`, `/foo.png` (missing) | 404 with `404.html` body |
+| `/does-not-exist/`, `/nope`→`/nope/`, `/foo.png` (missing), `/404/`, `/_not-found/` | 404 with `404.html` body |
+| any request when the CDN cannot read the bucket (policy/OAC broken) | 403 (not mapped to the 404 page) |
 
 ## Caching (set on upload as `Cache-Control`)
 
@@ -33,8 +34,11 @@ Base: `https://wrtecnologia.app`. "→ 301 X" means status 301 with `Location: X
 | `X-Content-Type-Options` | `nosniff` |
 | `X-Frame-Options` | `DENY` |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=()` |
 
 ## Origin access
 
 - Direct request to the bucket's S3 URL → 403.
-- The distribution reads with OAC (SigV4). The bucket policy names that distribution only.
+- The distribution reads with OAC (SigV4). The bucket policy allows that distribution only, with
+  `s3:GetObject` on objects and `s3:ListBucket` on the bucket (so missing keys are 404, not 403).
+- Not published: `404/index.html` and `_not-found/index.html` from the build.

@@ -46,19 +46,21 @@ Token format `<<UPPER_SNAKE>>` inside infrastructure files. Allowed tokens:
 2. S3 bucket (private, versioned, encrypted, lifecycle rule).
 3. CloudFront Function `wr-site-url-handler` (published).
 4. Response headers policy `wr-site-security-headers`.
-5. CloudFront distribution: origin = bucket with OAC; aliases; certificate; viewer request function;
-   headers policy; `CachingOptimized`; default root object; custom error responses; price class all.
+5. CloudFront distribution (pay-as-you-go): origin = bucket with OAC; aliases; certificate; viewer
+   request function; headers policy; `CachingOptimized`; default root object; custom error response
+   for 404 only; price class all.
 6. Bucket policy (needs the distribution ID from step 5).
 7. IAM OIDC provider for GitHub, and role `wr-site-deploy` with trust and inline permissions.
 8. Cloudflare DNS: apex and `www` CNAMEs to the distribution domain, DNS only.
-9. GitHub `production` environment and variables.
+9. GitHub `production` environment, restricted to the `main` branch, and its variables.
 
 ## State of the deploy job
 
 ```text
 not configured ──(all variables set)──▶ configured
-configured: credentials → sync static → sync pages (delete) → sync assets (delete)
-           → invalidate + wait → delete stale static → live check
+configured: checkout + ancestry → npm ci → download build → credentials
+           → upload static, assets, pages (no delete) → invalidate + wait
+           → same syncs with delete → live check
 any step fails → job fails (red), later steps skipped; previous version stays live
 except: failure after the pages sync means the new version is partly live; the next deploy fixes it
 ```

@@ -21,6 +21,10 @@
   keeps at most one pending run per group, so the latest merge wins.
 - **Alternatives**: keep cancelling on `main` (a merge during an upload could leave a half-synced
   bucket).
+- **Consequences, accepted**: on `main`, run B's checks wait for run A's whole run, including the
+  deploy, because both share `ci-refs/heads/main`. A third run C replaces a pending B. Manual
+  dispatches from `main` share the group, so "last one wins" includes rollbacks. SC-001's 10 minutes
+  includes this queue time; with ~5-minute runs it holds for one queued merge.
 
 ## R3. Manual rollback
 
@@ -28,6 +32,10 @@
   checks out that commit. The deploy job first fetches `main` and runs
   `git merge-base --is-ancestor <ref> origin/main`; if the commit is not on `main`, it fails
   (FR-009). Without `ref`, it uses the head of `main`.
+- The input reaches shell steps only through `env:` (never `${{ inputs.ref }}` inside `run:`, which
+  allows script injection). The step validates it against `^[0-9a-f]{7,40}$` first.
+- Limit: the workflow file comes from `main`, but scripts come from the old commit. Rollback works for
+  commits made after this feature; the runbook says so.
 - **Alternatives**: re-run an old workflow run in the Actions UI (works too, and the runbook mentions
   it, but artifacts expire after the retention period).
 
@@ -41,6 +49,11 @@
   - The deploy job declares `environment: production` and `permissions: id-token: write` at job level
     only. Pull request jobs never get `id-token: write`, and fork pull requests cannot reach the
     environment (FR-010, FR-021).
+  - The `sub` pins the environment, not the branch. The `production` environment is therefore set to
+    "Deployment branches and tags: Selected branches → `main`". A workflow pushed on another branch
+    that names `production` is refused by GitHub before it gets a token. Required reviewers are an
+    optional extra (not used: every merge should deploy). `StringEquals` is case-sensitive, so the
+    runbook asks to copy the `sub` exactly.
   - `aws-actions/configure-aws-credentials@v6` with `role-to-assume` and `aws-region`.
 - **Rationale**: short-lived credentials (one hour), nothing stored. The `sub` claim pins one
   repository and one environment.
@@ -58,19 +71,25 @@
 
 ## R6. Upload order and cache headers
 
-- **Decision**: AWS CLI `s3 sync` in four passes. Each pass uses `--exclude "*"` and `--include`
-  filters. `--delete` only removes keys that match the pass's filters.
-  1. `_next/static/**`, uploaded with `Cache-Control: public, max-age=31536000, immutable`, no
-     `--delete`.
-  2. `*.html`, `*.txt`, `sitemap.xml`, `robots.txt`, uploaded with
-     `Cache-Control: public, max-age=0, must-revalidate`, with `--delete`.
-  3. Everything else (images, icons, OG), uploaded with `Cache-Control: public, max-age=86400`, with
-     `--delete`.
-  4. After the invalidation: `_next/static/**` again with `--delete`. Nothing is uploaded, because
-     pass 1 did it. Stale hashed files are removed (FR-006).
-- Content types: the CLI guesses from the extension. `.txt` maps to `text/plain` and `.woff2` to
-  `font/woff2` on the runner's mime table. `check-site.ts` asserts the HTML and the CSS/JS content
-  types after deploy.
+- **Decision**: AWS CLI `s3 sync` in three categories, each with `--exclude "*"` and `--include`
+  filters (plus `--exclude "404/*" --exclude "_not-found/*"` everywhere, FR-005). `--delete` only
+  removes keys that match the pass's filters.
+  - Categories and headers:
+    - **static**: `_next/static/*` → `Cache-Control: public, max-age=31536000, immutable`.
+    - **assets**: everything that is not static and not a page → `public, max-age=86400`.
+    - **pages**: `*.html`, `*.txt`, `sitemap.xml`, `robots.txt` → `public, max-age=0, must-revalidate`.
+  - Order:
+    1. Upload static, then assets, then pages, all without `--delete`. A new page only goes live after
+       every file it references exists.
+    2. Invalidate (R7).
+    3. Run the same three syncs again with `--delete` and the same `--cache-control`. Normally
+       nothing is uploaded; stale files are removed only now (FR-006).
+  - A small shell function in the workflow (`sync_category <name> <delete?>`) keeps the filters in
+    one place.
+- Content types: the CLI guesses from the extension. `.txt` should map to `text/plain` and `.woff2`
+  to `font/woff2` on the runner's mime table. `check-site.ts` asserts the content types of the HTML,
+  one `.txt` payload, one CSS, one JS and one `.woff2` file after deploy, so a wrong mapping fails
+  loudly.
 - **Alternatives**:
   - A single `sync --delete` with one cache header (HTML would be cached for too long, or static
     files too short).
@@ -90,8 +109,13 @@
   2. If uri ends with `/`: append `index.html` and pass the request on.
   3. If the last path segment has no `.`: return 301 to uri + `/` + query string.
   4. Otherwise, pass the request on unchanged.
-- The query string is rebuilt from `event.request.querystring`, supporting multi-value entries and
-  keys without a value. The `Location` uses a relative path for rule 3 (same host) and an absolute
+- The query string is rebuilt from `event.request.querystring`, supporting multi-value entries.
+  CloudFront parses `?flag` and `?flag=` the same way (empty value), so both come out as `flag=`.
+  This normalization is documented and tested. Values are re-emitted as received (already encoded),
+  never encoded twice.
+- The code sticks to syntax the `cloudfront-js-2.0` runtime accepts (ES5 plus `const`/`let`, arrow
+  functions and template literals). Node accepts more, so the runbook keeps the console's "Test
+  function" step. The `Location` uses a relative path for rule 3 (same host) and an absolute
   URL for rule 1.
 - Tests: `tests/unit/url-handler.test.mjs` reads the file, evaluates it with
   `new Function(source + '; return handler;')` (the runtime has no module system), and calls
@@ -105,9 +129,11 @@
 - **Decision**:
   - Viewer protocol policy "Redirect HTTP to HTTPS" (FR-015).
   - Default root object `index.html`.
-  - Custom error responses: 403 and 404 from the origin → `/404.html` with response code 404 and an
-    error caching TTL of 60 seconds. With OAC and no `s3:ListBucket` for CloudFront, a missing key
-    comes back as 403. Mapping it covers both cases (FR-016).
+  - The bucket policy also grants `s3:ListBucket` to the distribution (R12), so S3 answers a missing
+    key with 404 instead of 403.
+  - Custom error response: only 404 from the origin → `/404.html` with response code 404 and an error
+    caching TTL of 60 seconds. A 403 stays a 403 and points to an access problem (bucket policy, OAC)
+    instead of looking like a missing page (FR-016).
 - Minimum TLS policy `TLSv1.2_2021`, HTTP/2 and HTTP/3 on, IPv6 on.
 
 ## R10. Cache policy
@@ -126,6 +152,7 @@
   - `X-Content-Type-Options: nosniff`.
   - `X-Frame-Options: DENY`.
   - `Referrer-Policy: strict-origin-when-cross-origin`.
+  - Custom header `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()`.
   - `Content-Security-Policy`:
     `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests`
 - Why `'unsafe-inline'`: the static build has about 17 inline scripts per page, and they change every
@@ -135,8 +162,11 @@
   of `serve.json`, so the Playwright server sends the same headers. Two exceptions: HSTS, which
   browsers ignore on `http://localhost`, and `upgrade-insecure-requests`, which would break plain
   HTTP locally. `tests/unit/infra-files.test.mjs` fails if `serve.json` drifts from the policy file.
-  `tests/e2e/security-headers.spec.ts` listens for `securitypolicyviolation` events on `/`, `/pt/`,
-  `/en/` and the 404 (FR-020).
+  `tests/e2e/security-headers.spec.ts` reports `securitypolicyviolation` events to the test through
+  `page.exposeBinding`, because the root page navigates away at once and an in-page array would be
+  lost. It also fails on console messages that mention "Content Security Policy". It covers `/`,
+  `/pt/`, `/en/` and the 404 (FR-020).
+- `serve-headers.ts` formats its output with Prettier's API, so `lint` and the drift test stay stable.
 - **Alternatives**:
   - The managed `SecurityHeadersPolicy` (has no CSP).
   - A per-page `<meta>` CSP with hashes injected after build (cannot set `frame-ancestors`, and adds
@@ -151,8 +181,10 @@
   - Default SSE-S3 encryption.
   - Versioning on, with the lifecycle rule from `infra/s3/lifecycle.json` (non-current versions
     expire after 30 days; expired delete markers removed).
-  - Bucket policy grants `s3:GetObject` to `cloudfront.amazonaws.com` with condition
-    `AWS:SourceArn = arn:aws:cloudfront::<<ACCOUNT_ID>>:distribution/<<DISTRIBUTION_ID>>`.
+  - Bucket policy grants `cloudfront.amazonaws.com`, with condition
+    `AWS:SourceArn = arn:aws:cloudfront::<<ACCOUNT_ID>>:distribution/<<DISTRIBUTION_ID>>`:
+    - `s3:GetObject` on `arn:aws:s3:::<<BUCKET_NAME>>/*`;
+    - `s3:ListBucket` on `arn:aws:s3:::<<BUCKET_NAME>>`, so missing keys return 404 (R9).
 - **Alternatives**: no versioning (spec clarification chose versioning).
 
 ## R13. Deploy role permissions (least privilege)
@@ -176,7 +208,7 @@
   `redirect: 'manual'`. It checks:
   - `/`, `/pt/`, `/en/`, `/sitemap.xml`, `/robots.txt` → 200, with the right content type.
   - `/pt` → 301 to `/pt/`.
-  - `/does-not-exist/` → 404, with the 404 page text.
+  - `/does-not-exist/` and `/404/` → 404, with the 404 page text.
   - Security headers on `/pt/` and on one `_next/static` asset (`X-Content-Type-Options`,
     `Referrer-Policy`, `X-Frame-Options`, `Content-Security-Policy`, and HSTS when
     `--expect-hsts`).
@@ -197,6 +229,9 @@
   - ACM validation CNAMEs are added in Cloudflare, also DNS only.
   - Apex `CAA` records allowing `amazon.com` are recommended in the runbook (only needed if CAA
     records already exist).
+- CloudFront pricing: the console now offers flat-rate plans next to pay-as-you-go. The runbook picks
+  pay-as-you-go, whose always-free tier covers this traffic, with "price class all". The flat-rate
+  plans are mentioned with a note to check their limits before switching.
 - **Alternatives**:
   - Move DNS to Route 53 (costs US$ 0.50/month, and the user chose Cloudflare).
   - Proxy through Cloudflare (double CDN, the TLS chain gets more complex).

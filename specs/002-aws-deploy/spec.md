@@ -178,6 +178,10 @@ that version.
   redirect.
 - A request for `/index.html` or `/pt/index.html`: served as is (no redirect loop).
 - The pull request workflow from a fork: never gets AWS credentials.
+- A workflow added on another branch that asks for the `production` environment: GitHub refuses the
+  job because the environment only accepts `main`.
+- Rollback to a commit from before this feature: not supported (that commit has no deploy job or
+  check script); the runbook says so.
 
 ## Requirements *(mandatory)*
 
@@ -199,7 +203,9 @@ that version.
   - HTML, `.txt` (React Server Component payloads), `sitemap.xml`, `robots.txt`: no caching without
     revalidation.
   - Everything else (images, icons, fonts outside `_next/static`): cacheable for one day.
-  - Content types MUST match file extensions (HTML, CSS, JS, PNG, XML, TXT, JSON, WOFF2).
+  - Content types MUST match file extensions (HTML, CSS, JS, PNG, XML, TXT, WOFF2).
+  - Build files that only duplicate the 404 page (`404/index.html`, `_not-found/index.html`) MUST NOT
+    be published, so `/404/` does not answer 200.
 - **FR-006**: After the upload, the pipeline MUST refresh the CDN's cached copies with a single
   wildcard request (one billable path), then remove hashed files under `/_next/static/` that are no
   longer in the build.
@@ -222,7 +228,9 @@ that version.
 - **FR-014**: Requests to `www.wrtecnologia.app` MUST be permanently redirected to
   `https://wrtecnologia.app` with the same path and query string.
 - **FR-015**: HTTP requests MUST be redirected to HTTPS.
-- **FR-016**: A request for a missing object MUST return the build's `404.html` with status 404.
+- **FR-016**: A request for a missing object MUST return the build's `404.html` with status 404,
+  while an access problem between the CDN and the bucket MUST still show up as an error (403) instead
+  of being disguised as a missing page.
 - **FR-017**: The URL handling code MUST hold no other logic (no language detection: that stays in the
   browser, per feature 001) and MUST be covered by automated tests that run in CI.
 
@@ -240,11 +248,14 @@ that version.
   - `X-Content-Type-Options: nosniff`.
   - `Referrer-Policy: strict-origin-when-cross-origin`.
   - `X-Frame-Options: DENY`.
+  - `Permissions-Policy` that turns off camera, microphone, geolocation and payment.
 - **FR-020**: The content security policy MUST be tested locally against the build: the page tests
   run with the same headers and fail on any violation.
 - **FR-021**: The role used by the pipeline MUST allow only: listing, reading, writing and deleting
   objects in the site bucket, and creating invalidations on the site distribution. Its trust MUST be
-  limited to this repository's `production` environment.
+  limited to this repository's `production` environment, and that environment MUST accept
+  deployments only from the `main` branch, so a workflow on any other branch cannot obtain
+  credentials.
 
 **Runbook and infrastructure documents**
 
