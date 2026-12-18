@@ -3,11 +3,13 @@ import type { ReactNode } from 'react'
 import '../globals.css'
 
 import { fontVariables } from '../fonts'
+import { htmlLang, isLocale, locales } from '@/i18n/config'
+import { themeScript } from '@/lib/inline-scripts'
 
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return [{ locale: 'pt' }]
+  return locales.map((locale) => ({ locale }))
 }
 
 export default async function LocaleLayout({
@@ -18,9 +20,15 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
+  if (!isLocale(locale)) throw new Error(`Unknown locale "${locale}"`)
+
   return (
-    <html lang={locale === 'pt' ? 'pt-BR' : 'en'} className={fontVariables}>
-      <body>{children}</body>
+    // data-theme and the js/no-js class are set by themeScript before the first paint.
+    <html lang={htmlLang(locale)} className={`no-js ${fontVariables}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="min-h-dvh font-sans">{children}</body>
     </html>
   )
 }
