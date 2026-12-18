@@ -16,7 +16,9 @@
     "og": "tsx scripts/generate-og.tsx",
     "lhci": "lhci autorun",
     "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
-    "serve-headers": "node scripts/serve-headers.mjs"
+    "serve-headers": "node scripts/serve-headers.mjs",
+    "check-site": "tsx scripts/check-site.ts",
+    "postbuild": "node scripts/prune-export.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

@@ -1,5 +1,5 @@
 /**
- * Mirrors the production security headers (infra/cloudfront/response-headers-policy.json) into
+ * Writes serve.json for the local test server. It mirrors the production security headers (infra/cloudfront/response-headers-policy.json) into
  * serve.json, so the local test server behaves like CloudFront. Run with `npm run serve-headers`.
  *
  * Two differences, both because the local server is plain http://localhost:
@@ -36,6 +36,9 @@ export function serveConfig(policy) {
   return {
     trailingSlash: true,
     directoryListing: false,
+    // Folder index only for the real pages. With `true`, serve would also answer /404/ from
+    // 404.html with status 200; CloudFront answers it 404 (the folder does not exist).
+    cleanUrls: ['/', '/pt', '/en'],
     headers: [{ source: '**', headers: localHeadersFromPolicy(policy) }],
   }
 }

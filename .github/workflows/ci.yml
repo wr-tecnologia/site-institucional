@@ -71,6 +71,15 @@ jobs:
       - name: E2E and accessibility tests
         run: npm run test:e2e
 
+      - name: Live-site check against the local build
+        run: |
+          npx serve out -l 3002 -c ../serve.json --no-port-switching > /dev/null 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -fsS -o /dev/null http://localhost:3002/pt/ && break
+            sleep 1
+          done
+          npm run check-site -- http://localhost:3002
+
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v7

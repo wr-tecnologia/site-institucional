@@ -127,7 +127,7 @@ configured, and verifies the live site.
 **Independent Test**: on a PR the `deploy` job does not run. On `main` without variables it ends green
 with a notice. `check-site` passes against the local server in CI.
 
-- [ ] T007 [US1] Write `scripts/check-site.ts` (`npm run check-site -- <baseUrl> [--expect-hsts]
+- [X] T007 [US1] Write `scripts/check-site.ts` (`npm run check-site -- <baseUrl> [--expect-hsts]
   [--expect-cache]`):
   - It covers the checks of research R15 with `fetch` and `redirect: 'manual'`, including `/404/` →
     404.
@@ -139,6 +139,10 @@ with a notice. `check-site` passes against the local server in CI.
   - Start `npx serve out -l 3002 -c ../serve.json` in the background.
   - Wait for it to answer.
   - Run `npm run check-site -- http://localhost:3002`.
+
+  Also add a `postbuild` script (`scripts/prune-export.mjs`) that removes `out/404/` and
+  `out/_not-found/` (spec FR-005), and limit `cleanUrls` in `serve.json` to the real pages so the
+  local server answers `/404/` with 404 like CloudFront.
 
   Commit: `feat(deploy): add live site check and run it against the local build`
 - [ ] T008 [US1] Update `.github/workflows/ci.yml` for deploys (contracts/pipeline.md):

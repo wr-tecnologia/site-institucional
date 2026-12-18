@@ -1,6 +1,7 @@
 {
   "trailingSlash": true,
   "directoryListing": false,
+  "cleanUrls": ["/", "/pt", "/en"],
   "headers": [
     {
       "source": "**",
