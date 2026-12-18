@@ -57,6 +57,8 @@ test.describe('layout', () => {
   }
 
   test('every image loads', async ({ page }) => {
+    // Nothing keeps moving (the client logo strip), so scrolling an image into view settles.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(localePath('pt'), { waitUntil: 'load' })
     // Lazy images (the founder photo) only load near the viewport: bring each one into view.
     for (const img of await page.locator('img').all()) {

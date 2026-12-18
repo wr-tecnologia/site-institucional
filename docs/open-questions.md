@@ -3,7 +3,8 @@
 Decisões de produto que dependem do Wesley.
 
 - [ ] **Preview por PR:** só produção por enquanto (sugestão) ou ambiente de preview por PR?
-- [ ] **Logos dos clientes:** Kontik, Zupper, Elyon, mr.print, Ampliz, CargoBR, Ticto, Invisto/FineWolf. O Wesley envia depois; até lá, os nomes aparecem como texto.
+- [ ] **Logos que faltam (feature 006):** FineWolf, CargoBR e Invisto aparecem como nome escrito na faixa de clientes. Mandar o site oficial ou o arquivo (de preferência SVG) de cada um. As outras seis vieram dos sites oficiais e dos repositórios do Grupo Elyon (decisão 036).
+- [ ] **Faixa de clientes (feature 006):** revisar o subtítulo "Clientes no Brasil e nos Estados Unidos." / "Clients in Brazil and the United States." e a etiqueta "EUA"/"USA" na FineWolf. Confirmar que cada cliente aceita ter a logo no site (Elyon inclusive, já que mr.print e Ampliz vieram dos repositórios internos).
 - [x] **Foto do fundador:** `perfil_2.jpg` (a mais clara e mais recente), publicada na feature 003.
 - [ ] **Tema final:** claro, escuro ou manter os dois com botão.
 - [ ] **Mensagem pré-preenchida do WhatsApp** (decidida na clarificação da spec 001): "Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto." / "Hi! I found WR Tecnologia's website and would like to talk about a project." Ajustar o texto se quiser.

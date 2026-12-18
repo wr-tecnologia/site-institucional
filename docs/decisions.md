@@ -438,3 +438,30 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 **Alternativas:** manter o celular só trocando os números (continuaria parecendo um app de finanças); um terminal com comandos de deploy (texto demais num espaço pequeno, e "deploy" não diz nada para quem não é técnico); tirar o sublinhado (perde o destaque que a marca usa).
 
 **Consequência:** a IA do Juntos aparece só na seção Soluções. Um teste garante que o visual do hero não tenha valores em R$ nem as palavras saldo, IA ou categorização, e outros checam que nada se sobrepõe no celular e que o sublinhado tem folga.
+
+## 036 — Faixa de logos dos clientes em uma cor só
+
+- **Contexto:** o Wesley pediu as logos dos clientes numa faixa passando, todas na mesma cor neutra (como outros sites mostram "quem usa"), e destacar que a FineWolf é dos EUA.
+- **Decisão:**
+  - **Onde:** no topo da seção Clientes, acima dos cards. Os cards continuam mostrando qual marca é de qual grupo.
+  - **Origem de cada logo** (só fontes oficiais, para nunca mostrar a logo de outra empresa com o mesmo nome):
+    - Kontik: SVG do cabeçalho de kontik.com.br, recortado no "kontik" (sem "Business Travel");
+    - Zupper: SVG do cabeçalho de zupper.com.br;
+    - Ticto: ticto.com.br/logo.svg;
+    - Gráfica Elyon: logo do cabeçalho de graficaelyon.com.br;
+    - mr.print e Ampliz: arquivos dos próprios repositórios dos produtos do Grupo Elyon;
+    - FineWolf, CargoBR e Invisto: sem fonte oficial confirmada (finewolf.com é de outra pessoa e cargobr.com não existe), então aparecem como o nome escrito, na mesma cor, até o Wesley mandar as logos.
+  - **Cor única:** cada logo é desenhada com uma máscara CSS (`mask-image`) pintada com `--color-muted`, a mesma cor dos textos secundários. A cor vem do token do tema, então fica igual em todas as logos, no tema claro, no escuro e sem JavaScript. As cores originais dos arquivos nunca aparecem.
+  - **Movimento:** a faixa só se move com JavaScript ligado e sem "reduzir movimento" no sistema. Pausa com o botão "Pausar animação" (primeiro item da faixa, 44×44 px) e, em aparelhos com mouse, enquanto o ponteiro está sobre as logos. O foco do teclado não pausa sozinho: com o foco no botão, "retomar" pareceria quebrado (achado da revisão do PR). Sem JavaScript ou com movimento reduzido, as logos ficam paradas, em linhas centralizadas. Assim, sempre que há movimento existe como parar (WCAG 2.2.2).
+  - **Loop sem emenda:** duas cópias iguais da lista lado a lado e a animação anda −50 %. A segunda cópia fica escondida de leitores de tela (`aria-hidden` + `inert`).
+  - **Segurança:** SVG de terceiros pode trazer script. Os três SVGs foram reescritos só com formas, e um teste unitário (`tests/unit/client-logos.test.mjs`) falha se aparecer elemento ou atributo fora da lista, ou se um arquivo passar de 12 KB.
+  - **FineWolf:** etiqueta "EUA"/"USA" na faixa e no card (o leitor de tela ouve "Estados Unidos" uma vez só), e o subtítulo "Clientes no Brasil e nos Estados Unidos.".
+- **Alternativas:**
+  - `filter: brightness(0)` nas imagens: dá preto ou branco puro, diferente da cor dos nomes escritos.
+  - Biblioteca de carrossel: JavaScript a mais para algo que o CSS resolve.
+  - Faixa logo abaixo do hero: mais destaque, mas repete o título "Empresas que confiam na WR".
+- **Consequência:**
+  - As logos são marcas dos clientes, mostradas com autorização do Wesley como lista de clientes. Se algum cliente pedir, a logo sai: basta trocar `logo` por `null` em `src/content/site.ts`, e o nome continua em texto.
+  - Recolorir pode contrariar o manual de marca de algum cliente; se isso acontecer, usar a versão monocromática oficial.
+  - Trocar ou adicionar uma logo: colocar o arquivo em `public/clients/` e ajustar `clientLogos` (tamanho do arquivo e `displayHeight` para equilíbrio visual).
+  - O loop sem emenda precisa que uma cópia da lista seja mais larga que a faixa (hoje ≈ 1 400 px contra 1 048 px). Se a lista encolher muito (remover várias empresas), aparece um vão: aí repetir os itens dentro de cada cópia.

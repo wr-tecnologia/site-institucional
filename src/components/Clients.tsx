@@ -3,6 +3,8 @@ import Image from 'next/image'
 import { site, type Brand, type ClientGroup, type LogoTile } from '@/content/site'
 import type { Dictionary } from '@/i18n/types'
 
+import { CountryTag } from './CountryTag'
+import { LogoMarquee } from './LogoMarquee'
 import { Section } from './Section'
 
 const tileClass: Record<Exclude<LogoTile, null>, string> = {
@@ -36,7 +38,7 @@ function GroupHeading({ group }: { group: ClientGroup }) {
   )
 }
 
-function BrandChip({ brand }: { brand: Brand }) {
+function BrandChip({ brand, t }: { brand: Brand; t: Dictionary }) {
   if (brand.logo) {
     return (
       <li
@@ -47,8 +49,9 @@ function BrandChip({ brand }: { brand: Brand }) {
     )
   }
   return (
-    <li className="border-tag-line bg-tag-bg text-tag rounded-full border px-3.5 py-1.5 font-mono text-[13px]">
-      {brand.name}
+    <li className="border-tag-line bg-tag-bg text-tag inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[13px]">
+      <span>{brand.name}</span>
+      {brand.country === 'us' && <CountryTag {...t.clients.countryUs} />}
     </li>
   )
 }
@@ -72,7 +75,7 @@ function GroupCard({ group, t }: { group: ClientGroup; t: Dictionary }) {
           <p className="text-subtle mb-2.5 text-[13px] md:mb-2.5">{t.clients.brandsLabel}</p>
           <ul className="flex flex-wrap gap-2">
             {group.brands.map((brand) => (
-              <BrandChip key={brand.name} brand={brand} />
+              <BrandChip key={brand.name} brand={brand} t={t} />
             ))}
           </ul>
         </div>
@@ -84,6 +87,15 @@ function GroupCard({ group, t }: { group: ClientGroup; t: Dictionary }) {
 export function Clients({ t }: { t: Dictionary }) {
   return (
     <Section id="clients" eyebrow={t.clients.eyebrow} title={t.clients.title}>
+      <p className="text-muted mt-4 text-lg">{t.clients.subtitle}</p>
+      <div className="mt-10">
+        <LogoMarquee
+          logos={site.clientLogos}
+          label={t.clients.marquee.label}
+          pauseLabel={t.clients.marquee.pause}
+          countryUs={t.clients.countryUs}
+        />
+      </div>
       <ul className="mt-12 grid gap-5 md:grid-cols-2">
         {site.clientGroups.map((group) => (
           <GroupCard key={group.id} group={group} t={t} />

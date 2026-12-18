@@ -10,6 +10,21 @@ export type Brand = {
   /** Path under /public, e.g. '/clients/zupper.png'. null → the name is shown as text. */
   logo: string | null
   logoTile: LogoTile
+  /** Marks a company outside Brazil (shown as a small country tag). */
+  country?: 'us'
+}
+
+/** One company in the client logo strip (feature 006). */
+export type ClientLogo = {
+  name: string
+  /** Path under /public/clients. null → the name is set in the display font, same colour. */
+  logo: string | null
+  /** Intrinsic size of the file, for its aspect ratio. */
+  width: number
+  height: number
+  /** Display height in px (20–36), tuned so marks and wordmarks look the same size. */
+  displayHeight: number
+  country?: 'us'
 }
 
 export type ClientGroup = {
@@ -44,6 +59,8 @@ export type SiteConfig = {
     photo: string | null
   }
   clientGroups: ClientGroup[]
+  /** Logo strip order (spec 006, US1-1). Sources: docs/decisions.md, decision 036. */
+  clientLogos: ClientLogo[]
 }
 
 const brand = (name: string): Brand => ({ name, logo: null, logoTile: null })
@@ -110,9 +127,26 @@ export const site: SiteConfig = {
       logo: null,
       logoTile: null,
       logoReplacesName: false,
-      brands: [brand('FineWolf'), brand('Invisto')],
+      brands: [{ ...brand('FineWolf'), country: 'us' }, brand('Invisto')],
       kind: 'brands',
       wide: true,
     },
+  ],
+  clientLogos: [
+    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 30 },
+    { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 20 },
+    {
+      name: 'Gráfica Elyon',
+      logo: '/clients/elyon.webp',
+      width: 175,
+      height: 96,
+      displayHeight: 36,
+    },
+    { name: 'mr.print', logo: '/clients/mrprint.webp', width: 359, height: 96, displayHeight: 26 },
+    { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 26 },
+    { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 30 },
+    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 22 },
+    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 22 },
+    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 22, country: 'us' },
   ],
 }

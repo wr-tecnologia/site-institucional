@@ -74,9 +74,9 @@ src/
     global-not-found.tsx   bilingual 404
     globals.css      theme tokens and base styles
     sitemap.ts · robots.ts · icon.png · apple-icon.png
-  components/        Header, Hero (+ HeroVisual), Services, Solutions (Juntos), About, Clients,
-                     FinalCta, Footer, toggles
-  content/site.ts    language-neutral data: contact, founder, client groups
+  components/        Header, Hero (+ HeroVisual), Services, Solutions (Juntos), About, Clients
+                     (+ LogoMarquee), FinalCta, Footer, toggles
+  content/site.ts    language-neutral data: contact, founder, client groups, client logos
   i18n/              locales, dictionary type, pt and en dictionaries
   lib/               links, age, inline scripts
 scripts/generate-og.tsx    Open Graph image generator
