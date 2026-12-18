@@ -42,7 +42,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
 
 ## Phase 2: User Story 2 - See who is behind the company (P2)
 
-- [ ] T002 [US2] Add `sharp` as an explicit devDependency (installed version),
+- [X] T002 [US2] Add `sharp` as an explicit devDependency (installed version),
   `scripts/prepare-founder-photo.mjs` (plan "Founder photo"; npm script `photo:founder`) and generate
   `public/founder/wesley.webp` from `~/Downloads/perfil_2.jpg` (expected 674×780).
   Commit: `chore(about): add the founder photo and the script that prepares it`
