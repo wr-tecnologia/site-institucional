@@ -56,7 +56,7 @@ live check verifies their behavior, and the local run of that check needs the he
 
 **Independent Test**: `npm run test:unit` covers every row of the URL table in contracts/cdn.md.
 
-- [ ] T003 [US2] Write `infra/cloudfront/url-handler.js`:
+- [X] T003 [US2] Write `infra/cloudfront/url-handler.js`:
   - Runtime `cloudfront-js-2.0`, a single `function handler(event)`, no imports.
   - Rules in the order of research R8: `www` → apex 301, trailing slash → `index.html`, no extension
     → 301 with slash.
