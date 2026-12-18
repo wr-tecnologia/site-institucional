@@ -1,38 +1,11 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens. Components use only these tokens (never `dark:` variants), so the
- * no-JS `prefers-color-scheme` fallback below themes everything.
- * Light values come from brand/prototipo-site.html, dark values from brand/identidade-visual.html.
- * Greys and link colors were darkened/lightened where the originals fail WCAG AA
- * (see docs/decisions.md, decision 014).
+ * Design tokens: one dark theme (feature 012), from brand/identidade-visual.html. Components use
+ * only these tokens. Greys and link colours were adjusted where the originals fail WCAG AA
+ * (docs/decisions.md, decisions 014 and 042).
  */
 :root {
-  color-scheme: light;
-  --color-bg: #faf9fe;
-  --color-surface: #ffffff;
-  --color-card: #faf9fe;
-  --color-ink: #15122a;
-  --color-ink-2: #4a4568;
-  --color-muted: #5e5680;
-  --color-subtle: #665e8a;
-  --color-primary: #6345e8;
-  --color-tag: #5c3fb0;
-  --color-tag-bg: rgb(124 92 252 / 0.1);
-  --color-tag-line: rgb(124 92 252 / 0.25);
-  --color-line: rgb(20 18 42 / 0.08);
-  --color-control: #8079a0;
-  --color-header: rgb(250 249 254 / 0.85);
-  --color-focus: #6345e8;
-  --color-success: #0ea968;
-  --color-on-action: #ffffff;
-  --color-juntos: #0b6e55;
-  --color-juntos-tile: #16a075;
-  --color-juntos-soft: rgb(14 138 107 / 0.14);
-  --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.32);
-}
-
-:root[data-theme='dark'] {
   color-scheme: dark;
   --color-bg: #0a0816;
   --color-surface: #0e0b1f;
@@ -50,35 +23,11 @@
   --color-header: rgb(10 8 22 / 0.85);
   --color-focus: #a58dff;
   --color-success: #34d399;
+  --color-on-action: #ffffff;
   --color-juntos: #34c79a;
+  --color-juntos-tile: #16a075;
   --color-juntos-soft: rgb(52 199 154 / 0.14);
   --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
-}
-
-/* No JavaScript: follow the device setting (the pre-paint script sets data-theme otherwise). */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --color-bg: #0a0816;
-    --color-surface: #0e0b1f;
-    --color-card: #13102a;
-    --color-ink: #f4f2ff;
-    --color-ink-2: #c8c2e8;
-    --color-muted: #a99fe0;
-    --color-subtle: #9a93b5;
-    --color-primary: #a58dff;
-    --color-tag: #c8c2e8;
-    --color-tag-bg: rgb(124 92 252 / 0.18);
-    --color-tag-line: rgb(124 92 252 / 0.4);
-    --color-line: rgb(244 242 255 / 0.09);
-    --color-control: #7c7599;
-    --color-header: rgb(10 8 22 / 0.85);
-    --color-focus: #a58dff;
-    --color-success: #34d399;
-    --color-juntos: #34c79a;
-    --color-juntos-soft: rgb(52 199 154 / 0.14);
-    --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
-  }
 }
 
 @theme inline {
@@ -187,12 +136,6 @@
   }
   html.js .no-js-only {
     display: none !important;
-  }
-
-  /* Theme toggle content for the current theme (works before hydration). */
-  html:not([data-theme='dark']) .theme-when-dark,
-  html[data-theme='dark'] .theme-when-light {
-    display: none;
   }
 }
 
@@ -406,7 +349,7 @@
 /* Hero glow (feature 011): painted by the full-width hero section so it never ends in a straight
    line on screens wider than the 1200 px column. Up to 1200 px it matches the old glow exactly
    (anchor 92 % across); wider, it stays over the column's right side (50 % + 504 px = 92 % of
-   1200 px) and grows with the screen, capped for 4K. */
+   1200 px) and grows with the screen, up to 1600 × 900 px (reached at about 3200 px). */
 .hero-glow {
   background-image: radial-gradient(
     min(max(820px, 50vw), 1600px) min(max(460px, 28vw), 900px) at min(92%, calc(50% + 504px)) -12%,
