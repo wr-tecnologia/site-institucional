@@ -78,8 +78,7 @@ export function Footer({ t }: { t: Dictionary }) {
             <Column id="footer-contact" heading={f.headings.contact}>
               <li>
                 <WhatsAppLink t={t} className={linkClass}>
-                  WhatsApp ·&nbsp;
-                  <span className="whitespace-nowrap">{site.contact.phoneDisplay}</span>
+                  <span className="whitespace-nowrap">WhatsApp · {site.contact.phoneDisplay}</span>
                 </WhatsAppLink>
               </li>
               <li>

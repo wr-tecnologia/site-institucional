@@ -88,7 +88,12 @@ test.describe('mobile menu', () => {
     await page.setViewportSize({ width: 1100, height: 800 })
     // Wait for the media-query listener to close the menu before going back (under load the
     // change event can arrive after a second resize, which made this test flaky).
-    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    // The button is renamed "Fechar menu" while open and hidden at this width: find it by the
+    // element it controls instead of by its name.
+    await expect(page.locator('button[aria-controls="mobile-menu"]')).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    )
     await page.setViewportSize({ width: 900, height: 800 })
     await expect(page.locator('#mobile-menu')).toBeHidden()
     await expect(button).toHaveAttribute('aria-expanded', 'false')

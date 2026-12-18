@@ -85,6 +85,12 @@ test.describe('footer layout', () => {
       (await f.getByRole('heading', { level: 2, name }).boundingBox())!.y
     return {
       brand: (await f.getByText(pt.footer.description).boundingBox())!.y,
+      brandRight: await f
+        .getByText(pt.footer.description)
+        .evaluate((el) => el.getBoundingClientRect().right),
+      siteLeft: (await f
+        .getByRole('heading', { level: 2, name: pt.footer.headings.site })
+        .boundingBox())!.x,
       site: await top(pt.footer.headings.site),
       solutions: await top(pt.footer.headings.solutions),
       contact: await top(pt.footer.headings.contact),
@@ -98,6 +104,8 @@ test.describe('footer layout', () => {
     expect(t.solutions).toBeCloseTo(t.site, 0)
     expect(t.contact).toBeCloseTo(t.site, 0)
     expect(t.brand).toBeLessThan(t.site + 60)
+    // Same row: the brand block ends before the Navigation column starts.
+    expect(t.brandRight).toBeLessThanOrEqual(t.siteLeft)
   })
 
   test('brand above three side-by-side columns at 800px', async ({ page }) => {
