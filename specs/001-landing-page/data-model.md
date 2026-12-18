@@ -17,10 +17,11 @@ There is no database. The "data" is typed content compiled into the static pages
 | Group | Keys |
 |---|---|
 | `meta` | `title`, `description`, `ogAlt` |
-| `nav` | `services`, `about`, `clients`, `cta`, `menuOpen`, `menuClose`, `languageLabel`, `themeToDark`, `themeToLight`, `skipToContent` |
+| `nav` | `ariaLabel`, `services`, `about`, `clients`, `cta`, `menuOpen`, `menuClose`, `languageLabel`, `languageNames {pt, en}` (accessible names that start with the visible label: "PT – Português", "EN – English"), `themeToDark`, `themeToLight`, `skipToContent` |
+| `a11y` | `newTab` (visually hidden notice for links opening a new tab) |
 | `hero` | `badge`, `headlinePre`, `headlineAccent`, `headlinePost`, `subtitle`, `ctaWhatsapp`, `ctaEmail`, `stats[3] {value, label}` |
 | `services` | `eyebrow`, `title`, `items[4] {id, title, description}` |
-| `about` | `eyebrow`, `role`, `bio1(age: number) → string`, `bio2`, `photoAlt`, `githubLabel` |
+| `about` | `eyebrow`, `role`, `bio1Pre`, `bio1Post` (the age number is rendered between them), `bio2`, `photoAlt` |
 | `clients` | `eyebrow`, `title`, `brandsLabel`, `ticto {category, description}` |
 | `finalCta` | `title`, `subtitle`, `ctaWhatsapp` |
 | `footer` | `location` |
@@ -30,7 +31,9 @@ There is no database. The "data" is typed content compiled into the static pages
 
 Rules:
 - Copy comes from `brand/prototipo-site.html` with the spec's FR-002 changes.
-- `bio1` is a function so the age can be inserted at build time and at view time with the same wording.
+- `bio1Pre` + age + `bio1Post` keeps the dictionary plain data (no functions), so it can be passed to client
+  components, and lets the age live in its own element (`LiveAge`).
+- Dictionaries are plain objects without `as const`; `Dictionary` is an explicit type so `en.ts` can satisfy it.
 - Service ids are `custom-software`, `migration`, `applied-ai`, `full-stack`, and map to icons.
 
 ## SiteConfig (language-neutral, `src/content/site.ts`)
@@ -63,8 +66,10 @@ SiteConfig
 | `brands` | `Brand[]` | empty for Ticto |
 | `kind` | `'brands' \| 'platform'` | `platform` renders the dictionary's `clients.ticto` category and description |
 | `wide` | boolean | Grupo Invisto spans the full row on desktop, as in the prototype |
+| `logoTile` | `'light' \| 'dark' \| null` | background tile behind the logo (prototype: Kontik light, Elyon dark, BBR light, Ticto dark) |
+| `logoReplacesName` | boolean | `true` for wordmarks (Ticto): the logo replaces the visible name; the name stays as alt text |
 
-Brand: `{ name: string; logo: string | null }`.
+Brand: `{ name: string; logo: string | null; logoTile: 'light' | 'dark' | null }`.
 
 Initial data: Kontik → [Zupper]; Elyon → [Gráfica Elyon, mr.print]; BBR → [CargoBR]; Ticto → platform;
 Invisto → [FineWolf, Invisto]. All logos `null` until files are supplied.

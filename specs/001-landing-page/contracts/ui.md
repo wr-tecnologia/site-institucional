@@ -9,13 +9,18 @@ this contract holds.
 2. `<header>` (banner), sticky. It contains:
    - Logo link to `/<locale>/`, with accessible name "WR Tecnologia".
    - `<nav aria-label>` with links `#services`, `#about`, `#clients`.
-   - Language switch: a group with links "PT" and "EN"; current one has `aria-current="page"` and an
-     accessible name of "Português" / "English".
+   - Language switch: a group (labelled by `nav.languageLabel`) with links showing "PT" and "EN"; their
+     accessible names start with the visible text ("PT – Português", "EN – English", WCAG 2.5.3), each
+     link declares its own `lang`, and the current one has `aria-current="page"`.
    - Theme toggle: `<button>` whose accessible name says the target theme ("Ativar tema escuro" /
      "Switch to dark theme" and the light equivalents).
    - WhatsApp link ("Fale com a gente" / "Get in touch").
    - Below 768px: logo, theme toggle and a menu `<button aria-expanded aria-controls="mobile-menu">`.
-     `#mobile-menu` holds the nav links, the language switch and the WhatsApp link.
+     `#mobile-menu` holds the nav links, the language switch and the WhatsApp link. Opening moves focus
+     to the first link; Escape closes and returns focus to the button. Without JS (`html.no-js`), the
+     links are shown in a wrapped row and the button is hidden.
+2a. `<header>`, `<main>` and `<footer>` are siblings in `<body>` (top-level landmarks); the layout does
+    not wrap the page in `<main>`.
 3. `<main id="main">` with sections, each with `aria-labelledby` pointing to its heading:
    - hero (contains the page's only `<h1>`)
    - `#services` (`<h2>`, four `<h3>`)

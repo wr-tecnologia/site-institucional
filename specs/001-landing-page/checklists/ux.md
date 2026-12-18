@@ -10,29 +10,30 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are the content, order and grouping of every section specified for both languages? [Completeness, Spec §FR-001–FR-007]
-- [ ] CHK002 Are header contents specified for both the wide (≥768px) and narrow (<768px) layouts? [Completeness, Spec §FR-003]
-- [ ] CHK003 Are open, closed and focus-return behaviors of the mobile menu specified? [Completeness, Spec §FR-003]
-- [ ] CHK004 Is the visual treatment of the clients grid (cards per row, full-width card) specified for narrow and wide screens? [Gap, Spec §FR-005]
-- [ ] CHK005 Are hover, focus and active states specified for links, buttons and the language/theme controls? [Gap]
+- [x] CHK001 Are the content, order and grouping of every section specified for both languages? [Completeness, Spec §FR-001–FR-007]
+- [x] CHK002 Are header contents specified for both the wide (≥768px) and narrow (<768px) layouts? [Completeness, Spec §FR-003]
+- [x] CHK003 Are open, closed and focus-return behaviors of the mobile menu specified? [Completeness, Spec §FR-003]
+- [x] CHK004 Is the visual treatment of the clients grid (cards per row, full-width card) specified for narrow and wide screens? [Gap, Spec §FR-005]
+- [x] CHK005 Are hover, focus and active states specified for links, buttons and the language/theme controls? [Gap]
 
 ## Requirement Clarity
 
-- [ ] CHK006 Is 'highlighted' for the headline accent defined in visual terms (brand gradient text)? [Clarity, Spec US1 §2]
-- [ ] CHK007 Is the branded photo placeholder described precisely enough to be built without guessing? [Clarity, Spec §FR-018]
-- [ ] CHK008 Is 'not hidden behind the sticky header' measurable (offset ≥ header height)? [Measurability, Spec US1 §5]
+- [x] CHK006 Is 'highlighted' for the headline accent defined in visual terms (brand gradient text)? [Clarity, Spec US1 §2]
+- [x] CHK007 Is the branded photo placeholder described precisely enough to be built without guessing? [Clarity, Spec §FR-018]
+- [x] CHK008 Is 'not hidden behind the sticky header' measurable (offset ≥ header height)? [Measurability, Spec US1 §5]
 
 ## Scenario & Edge Case Coverage
 
-- [ ] CHK009 Are requirements defined for 320px width, 200% text zoom and very large screens? [Coverage, Spec Edge Cases]
-- [ ] CHK010 Are reduced-motion requirements defined for every animated or smooth-scrolling element? [Coverage, Spec §FR-026]
-- [ ] CHK011 Is the behavior defined when a logo is configured but its file is missing? [Edge Case, Spec §FR-019]
+- [x] CHK009 Are requirements defined for 320px width, 200% text zoom and very large screens? [Coverage, Spec Edge Cases]
+- [x] CHK010 Are reduced-motion requirements defined for every animated or smooth-scrolling element? [Coverage, Spec §FR-026]
+- [x] CHK011 Is the behavior defined when a logo is configured but its file is missing? [Edge Case, Spec §FR-019]
 
 ## Consistency
 
-- [ ] CHK012 Are WhatsApp actions consistent (same number, greeting, new tab) across header, hero, menu and final CTA? [Consistency, Spec §FR-008]
+- [x] CHK012 Are WhatsApp actions consistent (same number, greeting, new tab) across header, hero, menu and final CTA? [Consistency, Spec §FR-008]
 
 ## Notes
 
 - Depth: standard. Audience: independent (blind) reviewer before `/speckit-implement`.
 - `/speckit-implement` reads checklist checkbox state as a gate and must not modify markers.
+- Reviewed by an independent (blind) reviewer on 2026-12-18. Items CHK003, CHK006 failed in that review and were fixed in the spec and contracts before being marked.

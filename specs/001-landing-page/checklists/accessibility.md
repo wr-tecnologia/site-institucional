@@ -10,29 +10,30 @@
 
 ## Requirement Completeness
 
-- [ ] CHK001 Are contrast requirements stated for text, large text, UI components and focus indicators in both themes? [Completeness, Spec §FR-024]
-- [ ] CHK002 Are keyboard requirements defined for every interactive element, including the mobile menu and toggles? [Completeness, Spec §FR-024]
-- [ ] CHK003 Is a skip link required, and is its target defined? [Completeness, Spec §FR-024]
-- [ ] CHK004 Are accessible names defined for icon-only controls (theme toggle, menu button, logo link)? [Completeness, contracts/ui.md]
-- [ ] CHK005 Are requirements defined for announcing that external links open a new tab? [Coverage, contracts/ui.md]
-- [ ] CHK006 Are minimum target sizes (WCAG 2.2 2.5.8) specified? [Gap, contracts/ui.md]
+- [x] CHK001 Are contrast requirements stated for text, large text, UI components and focus indicators in both themes? [Completeness, Spec §FR-024]
+- [x] CHK002 Are keyboard requirements defined for every interactive element, including the mobile menu and toggles? [Completeness, Spec §FR-024]
+- [x] CHK003 Is a skip link required, and is its target defined? [Completeness, Spec §FR-024]
+- [x] CHK004 Are accessible names defined for icon-only controls (theme toggle, menu button, logo link)? [Completeness, contracts/ui.md]
+- [x] CHK005 Are requirements defined for announcing that external links open a new tab? [Coverage, contracts/ui.md]
+- [x] CHK006 Are minimum target sizes (WCAG 2.2 2.5.8) specified? [Gap, contracts/ui.md]
 
 ## Requirement Clarity
 
-- [ ] CHK007 Is the heading hierarchy (one h1, section h2, item h3) specified? [Clarity, contracts/ui.md]
-- [ ] CHK008 Is the expected announcement of the current language in the switch defined? [Clarity, Spec US2 §5]
-- [ ] CHK009 Are decorative vs meaningful images distinguished, with alt text rules for each? [Clarity, Spec §FR-024]
+- [x] CHK007 Is the heading hierarchy (one h1, section h2, item h3) specified? [Clarity, contracts/ui.md]
+- [x] CHK008 Is the expected announcement of the current language in the switch defined? [Clarity, Spec US2 §5]
+- [x] CHK009 Are decorative vs meaningful images distinguished, with alt text rules for each? [Clarity, Spec §FR-024]
 
 ## Measurability
 
-- [ ] CHK010 Can 'zero accessibility violations' be measured with a named rule set (WCAG 2.2 AA tags) on all 4 page/theme combinations? [Measurability, Spec §SC-004]
+- [x] CHK010 Can 'zero accessibility violations' be measured with a named rule set (WCAG 2.2 AA tags) on all 4 page/theme combinations? [Measurability, Spec §SC-004]
 
 ## Edge Cases
 
-- [ ] CHK011 Are 200% zoom and reflow at 320px covered for accessibility, not only layout? [Coverage, Spec Edge Cases]
-- [ ] CHK012 Is page language declared on each page, including the root and the 404? [Coverage, Spec §FR-025]
+- [x] CHK011 Are 200% zoom and reflow at 320px covered for accessibility, not only layout? [Coverage, Spec Edge Cases]
+- [x] CHK012 Is page language declared on each page, including the root and the 404? [Coverage, Spec §FR-025]
 
 ## Notes
 
 - Depth: standard. Audience: independent (blind) reviewer before `/speckit-implement`.
 - `/speckit-implement` reads checklist checkbox state as a gate and must not modify markers.
+- Reviewed by an independent (blind) reviewer on 2026-12-18. Items CHK001, CHK012 failed in that review and were fixed in the spec and contracts before being marked.

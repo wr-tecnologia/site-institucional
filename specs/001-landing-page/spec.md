@@ -36,8 +36,8 @@ action. Each one must open the right channel with the right recipient.
 1. **Given** a visitor on the Portuguese page, **When** the page loads, **Then** they see, in order: header,
    hero, services, about the founder, clients, final call to action and footer, with all copy in Portuguese.
 2. **Given** the hero, **When** the visitor reads it, **Then** it shows the badge "DISPONÍVEL PARA NOVOS
-   PROJETOS", the headline "Software sob medida para o seu negócio." with "sob medida" visually
-   highlighted, the subtitle, a WhatsApp action, an e-mail action and three stats: "6+ anos de
+   PROJETOS", the headline "Software sob medida para o seu negócio." with "sob medida" highlighted in
+   the brand gradient (as text color), the subtitle, a WhatsApp action, an e-mail action and three stats: "6+ anos de
    experiência", "Full stack · web · mobile · IA" and "Grande escala · sistemas de missão crítica".
 3. **Given** any WhatsApp action (header, hero, final call to action), **When** the visitor activates it,
    **Then** a conversation with +55 83 99178-4922 opens in a new tab, with a greeting pre-filled in the
@@ -180,13 +180,19 @@ alternate-language links, and check the sitemap and robots files.
   and Clients, the PT/EN switch, the theme toggle and a "Fale com a gente" / "Get in touch" WhatsApp
   action. Below 768px wide, it shows the logo, the theme toggle and a menu button; the menu holds the
   section links, the language switch and the WhatsApp action. The menu opens and closes by keyboard,
-  closes with Escape and after choosing a link, and announces its open/closed state to screen readers.
+  moves focus to its first link when opened, closes with Escape and after choosing a link, returns focus
+  to the menu button when closed with Escape, and announces its open/closed state to screen readers.
+  Without scripts, the narrow header shows the section links in a wrapped row instead of the menu
+  button, and controls that need scripts (theme toggle, menu button) are hidden.
 - **FR-003a**: Section anchors MUST be the same in both languages: `#services`, `#about`, `#clients`,
   `#contact` (final call to action).
 - **FR-004**: The services section MUST show four services, each with an icon, title and description:
   custom software, migration & maintenance, applied AI, end-to-end full stack.
-- **FR-005**: The clients section MUST show the five groups listed in User Story 1, scenario 6. Each group
-  MUST show its logo if a logo file is present, and otherwise its name as styled text.
+- **FR-005**: The clients section MUST show the five groups listed in User Story 1, scenario 6, following
+  the prototype's card layout: the group's logo icon next to its name (Kontik, Elyon, BBR), or a wordmark
+  logo in place of the name (Ticto), with the brand list below. Each logo MAY sit on a light or dark tile,
+  as in the prototype. Any logo or brand logo that is not present is replaced by the name as styled
+  text, with no other change.
 - **FR-005a**: Services and clients are laid out as one card per row below 768px and two cards per row
   from 768px. The Grupo Invisto card spans the full row from 768px, as in the prototype.
 - **FR-005b**: Every link and button MUST have distinct hover, keyboard-focus and pressed states. The focus
@@ -238,8 +244,9 @@ alternate-language links, and check the sitemap and robots files.
 **Discoverability**
 
 - **FR-020**: Each language page MUST have its own title, description, preview image (Open Graph, 1200×630,
-  logo plus that language's headline), canonical address and alternate-language declarations (including
-  a default for the root).
+  logo plus that language's headline), canonical address and alternate-language declarations. The
+  default alternate (`x-default`) points to the Portuguese page, because the root address is a
+  redirect page that is not indexed.
 - **FR-020a**: Page titles MUST be at most 60 characters and descriptions at most 160 characters, in each
   language.
 - **FR-021**: The site MUST publish a sitemap listing both language pages and a robots file that allows
@@ -250,10 +257,15 @@ alternate-language links, and check the sitemap and robots files.
 
 **Accessibility, quality and privacy**
 
-- **FR-024**: The site MUST meet WCAG 2.2 AA in both themes and both languages: contrast, keyboard access to
-  every action, visible focus, a "skip to content" link, one main heading per page, landmarks, and text
+- **FR-024**: The site MUST meet WCAG 2.2 AA in both themes and both languages: text contrast (4.5:1, or
+  3:1 for large text), non-text contrast of 3:1 for control boundaries, icons and focus indicators,
+  keyboard access to every action, visible focus, a "skip to content" link, one main heading per page, landmarks, and text
   alternatives for meaningful images. Decorative images and icons are hidden from assistive technology.
-- **FR-025**: Each page MUST declare its language, so screen readers pronounce it correctly.
+- **FR-025**: Each page MUST declare its language, so screen readers pronounce it correctly. On pages that
+  contain both languages (root and "page not found"), each block of the other language MUST declare its
+  own language.
+- **FR-025a**: Every user-facing string, including page metadata, image alternatives, accessible names of
+  controls and landmarks, and the "opens in a new tab" notice, MUST exist in both languages.
 - **FR-026**: Motion (smooth scroll, transitions) MUST be disabled when the visitor prefers reduced motion.
 - **FR-027**: The layout MUST work from 320px wide to large desktops without horizontal scrolling.
 - **FR-028**: The site MUST load no analytics, tracking, cookies or third-party scripts, and MUST make no

@@ -32,12 +32,13 @@ Phase 0 output for [plan.md](./plan.md). Each item: decision, rationale, alterna
 ## R3. 404 page with multiple root layouts
 
 - **Decision**: `src/app/global-not-found.tsx` (the App Router's global not-found file for apps with
-  multiple root layouts), exported to `out/404.html`. Bilingual content, `robots: noindex`.
+  multiple root layouts), enabled with `experimental.globalNotFound: true` (still experimental in Next
+  16.5.3), exported to `out/404.html`. Bilingual content, `robots: noindex`. The flag is set in the
+  first commit.
 - **Rationale**: a `not-found.tsx` needs a single root layout to wrap it; `global-not-found` renders its
   own `<html>`. It is the documented approach for this layout.
-- **Fallback**: if the installed Next version still requires an experimental flag, enable
-  `experimental.globalNotFound` and note it in `docs/decisions.md`. If static export does not emit
-  `404.html` from it, write `public/404.html` as a hand-made static page using the same tokens.
+- **Fallback**: if static export does not emit `404.html` from it, write `public/404.html` as a
+  hand-made static page using the same tokens, and record it in `docs/decisions.md`.
 
 ## R4. Root language redirect
 
@@ -56,8 +57,10 @@ Phase 0 output for [plan.md](./plan.md). Each item: decision, rationale, alterna
   `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { …dark tokens… } }`.
   An inline script in `<head>` (before any paint) sets `data-theme` from `localStorage['wr-theme']`, else
   from `matchMedia('(prefers-color-scheme: dark)')`. Tailwind v4 maps tokens with `@theme inline` and
-  `@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *))`. The toggle is a small client
-  component that flips the attribute and saves the choice.
+  no `dark:` variants: components use tokens only, so the no-JS media-query fallback also covers them.
+  The same pre-paint script swaps the `no-js` class on `<html>` for `js`, so controls that need
+  JavaScript are hidden without it. The toggle is a small client component that flips the attribute and
+  saves the choice.
 - **Rationale**: one source of truth (constitution IV); the head script runs before first paint, so no
   flash (FR-015); works without JS through the media query.
 - **Alternatives**: `next-themes` (extra dependency for ~20 lines of code); `class` strategy (same thing
@@ -79,19 +82,22 @@ Phase 0 output for [plan.md](./plan.md). Each item: decision, rationale, alterna
   - `generateMetadata` in `[locale]/layout.tsx`: title, description, `metadataBase`
     (`https://wrtecnologia.app`), `alternates.canonical`, `alternates.languages` (`pt`, `en`,
     `x-default` → `/`), `openGraph` (locale `pt_BR` / `en_US`).
-  - `src/app/[locale]/opengraph-image.tsx` with `ImageResponse` (from `next/og`) and
-    `generateStaticParams`, rendered at build time to PNG (1200×630). Fonts: Sora Bold TTF committed under
-    `src/assets/fonts/` (SIL Open Font License, license file included).
+  - Open Graph images: a script (`scripts/generate-og.tsx`, `npm run og`) renders one 1200×630 PNG per
+    locale with `ImageResponse` from `next/og` into `public/og/<locale>.png`, which is committed. Fonts:
+    Sora Bold TTF under `src/assets/fonts/` (SIL Open Font License, license file included). A dynamic
+    `opengraph-image.tsx` was rejected: under static export it is emitted without a `.png` extension,
+    so S3 and `serve` would send it with the wrong content type.
   - `src/app/sitemap.ts` and `src/app/robots.ts` with `export const dynamic = 'force-static'`.
   - `src/app/icon.png` and `src/app/apple-icon.png` from `brand/wr-icon-512.png`.
 - **Rationale**: native Metadata API; no extra packages (`next-sitemap` is unnecessary with `sitemap.ts`).
-- **Alternatives**: pre-rendered PNGs committed to `public/` (simpler but static; kept as fallback if
-  `ImageResponse` fails under static export).
+- **Alternatives**: `opengraph-image.tsx` (content-type risk above); hand-drawn PNGs (would drift from
+  the copy).
 
 ## R8. Fonts
 
-- **Decision**: `next/font/google` for Sora (400–800), IBM Plex Sans (400–600) and JetBrains Mono
-  (400–700), Latin subset, `display: swap`, exposed as CSS variables. Fonts are downloaded at build and
+- **Decision**: `next/font/google` for Sora (variable font), IBM Plex Sans (400, 600) and JetBrains Mono
+  (400, 700, `preload: false` because it is only used for small labels), Latin subset,
+  `display: swap`, exposed as CSS variables. Fewer files keep mobile performance at 95+. Fonts are downloaded at build and
   self-hosted in `out/`.
 - **Rationale**: constitution IV (no runtime requests to font CDNs) and FR-028.
 
@@ -127,7 +133,8 @@ Phase 0 output for [plan.md](./plan.md). Each item: decision, rationale, alterna
 ## R13. Testing and quality gates
 
 - **Decision**:
-  - Playwright runs against the exported site served by `serve` on port 3000 (`serve.json`: directory
+  - Playwright runs against the exported site served by `serve` on port 3001 (3000 stays free for
+    `next dev`) (`serve.json`: directory
     index, `trailingSlash: true`, 404 → `404.html`). Projects: desktop Chromium and mobile (Pixel 7
     viewport). Coverage: sections and copy per locale, root redirect (browser locale emulation and saved
     locale), language switch with hash, theme default/toggle/persistence/no-flash, contact hrefs, age with
