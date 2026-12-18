@@ -55,9 +55,12 @@ npm run dev          # http://localhost:3000/pt/
 | `npm run typecheck` | TypeScript, no emit                                             |
 | `npm run build`     | Static export to `out/`                                         |
 | `npm run test:e2e`  | Playwright tests against `out/` served on port 3001             |
-| `npm test`          | Build, then the Playwright tests                                |
+| `npm test`          | Build, then unit and Playwright tests                           |
 | `npm run lhci`      | Lighthouse CI against `out/` (run `npm run build` first)        |
 | `npm run og`        | Regenerate `public/og/pt.png` and `public/og/en.png`            |
+| `npm run test:unit` | Node unit tests: CloudFront URL function and `infra/` files       |
+| `npm run check-site -- <url>` | Check a served copy of the site (statuses, redirects, headers) |
+| `npm run serve-headers` | Rewrite `serve.json` from the production headers policy     |
 
 The first Playwright run needs a browser: `npx playwright install chromium`.
 
@@ -101,4 +104,20 @@ brand/               prototype and brand guide (visual reference)
   [tasks](specs/001-landing-page/tasks.md).
 - [Decisions](docs/decisions.md) and [open questions](docs/open-questions.md).
 
-Deployment to AWS (S3 + CloudFront, DNS on Cloudflare) is feature 002.
+## Deployment
+
+```text
+merge to main → CI (lint, types, unit, e2e + axe, Lighthouse) → deploy job
+  → S3 (private) ← CloudFront (HTTPS, URL function, security headers) ← Cloudflare DNS (DNS only)
+```
+
+- Every merge to `main` publishes the exact build the tests checked. The deploy job signs in to AWS
+  with GitHub OIDC (no stored keys), syncs `out/` with cache headers per file type, refreshes the
+  CDN and checks the live site.
+- Until the AWS resources exist, the deploy job is skipped with a notice and CI stays green.
+- **Rollback:** Actions → CI → Run workflow, with `ref` set to an earlier commit SHA of `main`.
+- The AWS resources are created by hand following [`docs/deploy.md`](docs/deploy.md) (Portuguese
+  runbook). The policies and the CloudFront Function it pastes live in [`infra/`](infra/README.md)
+  and are tested in this repository.
+- The local test server sends the same security headers as CloudFront (`serve.json` is generated
+  from the headers policy), so the content security policy is enforced in every Playwright test.

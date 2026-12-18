@@ -240,7 +240,7 @@ step has a check.
 
 ## Phase 8: Polish
 
-- [ ] T012 [P] Update `README.md`:
+- [X] T012 [P] Update `README.md`:
   - Replace "Deployment to AWS … is feature 002" with a Deployment section: architecture line,
     automatic deploy on `main`, rollback, link to `docs/deploy.md` and `infra/README.md`.
   - Add `test:unit`, `check-site` and `serve-headers` to the commands table.
