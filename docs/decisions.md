@@ -144,7 +144,7 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 **Contexto:** a constituição exige Lighthouse 95+ e WCAG AA. Sem medir, é só promessa.
 
-**Decisão:** o CI roda Lighthouse CI contra o build estático (preset mobile, `/pt/` e `/en/`) e testes de acessibilidade com axe dentro do Playwright, nos dois temas. Também entra o passo `npm run typecheck`.
+**Decisão:** o CI roda Lighthouse CI contra o build estático (preset mobile, `/pt/` e `/en/`) e testes de acessibilidade com axe dentro do Playwright, nos dois temas. Também entra o passo `npm run typecheck`. _(Parte de temas substituída pela decisão 042: o site tem só o tema escuro.)_
 
 **Alternativas:** rodar o Lighthouse à mão antes de publicar (esquecível e sem histórico).
 
@@ -166,7 +166,7 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 ## 014 — Ajustes de cor para passar no contraste WCAG AA
 
-**Contexto:** a constituição exige WCAG 2.2 AA nos dois temas. Algumas cores do protótipo não passam: o cinza `#8079A0` tem 3,9:1 no fundo claro, o `#A49CC0` tem 2,5:1, o roxo `#7C5CFC` como texto pequeno tem 4,2:1, e texto branco sobre o gradiente `#7C5CFC → #C13BFF` tem 4,4:1 e 3,9:1 nas pontas.
+**Contexto:** a constituição exige WCAG 2.2 AA nos dois temas. Algumas cores do protótipo não passam: o cinza `#8079A0` tem 3,9:1 no fundo claro, o `#A49CC0` tem 2,5:1, o roxo `#7C5CFC` como texto pequeno tem 4,2:1, e texto branco sobre o gradiente `#7C5CFC → #C13BFF` tem 4,4:1 e 3,9:1 nas pontas. _(Parte de temas substituída pela decisão 042: o site tem só o tema escuro.)_
 
 **Decisão:**
 - Os cinzas de apoio viram `#665E8A` (5,9:1). O `#8079A0` só fica como borda de controle, onde basta 3:1.
@@ -244,7 +244,7 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 **Contexto:** o site em produção é o `out/`. Testar no `next dev` não pega problemas do export estático (barra no fim da URL, 404, arquivos gerados).
 
-**Decisão:** o Playwright serve `out/` com o `serve` na porta 3001 (para não brigar com o `next dev` na 3000) e roda em desktop e mobile. O axe roda nas páginas `/`, `/pt/` e `/en/`, nos dois temas. O Lighthouse CI roda no job separado do CI.
+**Decisão:** o Playwright serve `out/` com o `serve` na porta 3001 (para não brigar com o `next dev` na 3000) e roda em desktop e mobile. O axe roda nas páginas `/`, `/pt/` e `/en/`, nos dois temas. O Lighthouse CI roda no job separado do CI. _(Parte de temas substituída pela decisão 042: o site tem só o tema escuro.)_
 
 **Alternativas:** testar só no `next dev` (não reflete produção).
 
@@ -519,5 +519,17 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 - **Contexto:** num monitor de ~2300 px, o brilho violeta no canto superior direito do hero terminava numa linha reta. Ele era o fundo da seção, que tem no máximo 1200 px de largura.
 - **Decisão:** a própria seção do hero passa a ocupar a largura toda e pinta o brilho; o conteúdo foi para um bloco interno que continua com 1200 px. O brilho fica preso ao mesmo ponto sobre a coluna (até 1200 px de tela ele é idêntico ao de antes) e cresce com a tela, com limite de 1600 × 900 px para não virar um borrão em 4K.
 - **Alternativas:** uma caixa por fora da seção (a revisão cega mostrou que quebrava a estrutura `main > section` usada nos testes e na navegação); deixar o brilho fixo e só esconder a borda (continuaria pequeno em tela grande).
-- **Consequência:** um teste a 2560 px, nos dois temas, compara a cor dos pixels dos dois lados da borda antiga e reprova se houver degrau; ele falha com o código antigo.
+- **Consequência:** um teste a 2560 px, nos dois temas, compara a cor dos pixels dos dois lados da borda antiga e reprova se houver degrau; ele falha com o código antigo. _(Parte de temas substituída pela decisão 042: o site tem só o tema escuro.)_
+
+## 042 — Só o tema escuro
+
+- **Contexto:** o site tinha tema claro e escuro com botão para alternar, e a escolha final estava em aberto. O Wesley decidiu ficar só com o escuro.
+- **Decisão:**
+  - Um único conjunto de cores (os valores escuros) no `:root`, aplicado só pelo CSS: sem script de tema, sem botão, sem escolha salva. A página declara `color-scheme: dark` e `theme-color` escuro (barra do navegador no celular, barras de rolagem e campos).
+  - O script do `<head>` continua, só para trocar `no-js` por `js`.
+  - A constituição foi para a versão 2.0.0: a regra dela trata a mudança de um "deve" (dois temas) como versão maior.
+  - Visitantes antigos podem ter `wr-theme` salvo no navegador; o valor é ignorado e não faz mal.
+  - Substitui a parte de temas das decisões anteriores (cores do tema claro na 014, os dois temas, o axe nos dois temas e o botão de tema).
+- **Alternativas:** manter o botão com o escuro como padrão (o Wesley preferiu uma identidade só).
+- **Consequência:** os testes simulam um aparelho no modo claro (com e sem JavaScript, na página 404 também) e conferem que o site continua escuro; o teste novo também confirma que a marca `js` entra antes da primeira pintura, que era coberto pelo teste antigo do tema.
 

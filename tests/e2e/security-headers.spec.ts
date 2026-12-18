@@ -60,15 +60,12 @@ test.describe('content security policy', () => {
     const violations = await watchCsp(page)
     await page.goto(localePath('pt'))
 
-    await page.getByRole('button', { name: pt.nav.themeToDark }).first().click()
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-
     await page.getByRole('button', { name: pt.nav.menuOpen }).click()
     await expect(page.locator('#mobile-menu')).toBeVisible()
 
     await page.locator('#mobile-menu').getByRole('link', { name: 'EN – English' }).click()
     await page.waitForURL(/\/en\/$/)
-    await expect(page.getByRole('button', { name: en.nav.themeToLight }).first()).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
 
     expect(violations).toEqual([])
     await context.close()

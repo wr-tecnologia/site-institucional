@@ -9,24 +9,21 @@ const pages = [
   { name: 'pt', path: localePath('pt') },
   { name: 'en', path: localePath('en') },
 ]
-const themes = ['light', 'dark'] as const
 
 for (const { name, path } of pages) {
-  for (const theme of themes) {
-    test(`${name} has no WCAG A/AA violations in the ${theme} theme`, async ({ page }) => {
-      // Reduced motion shows the final state of the one-shot hero animation (its base style), so
-      // axe measures final colors instead of a card halfway through its fade-in.
-      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
-      await page.goto(path)
-      await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-      const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
-      expect(
-        results.violations.map(
-          (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
-        ),
-      ).toEqual([])
-    })
-  }
+  test(`${name} has no WCAG A/AA violations`, async ({ page }) => {
+    // Reduced motion shows the final state of the one-shot hero animation (its base style), so
+    // axe measures final colors instead of a card halfway through its fade-in.
+    // A light device still gets the single dark theme (feature 012).
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    await page.goto(path)
+    const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
+    expect(
+      results.violations.map(
+        (v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+      ),
+    ).toEqual([])
+  })
 }
 
 test('the root language page has no WCAG A/AA violations', async ({ page }) => {

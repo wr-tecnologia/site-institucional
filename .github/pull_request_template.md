@@ -12,7 +12,7 @@
 
 ## Screenshots
 
-<!-- For visual changes: before/after, PT and EN, light and dark theme, mobile and desktop. Delete if not applicable. -->
+<!-- For visual changes: before/after, PT and EN, mobile and desktop. Delete if not applicable. -->
 
 ## Checklist
 
@@ -20,6 +20,6 @@
 - [ ] Branch created from an up-to-date `main`
 - [ ] `npm run lint`, `npm run build` and tests pass locally
 - [ ] PT and EN content updated together
-- [ ] Checked light and dark themes, mobile and desktop
+- [ ] Checked mobile and desktop
 - [ ] No secrets, `.env` files or credentials committed
 - [ ] `docs/decisions.md` updated if a technical decision was made

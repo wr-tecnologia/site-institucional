@@ -16,8 +16,6 @@ export type Dictionary = {
     menuClose: string
     languageLabel: string
     languageNames: Record<Locale, string>
-    themeToDark: string
-    themeToLight: string
     skipToContent: string
   }
   a11y: { newTab: string }
