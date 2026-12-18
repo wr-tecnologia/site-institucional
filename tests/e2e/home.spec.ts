@@ -65,7 +65,9 @@ test.describe('home page (pt)', () => {
     const clients = page.locator('#clients')
     await expect(clients.getByTestId('logo-strip')).toBeVisible()
     await expect(page.locator('[data-testid^="client-"]')).toHaveCount(0)
+    // The old group cards showed group names as text; the strip only names logos in aria-label.
     await expect(clients.getByText('Grupo Kontik')).toHaveCount(0)
+    await expect(clients.getByText('Grupo BBR')).toHaveCount(0)
   })
 
   test('never shows the prototype note about logos', async ({ page }) => {

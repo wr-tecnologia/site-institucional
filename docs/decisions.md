@@ -489,3 +489,18 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
   - **Linha final:** "© ano WR Tecnologia" e "Este site não usa cookies. · wrtecnologia.app". Troquei "sem rastreamento" por "não usa cookies" porque é isso que os testes garantem (nenhum cookie e nenhuma chamada a terceiros); "rastreamento" é uma promessa mais ampla.
 - **Alternativas:** manter o rodapé de uma linha (o Wesley pediu mais conteúdo); repetir a frase do hero na descrição (quebrava um teste e repetia texto).
 - **Consequência:** o teste do menu do celular que falhava às vezes ("fecha ao crescer a janela") foi corrigido nesta feature: ele voltava a janela antes de o menu fechar, e sob carga o evento chegava atrasado. Agora ele espera o menu fechar na largura de desktop, encontrando o botão pelo menu que ele controla (o nome muda para "Fechar menu" com o menu aberto, e a 1100 px o botão fica escondido). A primeira tentativa procurava o botão pelo nome e falhava sempre; a revisão cega do PR pegou.
+
+## 039 — Logos reais do Grupo Kontik, Grupo Invisto e FineWolf; faixa mais rápida
+
+- **Contexto:** o Wesley mandou a imagem da logo do Grupo Kontik e apontou as logos do Grupo Invisto e da FineWolf nos projetos locais dele. Também pediu a faixa um pouco mais rápida.
+- **Decisão:**
+  - **Origem dos arquivos** (substitui as linhas da Kontik, da FineWolf e da Invisto na decisão 036):
+    - Grupo Kontik: imagem enviada pelo Wesley (banner da empresa), com o fundo branco virando transparência e sem a faixa verde de baixo. Substitui o `kontik.svg`, que era só a palavra "kontik" do site da agência.
+    - Grupo Invisto: `logo_grupo_invisto.png` do back-office do Grupo Invisto.
+    - FineWolf: `fine-wolf-logo.png` da landing do Grupo Invisto, sem o lema pequeno ("seu capital em segurança"), que ficaria ilegível.
+  - **Limpeza:** pontinhos quase transparentes (resíduo de compressão) foram apagados e cada arquivo ganhou 1 px de margem transparente; sem isso, a máscara de cor única mostrava "poeira" cinza em volta das letras, principalmente no tema escuro.
+  - **Tamanhos:** Grupo Kontik 48 px (arquivo recortado rente à logo) e Grupo Invisto 48 px. A FineWolf tem 64 px, acima do teto de 54 da decisão 037, porque a logo é empilhada (escudo em cima do nome): o nome "FINE WOLF" ocupa só 1/8 da altura, então fica com uns 8 px no desktop e 6 px no celular (a 54 px seriam menos de 7). Mesmo assim ele é pequeno: quem identifica a marca na faixa é o escudo, e o nome completo vai para o leitor de tela. O ® da Kontik vira um ponto nesse tamanho; ficou, por ser parte da marca.
+  - **Velocidade:** uma volta da faixa passa de 65 s para 50 s. Pausa ao passar o mouse, botão escondido até o Tab, movimento reduzido e sem JavaScript continuam iguais (WCAG 2.2.2 não muda).
+- **Alternativas:** usar a logo da Kontik Business Travel (não é a marca do grupo cliente); manter os nomes em texto (o Wesley tinha os arquivos).
+- **Consequência:** só a CargoBR continua como nome em texto.
+

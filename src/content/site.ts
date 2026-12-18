@@ -56,7 +56,13 @@ export const site: SiteConfig = {
     photo: '/founder/wesley.webp',
   },
   clientLogos: [
-    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 45 },
+    {
+      name: 'Grupo Kontik',
+      logo: '/clients/grupo-kontik.webp',
+      width: 290,
+      height: 90,
+      displayHeight: 48,
+    },
     { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 30 },
     {
       name: 'Gráfica Elyon',
@@ -69,7 +75,21 @@ export const site: SiteConfig = {
     { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 39 },
     { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 45 },
     { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 33 },
-    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 33 },
-    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 33, country: 'us' },
+    {
+      name: 'Grupo Invisto',
+      logo: '/clients/grupo-invisto.webp',
+      width: 375,
+      height: 98,
+      displayHeight: 48,
+    },
+    // Stacked mark (shield above the name): taller than the others so the name stays legible.
+    {
+      name: 'FineWolf',
+      logo: '/clients/finewolf.webp',
+      width: 183,
+      height: 167,
+      displayHeight: 64,
+      country: 'us',
+    },
   ],
 }
