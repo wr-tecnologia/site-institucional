@@ -39,9 +39,9 @@ export const en: Dictionary = {
     ],
     visual: {
       dashboardTitle: 'Dashboard',
-      phoneLabel: 'Monthly balance',
-      phoneValue: 'R$ 12,480',
-      aiChip: 'AI · categorized',
+      codeFile: 'app.ts',
+      codeStatus: 'tests passing',
+      liveChip: 'live in production',
     },
   },
   services: {

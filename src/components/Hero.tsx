@@ -25,7 +25,7 @@ export function Hero({ t }: { t: Dictionary }) {
             <span className="text-brand">{t.hero.headlineAccent}</span>
             <span
               aria-hidden="true"
-              className="hero-underline bg-brand absolute right-0 -bottom-0.5 left-0 h-[5px] rounded-full"
+              className="hero-underline bg-brand absolute right-0 bottom-[0.17em] left-0 h-[0.06em] rounded-full"
             />
           </span>
           {t.hero.headlinePost}

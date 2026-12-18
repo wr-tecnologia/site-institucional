@@ -8,6 +8,40 @@ const delay = (ms: number) => ({ '--delay': `${ms}ms` }) as CSSProperties
 
 const BARS = [38, 62, 48, 80, 66]
 
+type Token = { kind: 'keyword' | 'name' | 'plain'; width: number }
+const TOKEN_CLASS: Record<Token['kind'], string> = {
+  keyword: 'bg-primary opacity-70',
+  name: 'bg-brand opacity-60',
+  plain: 'bg-line',
+}
+/** Abstract code: colored bars shaped like a few lines of a source file. */
+const CODE_LINES: { indent: number; tokens: Token[] }[] = [
+  {
+    indent: 0,
+    tokens: [
+      { kind: 'keyword', width: 22 },
+      { kind: 'name', width: 38 },
+      { kind: 'plain', width: 18 },
+    ],
+  },
+  {
+    indent: 1,
+    tokens: [
+      { kind: 'keyword', width: 16 },
+      { kind: 'plain', width: 46 },
+    ],
+  },
+  {
+    indent: 1,
+    tokens: [
+      { kind: 'name', width: 30 },
+      { kind: 'plain', width: 28 },
+    ],
+  },
+  { indent: 2, tokens: [{ kind: 'plain', width: 40 }] },
+  { indent: 0, tokens: [{ kind: 'plain', width: 12 }] },
+]
+
 /**
  * Decorative hero visual: the WR mark draws itself and three cards rise into place, once.
  * Pure CSS (globals.css, "Hero animation"); the base styles are the final state, so reduced motion,
@@ -26,7 +60,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       <svg
         viewBox="0 0 196 120"
         fill="none"
-        className="hero-mark absolute top-[6%] left-1/2 w-[46%] max-w-[220px] -translate-x-1/2 lg:top-[4%] lg:w-[68%] lg:max-w-none"
+        className="hero-mark absolute top-[4%] left-1/2 w-[40%] max-w-[160px] -translate-x-1/2 lg:top-[4%] lg:w-[68%] lg:max-w-none"
         focusable="false"
       >
         <defs>
@@ -77,27 +111,47 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line absolute top-[44%] right-0 w-[42%] max-w-[200px] rounded-[26px] border p-3 shadow-[0_18px_40px_rgb(20_18_42/0.12)] lg:top-[40%] lg:right-0 lg:w-[42%]"
+        className="hero-card bg-surface border-line absolute top-[38%] right-0 w-[44%] max-w-[200px] rounded-2xl border p-3 shadow-[0_18px_40px_rgb(20_18_42/0.12)] lg:top-[40%] lg:right-0 lg:w-[42%]"
         style={delay(620)}
       >
-        <div className="bg-line mx-auto mb-3 h-1.5 w-10 rounded-full" />
-        <p className="text-muted text-[11px] leading-tight">{v.phoneLabel}</p>
-        <p className="font-display text-ink text-lg leading-tight font-bold lg:text-xl">
-          {v.phoneValue}
-        </p>
-        <div className="mt-3 space-y-2">
-          <span className="bg-line block h-2 w-full rounded-full" />
-          <span className="bg-line block h-2 w-4/5 rounded-full" />
-          <span className="bg-line block h-2 w-3/5 rounded-full" />
+        <p className="text-ink-2 font-mono text-[11px]">{v.codeFile}</p>
+        <div className="mt-2.5 space-y-1.5">
+          {CODE_LINES.map((line, index) => (
+            <div
+              key={index}
+              className="flex gap-1.5"
+              style={{ paddingLeft: `${line.indent * 10}px` }}
+            >
+              {line.tokens.map((token, tokenIndex) => (
+                <span
+                  key={tokenIndex}
+                  className={`block h-1.5 rounded-full ${TOKEN_CLASS[token.kind]}`}
+                  style={{ width: `${token.width}px` }}
+                />
+              ))}
+            </div>
+          ))}
         </div>
+        <p className="border-line text-ink-2 mt-3 flex items-center gap-1.5 border-t pt-2.5 font-mono text-[10px] whitespace-nowrap lg:text-[11px]">
+          <svg viewBox="0 0 12 12" className="text-success size-3" fill="none" focusable="false">
+            <path
+              d="M2 6.5 L5 9 L10 3"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          {v.codeStatus}
+        </p>
       </div>
 
       <div
-        className="hero-card bg-surface border-line text-ink absolute top-[50%] left-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-2 font-mono text-[11px] shadow-[0_12px_28px_rgb(20_18_42/0.10)] lg:top-auto lg:right-[6%] lg:bottom-[4%] lg:left-auto lg:gap-2 lg:px-3.5 lg:text-xs"
+        className="hero-card bg-surface border-line text-ink absolute top-[50%] left-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-2 font-mono text-[10px] shadow-[0_12px_28px_rgb(20_18_42/0.10)] lg:top-auto lg:right-[2%] lg:bottom-[1%] lg:left-auto lg:gap-2 lg:px-3.5 lg:text-xs"
         style={delay(740)}
       >
         <span className="bg-success size-2 rounded-full" />
-        {v.aiChip}
+        {v.liveChip}
       </div>
     </div>
   )
