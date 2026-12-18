@@ -59,9 +59,9 @@ export const site: SiteConfig = {
     {
       name: 'Grupo Kontik',
       logo: '/clients/grupo-kontik.webp',
-      width: 294,
-      height: 98,
-      displayHeight: 52,
+      width: 290,
+      height: 90,
+      displayHeight: 48,
     },
     { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 30 },
     {
