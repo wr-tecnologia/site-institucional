@@ -409,7 +409,7 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 **Contexto:** o Wesley gostou da apresentação do orddum.com. A análise mostrou que o efeito vem de CSS simples: movimento pequeno, lento e com a mesma curva em tudo.
 
-**Decisão:** o hero ganhou uma coluna visual (`HeroVisual`): a marca WR se desenha sozinha (traço SVG com `pathLength="1"` e `stroke-dashoffset`) e três cartões sobem para o lugar (painel, celular, chip de IA). Tudo termina em cerca de 1,5 s e não repete. As animações só existem dentro de `@media (prefers-reduced-motion: no-preference)`; o estilo base já é o estado final. Assim, quem pede menos movimento, navegadores antigos e visitas sem JavaScript veem a composição pronta. Zero JavaScript e zero imagem. Os números (proporções, curva, fundo de pontos em vez de grade, tamanhos) são nossos, para ser inspiração e não cópia.
+**Decisão:** o hero ganhou uma coluna visual (`HeroVisual`): a marca WR se desenha sozinha (traço SVG com `pathLength="1"` e `stroke-dashoffset`) e três cartões sobem para o lugar (painel, cartão de código e chip "em produção"; na 004 eram um celular com saldo e um chip de IA, trocados na decisão 035). Tudo termina em cerca de 1,5 s e não repete. As animações só existem dentro de `@media (prefers-reduced-motion: no-preference)`; o estilo base já é o estado final. Assim, quem pede menos movimento, navegadores antigos e visitas sem JavaScript veem a composição pronta. Zero JavaScript e zero imagem. Os números (proporções, curva, fundo de pontos em vez de grade, tamanhos) são nossos, para ser inspiração e não cópia.
 
 **Alternativas:** cartões flutuando sem parar como na referência (movimento automático de mais de 5 s exige botão de pausa, WCAG 2.2.2); bibliotecas de animação (GSAP, Framer Motion: peso de JavaScript para um efeito que o CSS faz); WebGL.
 
@@ -426,3 +426,15 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 **Alternativas:** capturas reais do app (pesadas, só em português, não acompanham o tema); página própria para o produto (cedo demais com um produto só).
 
 **Consequência:** o seletor de idioma reconhece a seção nova sem mudança de código (ele lê as seções com âncora). A âncora `#solutions` entra na lista da 001 (FR-003a).
+
+---
+
+## 035 — Hero sem cara de produto
+
+**Contexto:** depois da 004, o Wesley não gostou do cartão "Saldo do mês" (R$ 12.480) no primeiro banner e achou que o chip "IA · categorizado" lembrava demais o Juntos. Ele também viu o sublinhado de "sob medida" encostar no acento de "negócio", na linha de baixo.
+
+**Decisão:** o hero fala da WR como empresa, sem lembrar nenhum produto. O celular com saldo virou um cartão de código abstrato (nome de arquivo `app.ts`, barras coloridas no formato de linhas de código e "testes passando" com um check), e o chip virou "em produção" / "live in production". O sublinhado passou a ser medido em `em` (sobe 0,17 do tamanho da fonte e tem 0,06 de espessura), então a folga do acento da linha de baixo se mantém em qualquer tamanho de tela. Abaixo de 1024 px os elementos ficaram menores e mais separados: de 320 a 1023 px nada se sobrepõe nem é cortado (testado em 320, 390, 480, 600 e 768). A partir de 1024 px o cartão de código encosta no canto da marca WR, a mesma composição em camadas da 004.
+
+**Alternativas:** manter o celular só trocando os números (continuaria parecendo um app de finanças); um terminal com comandos de deploy (texto demais num espaço pequeno, e "deploy" não diz nada para quem não é técnico); tirar o sublinhado (perde o destaque que a marca usa).
+
+**Consequência:** a IA do Juntos aparece só na seção Soluções. Um teste garante que o visual do hero não tenha valores em R$ nem as palavras saldo, IA ou categorização, e outros checam que nada se sobrepõe no celular e que o sublinhado tem folga.

@@ -64,8 +64,9 @@ length.
   - the WR mark (reuse `WrMark` with a `pathLength` option and `className="hero-mark"`, stroke
     `url(#wr-gradient)` with an inline `<linearGradient>`), centered behind the cards;
   - card 1 "dashboard" (hidden below `lg`): title bar dots, 5 bars of different heights;
-  - card 2 "phone": a rounded 9:19 frame with a header line, a big number and 3 rows;
-  - card 3 "AI chip": mono text from the dictionary (`hero.visual.aiChip`: "IA · categorizado" /
+  - card 2 "phone" (replaced by an abstract code card in feature 005, decision 035): a rounded 9:19 frame
+    with a header line, a big number and 3 rows;
+  - card 3 "AI chip" (renamed to a neutral "live in production" chip in feature 005): mono text from the dictionary (`hero.visual.aiChip`: "IA · categorizado" /
     "AI · categorized") with a small dot in `--color-success`.
   - Cards use `bg-surface`, `border-line`, a soft shadow; positions absolute with percentages.
 - No focusable elements; text inside is decorative (in the dictionary only for language parity).
@@ -89,7 +90,8 @@ length.
 ### Content
 
 - `src/i18n/types.ts`: `nav.solutions`; `hero.visual: { aiChip: string; dashboardLabel: string;
-  phoneLabel: string; phoneValue: string }`; `solutions: { eyebrow, title, support, juntos: {
+  phoneLabel: string; phoneValue: string }` (feature 005 replaced `phoneLabel`, `phoneValue` and `aiChip`
+  with `codeFile`, `codeStatus` and `liveChip`); `solutions: { eyebrow, title, support, juntos: {
   headline, leadQuestion, leadAnswer, highlights: { title; detail; soon?: boolean }[], soon, cta,
   note }, mock: { monthLabel, value, expense, category, ai } }`.
 - `src/content/site.ts`: `juntosUrl: 'https://juntos.wrtecnologia.app'`.

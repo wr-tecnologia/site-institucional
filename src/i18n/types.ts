@@ -33,9 +33,9 @@ export type Dictionary = {
     /** Text drawn inside the decorative hero visual (hidden from assistive tech). */
     visual: {
       dashboardTitle: string
-      phoneLabel: string
-      phoneValue: string
-      aiChip: string
+      codeFile: string
+      codeStatus: string
+      liveChip: string
     }
   }
   services: {
