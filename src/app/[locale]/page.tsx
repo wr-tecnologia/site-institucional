@@ -6,6 +6,7 @@ import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { Services } from '@/components/Services'
+import { Solutions } from '@/components/Solutions'
 import { SkipLink } from '@/components/SkipLink'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { isLocale } from '@/i18n/config'
@@ -30,6 +31,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero t={t} />
         <Services t={t} />
+        <Solutions t={t} />
         <About t={t} />
         <Clients t={t} />
         <FinalCta t={t} />

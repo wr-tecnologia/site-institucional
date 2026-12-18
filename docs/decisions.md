@@ -402,3 +402,27 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 **Alternativas:** deixar o Next otimizar a imagem (não funciona em export estático, que usa `images.unoptimized`); publicar a foto original (767×780, com metadados e mais pesada).
 
 **Consequência:** trocar a foto é um comando. Como arquivos de `public/` ficam um dia no cache do navegador, uma foto nova com o mesmo nome pode demorar até um dia para aparecer para quem já visitou; o README explica.
+
+---
+
+## 033 — Hero com animação única, só em CSS
+
+**Contexto:** o Wesley gostou da apresentação do orddum.com. A análise mostrou que o efeito vem de CSS simples: movimento pequeno, lento e com a mesma curva em tudo.
+
+**Decisão:** o hero ganhou uma coluna visual (`HeroVisual`): a marca WR se desenha sozinha (traço SVG com `pathLength="1"` e `stroke-dashoffset`) e três cartões sobem para o lugar (painel, celular, chip de IA). Tudo termina em cerca de 1,5 s e não repete. As animações só existem dentro de `@media (prefers-reduced-motion: no-preference)`; o estilo base já é o estado final. Assim, quem pede menos movimento, navegadores antigos e visitas sem JavaScript veem a composição pronta. Zero JavaScript e zero imagem. Os números (proporções, curva, fundo de pontos em vez de grade, tamanhos) são nossos, para ser inspiração e não cópia.
+
+**Alternativas:** cartões flutuando sem parar como na referência (movimento automático de mais de 5 s exige botão de pausa, WCAG 2.2.2); bibliotecas de animação (GSAP, Framer Motion: peso de JavaScript para um efeito que o CSS faz); WebGL.
+
+**Consequência:** os testes de acessibilidade (axe) rodam com "reduzir movimento" para medir as cores finais, não um cartão no meio do fade. O título do hero diminuiu de 78 px para 64–70 px no desktop para caber na coluna. O menu completo do cabeçalho passou a aparecer a partir de 1024 px (com o quarto link, quebrava em duas linhas a 768 px); o menu de celular fecha sozinho ao passar desse tamanho, com o mesmo limite no JavaScript.
+
+---
+
+## 034 — Seção "Nossas soluções" com o Juntos
+
+**Contexto:** a WR tem um produto próprio, o Juntos (finanças da família com IA), e isso é a melhor prova de que a empresa entrega.
+
+**Decisão:** nova seção `#solutions` entre Serviços e Sobre, com link no menu. Um cartão apresenta o Juntos: ícone (redesenhado em SVG a partir do ícone do app), nome como título h3, frase, pergunta de abertura, quatro destaques em mosaico 2×2 (o MCP com selo "em breve") e o botão "Conhecer o Juntos", que abre o app em nova aba. Ao lado, um celular feito em HTML/CSS com dados fictícios, traduzido e no tema da página, escondido de leitores de tela. O verde do Juntos aparece só como destaque (ícone, números do celular, brilho); o botão segue o violeta da WR, porque branco sobre o verde do app não chega ao contraste AA.
+
+**Alternativas:** capturas reais do app (pesadas, só em português, não acompanham o tema); página própria para o produto (cedo demais com um produto só).
+
+**Consequência:** o seletor de idioma reconhece a seção nova sem mudança de código (ele lê as seções com âncora). A âncora `#solutions` entra na lista da 001 (FR-003a).

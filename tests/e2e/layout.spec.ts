@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test'
 import { expectNoHorizontalScroll, localePath } from './helpers'
 
 test.describe('layout', () => {
-  for (const width of [320, 1280]) {
+  for (const width of [320, 768, 1024, 1280]) {
     test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 })
       await page.goto(localePath('pt'))
@@ -45,8 +45,24 @@ test.describe('layout', () => {
     ).toBe('smooth')
   })
 
+  for (const width of [768, 1024, 1280]) {
+    test(`the header stays on one row at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 })
+      await page.goto(localePath('pt'))
+      const height = await page
+        .locator('body > header')
+        .evaluate((el) => el.getBoundingClientRect().height)
+      expect(height).toBeLessThanOrEqual(80)
+    })
+  }
+
   test('every image loads', async ({ page }) => {
     await page.goto(localePath('pt'), { waitUntil: 'load' })
+    // Lazy images (the founder photo) only load near the viewport: bring each one into view.
+    for (const img of await page.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded()
+      await expect.poll(() => img.evaluate((el) => (el as HTMLImageElement).complete)).toBe(true)
+    }
     const broken = await page
       .locator('img')
       .evaluateAll(
@@ -60,6 +76,18 @@ test.describe('layout', () => {
 
 test.describe('mobile menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
+
+  test('closes when the window grows to the desktop layout (1024px)', async ({ page }) => {
+    await page.setViewportSize({ width: 900, height: 800 })
+    await page.goto(localePath('pt'))
+    const button = page.getByRole('button', { name: 'Abrir menu' })
+    await button.click()
+    await expect(page.locator('#mobile-menu')).toBeVisible()
+    await page.setViewportSize({ width: 1100, height: 800 })
+    await page.setViewportSize({ width: 900, height: 800 })
+    await expect(page.locator('#mobile-menu')).toBeHidden()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+  })
 
   test('opens, focuses the first link, closes with Escape and returns focus', async ({ page }) => {
     await page.goto(localePath('pt'))

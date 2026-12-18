@@ -10,6 +10,7 @@ export const en: Dictionary = {
   nav: {
     ariaLabel: 'Main',
     services: 'Services',
+    solutions: 'Solutions',
     about: 'About',
     clients: 'Clients',
     cta: 'Get in touch',
@@ -36,6 +37,12 @@ export const en: Dictionary = {
       { value: 'Full stack', label: 'web · mobile · AI' },
       { value: 'Large scale', label: 'mission-critical systems' },
     ],
+    visual: {
+      dashboardTitle: 'Dashboard',
+      phoneLabel: 'Monthly balance',
+      phoneValue: 'R$ 12,480',
+      aiChip: 'AI · categorized',
+    },
   },
   services: {
     eyebrow: 'WHAT WE DO',
@@ -66,6 +73,52 @@ export const en: Dictionary = {
           'PHP, Laravel, React, React Native, WordPress and Docker. From the database to the final interface.',
       },
     ],
+  },
+  solutions: {
+    eyebrow: 'OUR SOLUTIONS',
+    title: 'We also build our own products',
+    support: 'Besides custom projects, WR runs its own products. The first one is Juntos.',
+    juntos: {
+      headline: "Your family's finances, in one place.",
+      leadQuestion: 'How much will be left at the end of the month?',
+      leadAnswer:
+        " Juntos brings the whole family's accounts, cards and transactions together and answers before the month is over.",
+      highlights: [
+        {
+          title: 'One family budget',
+          detail: 'Invite whoever shares the bills: everyone logs, everyone sees.',
+          soon: false,
+        },
+        {
+          title: 'Month-end forecast',
+          detail: 'Projected balance month by month, for the next 12 months.',
+          soon: false,
+        },
+        {
+          title: 'AI categorization',
+          detail: 'Describe an expense and AI files it in the right category.',
+          soon: false,
+        },
+        {
+          title: 'MCP server',
+          detail:
+            'Ask about your family finances right from your AI assistant, like Claude or ChatGPT.',
+          soon: true,
+        },
+      ],
+      soon: 'coming soon',
+      cta: 'Visit Juntos',
+      note: 'Free, on the web (app in Portuguese). iOS and Android coming soon.',
+    },
+    mock: {
+      balanceLabel: 'Projected surplus in March',
+      balanceValue: 'R$ 1,240',
+      forecastLabel: 'Next months',
+      expense: 'Bakery',
+      category: 'Food',
+      ai: 'AI',
+      familyLabel: 'Family',
+    },
   },
   about: {
     eyebrow: 'THE TEAM BEHIND IT',

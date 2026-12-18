@@ -8,6 +8,7 @@ export type Dictionary = {
   nav: {
     ariaLabel: string
     services: string
+    solutions: string
     about: string
     clients: string
     cta: string
@@ -29,11 +30,42 @@ export type Dictionary = {
     ctaWhatsapp: string
     ctaEmail: string
     stats: { value: string; label: string }[]
+    /** Text drawn inside the decorative hero visual (hidden from assistive tech). */
+    visual: {
+      dashboardTitle: string
+      phoneLabel: string
+      phoneValue: string
+      aiChip: string
+    }
   }
   services: {
     eyebrow: string
     title: string
     items: { id: ServiceId; title: string; description: string }[]
+  }
+  solutions: {
+    eyebrow: string
+    title: string
+    support: string
+    juntos: {
+      headline: string
+      leadQuestion: string
+      leadAnswer: string
+      highlights: { title: string; detail: string; soon: boolean }[]
+      soon: string
+      cta: string
+      note: string
+    }
+    /** Fictitious data shown in the decorative phone mock. */
+    mock: {
+      balanceLabel: string
+      balanceValue: string
+      forecastLabel: string
+      expense: string
+      category: string
+      ai: string
+      familyLabel: string
+    }
   }
   about: {
     eyebrow: string

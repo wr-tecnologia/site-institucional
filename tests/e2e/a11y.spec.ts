@@ -14,7 +14,9 @@ const themes = ['light', 'dark'] as const
 for (const { name, path } of pages) {
   for (const theme of themes) {
     test(`${name} has no WCAG A/AA violations in the ${theme} theme`, async ({ page }) => {
-      await page.emulateMedia({ colorScheme: theme })
+      // Reduced motion shows the final state of the one-shot hero animation (its base style), so
+      // axe measures final colors instead of a card halfway through its fade-in.
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' })
       await page.goto(path)
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
       const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()

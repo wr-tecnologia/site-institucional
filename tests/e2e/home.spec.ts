@@ -16,7 +16,7 @@ test.describe('home page (pt)', () => {
     const ids = await page
       .locator('main > section')
       .evaluateAll((sections) => sections.map((s) => s.id || s.getAttribute('aria-labelledby')))
-    expect(ids).toEqual(['hero-title', 'services', 'about', 'clients', 'contact'])
+    expect(ids).toEqual(['hero-title', 'services', 'solutions', 'about', 'clients', 'contact'])
 
     await expect(page.locator('body > header')).toHaveCount(1)
     await expect(page.locator('body > main#main')).toHaveCount(1)

@@ -17,6 +17,7 @@ type HeaderProps = {
 export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) {
   const links = [
     { href: '#services', label: t.nav.services },
+    { href: '#solutions', label: t.nav.solutions },
     { href: '#about', label: t.nav.about },
     { href: '#clients', label: t.nav.clients },
   ]
@@ -45,7 +46,7 @@ export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) 
           </span>
         </a>
 
-        <div className="font-display hidden items-center gap-6 text-[15px] font-medium md:flex">
+        <div className="font-display hidden items-center gap-6 text-[15px] font-medium lg:flex">
           <nav aria-label={t.nav.ariaLabel}>
             <ul className="flex items-center gap-6">
               {links.map((link) => (
@@ -62,7 +63,7 @@ export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) 
           {cta}
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           {themeToggle}
           <MobileMenu
             openLabel={t.nav.menuOpen}
@@ -76,7 +77,7 @@ export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) 
         </div>
 
         {/* Without JavaScript the menu button is hidden; show the links in a wrapped row instead. */}
-        <div className="no-js-only flex w-full flex-wrap items-center justify-between gap-3 md:hidden">
+        <div className="no-js-only flex w-full flex-wrap items-center justify-between gap-3 lg:hidden">
           <nav aria-label={t.nav.ariaLabel}>
             <ul className="font-display flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium">
               {links.map((link) => (
