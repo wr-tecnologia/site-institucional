@@ -1,5 +1,7 @@
 # Site institucional WR Tecnologia — como começar
 
+> **Histórico.** Este arquivo é o briefing inicial. Várias partes foram substituídas: deploy em S3 + CloudFront em vez de Docker/droplet, versões mais recentes em vez de Next 15, skills `/speckit-*`, push e squash merge feitos pelo agente. A fonte da verdade é `.specify/memory/constitution.md` e `docs/decisions.md` (decisões 003, 004, 005, 009, 010, 011, 012).
+
 ## Decisão de stack
 
 **Next.js (App Router) + TypeScript + Tailwind CSS, com exportação estática (`output: 'export'`).**

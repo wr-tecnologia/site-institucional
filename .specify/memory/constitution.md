@@ -8,9 +8,11 @@
   sections, in the same order, carrying the same meaning.
 - Each locale MUST have its own URL (`/pt`, `/en`) with its own `lang` attribute, metadata,
   Open Graph data and `hreflang` alternates.
-- The root URL (`/`) MUST send the visitor to the locale that matches the browser language,
-  falling back to `pt`. The visitor MUST be able to switch locale manually, and the choice MUST
-  persist across visits.
+- The root URL (`/`) is a static page that sends the visitor, in the browser, to the saved locale
+  (`localStorage`), else to the locale matching the browser language, else to `pt`. Without
+  JavaScript it shows plain links to `/pt` and `/en`.
+- The visitor MUST be able to switch locale manually, and the choice MUST persist across visits in
+  `localStorage` (no cookies).
 - Content lives in per-locale dictionary files; hard-coded user-facing strings in components are
   not allowed.
 
@@ -21,17 +23,19 @@ Rationale: visitors are companies in Brazil and abroad; each language needs its 
 - The site MUST build with `output: 'export'` into plain HTML, CSS, JS and assets.
 - No server runtime, API routes, database, server actions or middleware that requires a server.
 - Anything that must be computed at visit time (e.g. the founder's age, current year, theme,
-  locale redirect) MUST run in the browser and MUST degrade gracefully without JavaScript.
+  locale redirect) MUST run in the browser. The HTML MUST carry a correct build-time value or
+  fallback first, which the script then updates, so the page is complete without JavaScript.
 
 Rationale: the site is hosted as static files on S3 + CloudFront; there is no server to run code.
 
 ### III. Measured Quality
 
 - Lighthouse scores MUST be 95 or higher for Performance, Accessibility, Best Practices and SEO on
-  both locales, on mobile.
+  both locales, with the mobile preset, measured in CI against the static build on every PR.
 - Accessibility MUST meet WCAG 2.2 AA: text contrast in both themes, full keyboard navigation,
   visible focus, semantic landmarks and headings, alt text, and respect for
-  `prefers-reduced-motion`.
+  `prefers-reduced-motion`. Automated accessibility checks (axe) run in the Playwright suite, in
+  both themes.
 - Layout MUST be mobile first and work from 320px wide to large desktop without horizontal scroll.
   The prototype in `brand/prototipo-site.html` is the visual and content reference, not a fixed
   pixel layout.
@@ -43,8 +47,11 @@ Rationale: the site is a portfolio piece; quality must be verifiable, not claime
 - Colors, gradients and typography MUST come from design tokens derived from
   `brand/identidade-visual.html` (gradient `#7C5CFC → #C13BFF`, Sora, JetBrains Mono,
   IBM Plex Sans). No ad-hoc colors in components.
-- The site MUST support a light theme and a dark theme driven by the same tokens. The default
-  follows the visitor's system preference, and a toggle lets the visitor override it.
+- The site MUST support a light theme and a dark theme driven by the same tokens. Dark tokens come
+  from `brand/identidade-visual.html`; light tokens come from `brand/prototipo-site.html`. The
+  default follows the visitor's system preference, a toggle lets the visitor override it, and the
+  choice persists in `localStorage`. Keeping both themes or fixing one is an open product
+  decision; dropping one later is a token and toggle change, not a rewrite.
 - Fonts MUST be self-hosted through `next/font`; no runtime requests to third-party font CDNs.
 
 Rationale: one source of truth for the brand makes theme changes a token change, not a rewrite.
@@ -60,8 +67,8 @@ Rationale: there is no consent mechanism, so nothing that needs consent ships.
 
 ### VI. Tested and Simple
 
-- Every change MUST pass lint, type check, static build and Playwright smoke tests locally and in
-  CI before merge.
+- Every change MUST pass `npm run lint`, `npm run typecheck`, `npm run build` (static export) and
+  `npm test` (Playwright) locally and in CI before merge.
 - Smoke tests MUST cover, at minimum: both locales render their sections, the root redirect, the
   locale switch, the theme toggle, and the contact links.
 - Prefer the platform and the framework over extra dependencies. Every new dependency needs a
@@ -76,6 +83,13 @@ Rationale: a small static site should stay small and easy to explain in an inter
   Latest stable versions at the time of each feature.
 - Hosting: private S3 bucket behind CloudFront (OAC, HTTPS via ACM); DNS stays on Cloudflare in
   DNS-only mode; deploy from GitHub Actions with OIDC.
+- Images use `next/image` with `images.unoptimized` (required by static export) and are
+  pre-optimized in the repository.
+- Every locale page ships canonical URL, `hreflang` alternates and Open Graph image; the build
+  produces `sitemap.xml`, `robots.txt` and a 404 page. URLs use a trailing slash (`/pt/`).
+- CloudFront serves security headers through a response headers policy (HSTS, CSP, X-Content-Type-
+  Options, Referrer-Policy, frame protection). A CloudFront Function only rewrites directory URLs
+  to `index.html`; it holds no business logic.
 - No Docker: there is no server to package (recorded in `docs/decisions.md`).
 - The agent MUST NOT create or change AWS resources, DNS records, secrets or real `.env` files.
   Infrastructure changes are documented for the maintainer to apply.
@@ -99,7 +113,9 @@ Rationale: a small static site should stay small and easy to explain in an inter
 ## Governance
 
 - This constitution supersedes other practices in this repository. `CLAUDE.md` and
-  `../PADROES.md` provide runtime guidance and MUST NOT contradict it.
+  `../PADROES.md` provide runtime guidance. Where `../PADROES.md` conflicts with this
+  constitution, this constitution and the exceptions recorded in `docs/decisions.md` prevail
+  (e.g. no Docker, agent push and squash merge, `/speckit-*` skill names).
 - Amendments are made through a pull request that updates this file, explains the change, and
   bumps the version: MAJOR for removed or redefined principles, MINOR for new principles or
   sections, PATCH for wording fixes.

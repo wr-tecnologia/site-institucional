@@ -11,6 +11,6 @@ Regras permanentes:
 - Nunca mexer em DNS, servidor, chaves ou `.env` reais.
 - Código, commits, README e specs em inglês. Conversa comigo em português.
 - Referência visual e de conteúdo: `brand/prototipo-site.html` e `brand/identidade-visual.html`.
-- Antes de cada commit: `npm run lint`, `npm run build` e os testes precisam passar.
+- Antes de cada commit: `npm run lint`, `npm run typecheck`, `npm run build` e `npm test` precisam passar.
 - Registrar toda decisão técnica relevante em `docs/decisions.md` (contexto, decisão, alternativas, consequência), em português simples, para eu estudar de manhã.
 - Se travar numa decisão de produto (texto, número, cliente), não inventar: anotar em `docs/open-questions.md` e seguir com o resto.

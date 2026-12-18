@@ -66,6 +66,10 @@ jobs:
         if: steps.app.outputs.exists == 'true'
         run: npm run lint
 
+      - name: Type check
+        if: steps.app.outputs.exists == 'true'
+        run: npm run typecheck
+
       - name: Build (static export)
         if: steps.app.outputs.exists == 'true'
         run: npm run build
