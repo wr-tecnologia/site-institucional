@@ -27,7 +27,7 @@ export function FinalCta({ t }: { t: Dictionary }) {
             >
               {t.finalCta.ctaWhatsapp}
             </WhatsAppLink>
-            <EmailLink className="interactive font-display inline-flex min-h-13 max-w-full items-center rounded-[14px] border border-white/60 bg-white/15 px-7 py-4 text-base font-semibold break-all text-white">
+            <EmailLink className="interactive font-display inline-flex min-h-13 max-w-full items-center rounded-[14px] border border-white/60 bg-white/15 px-5 py-4 text-[15px] font-semibold text-white sm:px-7 sm:text-base">
               {site.contact.email}
             </EmailLink>
           </div>
