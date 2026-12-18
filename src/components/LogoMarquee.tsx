@@ -4,10 +4,13 @@ import { useState } from 'react'
 
 import type { ClientLogo } from '@/content/site'
 
+import { CountryTag } from './CountryTag'
+
 type LogoMarqueeProps = {
   logos: ClientLogo[]
   label: string
   pauseLabel: string
+  countryUs: { short: string; full: string }
 }
 
 /**
@@ -38,15 +41,14 @@ function Logo({ logo }: { logo: ClientLogo }) {
   )
 }
 
-function LogoList({
-  logos,
-  label,
-  hidden,
-}: {
+type LogoListProps = {
   logos: ClientLogo[]
+  countryUs: { short: string; full: string }
   label?: string
   hidden?: boolean
-}) {
+}
+
+function LogoList({ logos, countryUs, label, hidden }: LogoListProps) {
   return (
     <ul
       className="client-marquee__list"
@@ -57,6 +59,7 @@ function LogoList({
       {logos.map((logo) => (
         <li key={logo.name} className="client-marquee__item">
           <Logo logo={logo} />
+          {logo.country === 'us' && <CountryTag {...countryUs} />}
         </li>
       ))}
     </ul>
@@ -67,7 +70,7 @@ function LogoList({
  * Looping client logo strip. It only moves with JavaScript on and motion allowed, so it can
  * always be stopped (WCAG 2.2.2); otherwise it shows the logos in static, wrapped rows.
  */
-export function LogoMarquee({ logos, label, pauseLabel }: LogoMarqueeProps) {
+export function LogoMarquee({ logos, label, pauseLabel, countryUs }: LogoMarqueeProps) {
   const [paused, setPaused] = useState(false)
 
   return (
@@ -92,8 +95,8 @@ export function LogoMarquee({ logos, label, pauseLabel }: LogoMarqueeProps) {
       </button>
       <div className="client-marquee__viewport">
         <div className="client-marquee__track">
-          <LogoList logos={logos} label={label} />
-          <LogoList logos={logos} hidden />
+          <LogoList logos={logos} countryUs={countryUs} label={label} />
+          <LogoList logos={logos} countryUs={countryUs} hidden />
         </div>
       </div>
     </div>
