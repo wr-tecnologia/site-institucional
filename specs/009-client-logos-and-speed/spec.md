@@ -14,16 +14,17 @@
 1. **Given** the strip, **Then** it lists, in order: Grupo Kontik, Zupper, Gráfica Elyon, mr.print, Ampliz, Ticto, CargoBR, Grupo Invisto, FineWolf — each exposed once with that name.
 2. **Given** Grupo Kontik, Grupo Invisto and FineWolf, **Then** each is a logo painted in the strip's single neutral colour (feature 006), not a text fallback. Only CargoBR remains as text.
 3. **Given** FineWolf, **Then** its logo is the shield and "FINE WOLF" wordmark without the small tagline (unreadable at strip size), and it keeps the "EUA"/"USA" tag.
-4. **Given** the Kontik Business Travel logo used before, **Then** it is no longer shipped (file removed).
+4. **Given** the old `kontik.svg` (the Kontik wordmark taken from kontik.com.br), **Then** it is no longer shipped (file removed).
 
 ### User Story 2 - The strip moves a bit faster (Priority: P2)
 
-1. **Given** motion is allowed, **Then** one full loop takes 50 s (was 65 s, ≈ 30 % faster); everything else about motion (hover pause, hidden pause button, reduced motion, no JS) is unchanged.
+1. **Given** motion is allowed, **Then** one full loop takes 50 s (was 65 s); everything else about motion (hover pause, hidden pause button, reduced motion, no JS) is unchanged.
 
 ## Requirements *(mandatory)*
 
 - **FR-001**: Logo files are WebP with transparency, ≤ 12 KB each (feature 006 unit test).
-- **FR-002**: Display heights keep the optical balance of feature 007 (30–54 px from 768 px, 0.75× below).
+- **FR-002**: Display heights keep the optical balance of feature 007 (30–54 px from 768 px, 0.75× below). Exception: FineWolf's mark is stacked (shield above the name), so it is 64 px for the name to stay legible.
+- **FR-004**: Logo masks have no stray semi-transparent specks (alpha below 48 cleared) and 1 px of transparent padding.
 - **FR-003**: Sources recorded in docs/decisions.md: Grupo Kontik — image supplied by the owner (company banner); Grupo Invisto — `logo_grupo_invisto.png` from the owner's Grupo Invisto back-office project; FineWolf — `fine-wolf-logo.png` from the owner's Grupo Invisto landing project.
 
 ## Success Criteria *(mandatory)*
