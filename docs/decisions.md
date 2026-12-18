@@ -177,3 +177,102 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** manter as cores do protótipo (reprovaria a acessibilidade); usar cor sólida nos botões (perderia a identidade do gradiente).
 
 **Consequência:** o visual fica quase idêntico ao protótipo, um pouco mais escuro nos botões. Os tokens ficam em `src/app/globals.css`, e mudar uma cor é mexer em um lugar só.
+
+---
+
+## 015 — Dois layouts raiz: `/` separado de `/pt/` e `/en/`
+
+**Contexto:** cada idioma precisa do próprio `<html lang>`, e a raiz `/` não é uma página de conteúdo, só redireciona.
+
+**Decisão:** dois layouts raiz no App Router. `src/app/[locale]/` gera `/pt/` e `/en/`, cada um com `lang` certo. `src/app/(root)/` gera `/`, com um script que manda para o idioma salvo, senão o do navegador, senão português. Sem JavaScript, a raiz mostra um link para cada idioma. Ela tem `noindex`.
+
+**Alternativas:** um layout único com `lang` trocado por script (o HTML estático sairia com o idioma errado para buscadores e leitores de tela); middleware de redirecionamento (não existe em export estático).
+
+**Consequência:** trocar de `/pt/` para `/en/` recarrega a página inteira, o que é aceitável num site de uma página.
+
+---
+
+## 016 — Página 404 com `global-not-found`
+
+**Contexto:** com dois layouts raiz, o `not-found.tsx` comum não tem um `<html>` para usar.
+
+**Decisão:** usar `src/app/global-not-found.tsx` (ligado por `experimental.globalNotFound`). Ele gera `out/404.html`, bilíngue, com link para cada idioma. O próprio Next põe `noindex` nessa página, então não repetimos a tag.
+
+**Alternativas:** escrever `public/404.html` à mão (duplicaria estilos e tokens).
+
+**Consequência:** depende de uma opção experimental do Next 16. Se ela mudar, o teste de 404 em `tests/e2e/seo.spec.ts` acusa.
+
+---
+
+## 017 — Imagens de compartilhamento (OG) geradas por script
+
+**Contexto:** cada idioma precisa de uma imagem 1200×630 para o link aparecer bonito no WhatsApp, LinkedIn etc.
+
+**Decisão:** `scripts/generate-og.tsx` (rodado com `npm run og`) desenha as imagens com `ImageResponse` do `next/og` e grava `public/og/pt.png` e `public/og/en.png`, que entram no git. A fonte Sora Bold fica em `src/assets/fonts/` com a licença OFL.
+
+**Alternativas:** `opengraph-image.tsx` dinâmico do Next (no export estático sai sem extensão `.png`, e o S3 serviria com o tipo errado); desenhar à mão no Figma (sai do padrão quando o texto muda).
+
+**Consequência:** ao mudar o título do hero, é preciso rodar `npm run og` e commitar as imagens.
+
+---
+
+## 018 — `x-default` aponta para `/pt/`
+
+**Contexto:** o `hreflang="x-default"` diz ao Google qual página mostrar para quem não fala nenhum dos idiomas listados.
+
+**Decisão:** apontar para `/pt/`, a página principal, e não para `/` (que é só um redirecionamento sem índice).
+
+**Alternativas:** `x-default` → `/` (o Google receberia uma página `noindex`).
+
+**Consequência:** o sitemap e as tags `<link rel="alternate">` usam a mesma regra.
+
+---
+
+## 019 — Scripts inline e o cabeçalho de segurança (CSP)
+
+**Contexto:** o tema e o redirecionamento da raiz rodam em scripts inline no `<head>`, antes de pintar a tela. Uma CSP rígida (`script-src 'self'`) bloquearia esses scripts e também os que o Next injeta.
+
+**Decisão:** manter os scripts inline. A CSP fica para a feature 002 (CloudFront), que vai decidir entre `'unsafe-inline'` só para scripts ou hashes calculados no build.
+
+**Alternativas:** carregar o script do tema como arquivo externo (a página piscaria no tema errado).
+
+**Consequência:** a feature 002 precisa tratar a CSP de propósito. Está anotado lá.
+
+---
+
+## 020 — Testes contra o build real, servido na porta 3001
+
+**Contexto:** o site em produção é o `out/`. Testar no `next dev` não pega problemas do export estático (barra no fim da URL, 404, arquivos gerados).
+
+**Decisão:** o Playwright serve `out/` com o `serve` na porta 3001 (para não brigar com o `next dev` na 3000) e roda em desktop e mobile. O axe roda nas páginas `/`, `/pt/` e `/en/`, nos dois temas. O Lighthouse CI roda no job separado do CI.
+
+**Alternativas:** testar só no `next dev` (não reflete produção).
+
+**Consequência:** `npm test` faz o build antes de testar, então demora um pouco mais.
+
+---
+
+## 021 — Squash merge mantendo os commits do PR como histórico
+
+**Contexto:** a regra é um commit por tarefa, mas a `main` recebe só squash merge.
+
+**Decisão:** dentro do PR ficam os commits por tarefa (é a história detalhada). No merge, o commit da `main` leva o título do PR e, no corpo, a lista dos commits que entraram.
+
+**Alternativas:** merge commit (a `main` ficaria com dezenas de commits por feature).
+
+**Consequência:** para ver o passo a passo de uma feature, abra o PR no GitHub.
+
+---
+
+## 022 — Ajustes durante a implementação da 001
+
+**Contexto:** algumas coisas só apareceram ao rodar o código.
+
+**Decisão:**
+- O link do logo usa o texto visível "WR TECNOLOGIA" como nome acessível (o axe reprovou um `aria-label` diferente do texto visível, regra WCAG 2.5.3).
+- Links internos usam o `Link` do Next, e a troca de idioma usa o roteador do Next, como pede o lint.
+- `tsx` entrou como dependência de desenvolvimento só para rodar o script das imagens OG.
+
+**Alternativas:** desligar as regras de lint (perderia o aviso para os próximos casos).
+
+**Consequência:** nenhuma mudança visível para o visitante.

@@ -81,7 +81,7 @@ Phase 0 output for [plan.md](./plan.md). Each item: decision, rationale, alterna
 - **Decision**:
   - `generateMetadata` in `[locale]/layout.tsx`: title, description, `metadataBase`
     (`https://wrtecnologia.app`), `alternates.canonical`, `alternates.languages` (`pt`, `en`,
-    `x-default` → `/`), `openGraph` (locale `pt_BR` / `en_US`).
+    `x-default` → `/pt/`), `openGraph` (locale `pt_BR` / `en_US`).
   - Open Graph images: a script (`scripts/generate-og.tsx`, `npm run og`) renders one 1200×630 PNG per
     locale with `ImageResponse` from `next/og` into `public/og/<locale>.png`, which is committed. Fonts:
     Sora Bold TTF under `src/assets/fonts/` (SIL Open Font License, license file included). A dynamic
