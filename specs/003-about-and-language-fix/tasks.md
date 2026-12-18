@@ -22,7 +22,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
 
 **Independent test**: spec US1.
 
-- [ ] T001 [US1] Add `src/lib/current-section.ts` (pure `currentSectionId(sections: {id: string; top:
+- [X] T001 [US1] Add `src/lib/current-section.ts` (pure `currentSectionId(sections: {id: string; top:
   number}[], readingLine: number): string | null`, per plan "Language switch") and use it in
   `src/components/LanguageSwitch.tsx` (measure `main > section[id]` and the sticky header at click
   time; build the destination with or without `#id`; bottom-of-page rule). Tests, all scrolling with
