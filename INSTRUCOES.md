@@ -22,15 +22,15 @@ Repositório: na organização **wr-tecnologia** (é produto da empresa), públi
 - Cores: gradiente `#7C5CFC → #C13BFF`; fundo escuro `#0A0816` / `#13102A`; texto claro `#F4F2FF`, `#C8C2E8`; secundários `#8B7FD6`, `#7C7599`.
 - Fontes: **Sora** (títulos/texto), **JetBrains Mono** (rótulos, números), IBM Plex Sans (apoio). Todas do Google Fonts → usar `next/font`.
 
-⚠️ Ajustar no conteúdo antes de publicar: o protótipo diz "8+ anos de experiência" e o LinkedIn diz "6+". Usar o mesmo número nos dois.
+Experiência: usar **6+ anos** (igual ao LinkedIn). O protótipo já foi ajustado.
 
 ## Passo a passo no terminal
 
 ```bash
-cd "~/codigo/wr tecnologia/site-institucional"
+cd ~/"codigo/wr tecnologia/site-institucional"
 git init -b main   # (já feito)
 
-# 1. Instalar o Spec Kit no projeto (pede uv instalado: brew install uv)
+# 1. Instalar o Spec Kit no projeto (confira antes com: uv --version)
 uvx --from git+https://github.com/github/spec-kit.git specify init --here --ai claude
 
 # 2. Abrir o Claude Code
