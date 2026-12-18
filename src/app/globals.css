@@ -362,7 +362,7 @@
   html.js .client-marquee__track {
     width: max-content;
     justify-content: flex-start;
-    animation: client-marquee 65s linear infinite;
+    animation: client-marquee 50s linear infinite;
   }
 
   html.js .client-marquee__list {
