@@ -86,6 +86,9 @@ test.describe('mobile menu', () => {
     await button.click()
     await expect(page.locator('#mobile-menu')).toBeVisible()
     await page.setViewportSize({ width: 1100, height: 800 })
+    // Wait for the media-query listener to close the menu before going back (under load the
+    // change event can arrive after a second resize, which made this test flaky).
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
     await page.setViewportSize({ width: 900, height: 800 })
     await expect(page.locator('#mobile-menu')).toBeHidden()
     await expect(button).toHaveAttribute('aria-expanded', 'false')
