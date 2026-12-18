@@ -11,7 +11,10 @@ export type ClientLogo = {
   /** Intrinsic size of the file, for its aspect ratio. */
   width: number
   height: number
-  /** Display height in px (20–36), tuned so marks and wordmarks look the same size. */
+  /**
+   * Display height in px from 768 px wide (30–54; 0.75× below), tuned so marks and wordmarks
+   * look the same size.
+   */
   displayHeight: number
   country?: 'us'
 }
@@ -53,20 +56,20 @@ export const site: SiteConfig = {
     photo: '/founder/wesley.webp',
   },
   clientLogos: [
-    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 30 },
-    { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 20 },
+    { name: 'Kontik', logo: '/clients/kontik.svg', width: 1200, height: 335, displayHeight: 45 },
+    { name: 'Zupper', logo: '/clients/zupper.svg', width: 118, height: 22, displayHeight: 30 },
     {
       name: 'Gráfica Elyon',
       logo: '/clients/elyon.webp',
       width: 175,
       height: 96,
-      displayHeight: 36,
+      displayHeight: 54,
     },
-    { name: 'mr.print', logo: '/clients/mrprint.webp', width: 359, height: 96, displayHeight: 26 },
-    { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 26 },
-    { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 30 },
-    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 22 },
-    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 22 },
-    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 22, country: 'us' },
+    { name: 'mr.print', logo: '/clients/mrprint.webp', width: 359, height: 96, displayHeight: 39 },
+    { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 39 },
+    { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 45 },
+    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 33 },
+    { name: 'Invisto', logo: null, width: 0, height: 0, displayHeight: 33 },
+    { name: 'FineWolf', logo: null, width: 0, height: 0, displayHeight: 33, country: 'us' },
   ],
 }

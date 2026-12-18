@@ -8,7 +8,7 @@ export function Clients({ t }: { t: Dictionary }) {
   return (
     <Section id="clients" eyebrow={t.clients.eyebrow} title={t.clients.title}>
       <p className="text-muted mt-4 text-lg">{t.clients.subtitle}</p>
-      <div className="mt-10">
+      <div className="mt-12 md:mt-16">
         <LogoMarquee
           logos={site.clientLogos}
           label={t.clients.marquee.label}

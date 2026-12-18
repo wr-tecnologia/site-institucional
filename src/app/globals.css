@@ -278,7 +278,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 28px 48px;
+  gap: 32px 48px;
+  padding-block: 8px;
+}
+
+@media (min-width: 768px) {
+  .client-marquee__list {
+    gap: 40px 72px;
+  }
 }
 
 .client-marquee__list[aria-hidden='true'] {
@@ -294,6 +301,8 @@
 
 .client-logo {
   display: block;
+  flex-shrink: 0;
+  height: calc(var(--h) * 0.75);
   background-color: var(--color-muted);
   mask-size: contain;
   mask-repeat: no-repeat;
@@ -304,11 +313,22 @@
 }
 
 .client-logo-text {
+  font-size: calc(var(--h) * 0.75);
   color: var(--color-muted);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .client-logo {
+    height: var(--h);
+  }
+
+  .client-logo-text {
+    font-size: var(--h);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -324,7 +344,7 @@
   html.js .client-marquee__track {
     width: max-content;
     justify-content: flex-start;
-    animation: client-marquee 45s linear infinite;
+    animation: client-marquee 65s linear infinite;
   }
 
   html.js .client-marquee__list {
@@ -337,12 +357,12 @@
   }
 
   html.js .client-marquee__item {
-    padding-inline-end: 40px;
+    padding-inline-end: 48px;
   }
 
   @media (min-width: 768px) {
     html.js .client-marquee__item {
-      padding-inline-end: 56px;
+      padding-inline-end: 80px;
     }
   }
 

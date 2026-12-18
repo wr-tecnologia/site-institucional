@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import type { ClientLogo } from '@/content/site'
 
@@ -13,6 +13,9 @@ type LogoMarqueeProps = {
   countryUs: { short: string; full: string }
 }
 
+/** The display height as a CSS variable; CSS scales it down on small screens. */
+const sizeVar = (height: number) => ({ '--h': `${height}px` }) as CSSProperties
+
 /**
  * Logo painted with the theme's muted colour through a CSS mask, so every client logo shares
  * one colour whatever the file's own colours are (spec 006, FR-003).
@@ -20,7 +23,7 @@ type LogoMarqueeProps = {
 function Logo({ logo }: { logo: ClientLogo }) {
   if (!logo.logo) {
     return (
-      <span className="client-logo-text font-display" style={{ fontSize: logo.displayHeight }}>
+      <span className="client-logo-text font-display" style={sizeVar(logo.displayHeight)}>
         {logo.name}
       </span>
     )
@@ -32,8 +35,8 @@ function Logo({ logo }: { logo: ClientLogo }) {
       aria-label={logo.name}
       className="client-logo"
       style={{
-        width: Math.round((logo.width * logo.displayHeight) / logo.height),
-        height: logo.displayHeight,
+        ...sizeVar(logo.displayHeight),
+        aspectRatio: `${logo.width} / ${logo.height}`,
         maskImage: mask,
         WebkitMaskImage: mask,
       }}
