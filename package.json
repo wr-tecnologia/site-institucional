@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
-    "test": "npm run build && npm run test:e2e"
+    "test": "npm run build && npm run test:e2e",
+    "og": "tsx scripts/generate-og.tsx"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -32,6 +33,7 @@
     "prettier-plugin-tailwindcss": "0.8.1",
     "serve": "14.2.8",
     "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
     "typescript": "6.0.3"
   }
 }
