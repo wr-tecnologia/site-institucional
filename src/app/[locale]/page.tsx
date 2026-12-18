@@ -4,6 +4,7 @@ import { FinalCta } from '@/components/FinalCta'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Hero } from '@/components/Hero'
+import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { Services } from '@/components/Services'
 import { SkipLink } from '@/components/SkipLink'
 import { isLocale } from '@/i18n/config'
@@ -17,7 +18,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <SkipLink label={t.nav.skipToContent} />
-      <Header t={t} locale={locale} />
+      <Header t={t} locale={locale} languageSwitch={<LanguageSwitch locale={locale} t={t} />} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero t={t} />
         <Services t={t} />
