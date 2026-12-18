@@ -26,8 +26,6 @@
   --color-focus: #6345e8;
   --color-success: #0ea968;
   --color-on-action: #ffffff;
-  --color-tile-dark: #0a0a0a;
-  --color-tile-light: #f2f0fa;
   --color-juntos: #0b6e55;
   --color-juntos-tile: #16a075;
   --color-juntos-soft: rgb(14 138 107 / 0.14);
@@ -52,7 +50,6 @@
   --color-header: rgb(10 8 22 / 0.85);
   --color-focus: #a58dff;
   --color-success: #34d399;
-  --color-tile-light: #f4f2ff;
   --color-juntos: #34c79a;
   --color-juntos-soft: rgb(52 199 154 / 0.14);
   --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
@@ -78,7 +75,6 @@
     --color-header: rgb(10 8 22 / 0.85);
     --color-focus: #a58dff;
     --color-success: #34d399;
-    --color-tile-light: #f4f2ff;
     --color-juntos: #34c79a;
     --color-juntos-soft: rgb(52 199 154 / 0.14);
     --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
@@ -103,8 +99,6 @@
   --color-focus: var(--color-focus);
   --color-success: var(--color-success);
   --color-on-action: var(--color-on-action);
-  --color-tile-dark: var(--color-tile-dark);
-  --color-tile-light: var(--color-tile-light);
   --color-juntos: var(--color-juntos);
   --color-juntos-tile: var(--color-juntos-tile);
   --color-juntos-soft: var(--color-juntos-soft);
@@ -259,9 +253,7 @@
  * button works) and motion is allowed; otherwise the logos sit in static, centred rows.
  */
 .client-marquee {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  position: relative;
 }
 
 .client-marquee__pause {
@@ -269,8 +261,6 @@
 }
 
 .client-marquee__viewport {
-  flex: 1;
-  min-width: 0;
   overflow: hidden;
 }
 
@@ -284,7 +274,14 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 28px 48px;
+  gap: 32px 48px;
+  padding-block: 8px;
+}
+
+@media (min-width: 768px) {
+  .client-marquee__list {
+    gap: 40px 72px;
+  }
 }
 
 .client-marquee__list[aria-hidden='true'] {
@@ -300,6 +297,8 @@
 
 .client-logo {
   display: block;
+  flex-shrink: 0;
+  height: calc(var(--h) * 0.75);
   background-color: var(--color-muted);
   mask-size: contain;
   mask-repeat: no-repeat;
@@ -310,6 +309,7 @@
 }
 
 .client-logo-text {
+  font-size: calc(var(--h) * 0.75);
   color: var(--color-muted);
   font-weight: 700;
   line-height: 1;
@@ -317,9 +317,41 @@
   white-space: nowrap;
 }
 
+@media (min-width: 768px) {
+  .client-logo {
+    height: var(--h);
+  }
+
+  .client-logo-text {
+    font-size: var(--h);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  /* The pause button is visually hidden (skip-link pattern) until keyboard focus reaches it, and
+     stays visible while the strip is paused so anyone can resume (feature 007). It sits outside
+     the masked viewport, above the logos. No transform: .interactive uses one on :active. */
   html.js .client-marquee__pause {
     display: grid;
+    position: absolute;
+    top: calc(50% - 22px);
+    left: 0;
+    z-index: 2;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    background-color: var(--color-surface);
+    scroll-margin-block: 6rem;
+  }
+
+  html.js .client-marquee__pause:focus,
+  html.js .client-marquee[data-paused='true'] .client-marquee__pause {
+    width: 44px;
+    height: 44px;
+    overflow: visible;
+    clip-path: none;
   }
 
   html.js .client-marquee__viewport {
@@ -330,7 +362,7 @@
   html.js .client-marquee__track {
     width: max-content;
     justify-content: flex-start;
-    animation: client-marquee 45s linear infinite;
+    animation: client-marquee 65s linear infinite;
   }
 
   html.js .client-marquee__list {
@@ -343,12 +375,12 @@
   }
 
   html.js .client-marquee__item {
-    padding-inline-end: 40px;
+    padding-inline-end: 48px;
   }
 
   @media (min-width: 768px) {
     html.js .client-marquee__item {
-      padding-inline-end: 56px;
+      padding-inline-end: 80px;
     }
   }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 
 import type { ClientLogo } from '@/content/site'
 
@@ -13,6 +13,9 @@ type LogoMarqueeProps = {
   countryUs: { short: string; full: string }
 }
 
+/** The display height as a CSS variable; CSS scales it down on small screens. */
+const sizeVar = (height: number) => ({ '--h': `${height}px` }) as CSSProperties
+
 /**
  * Logo painted with the theme's muted colour through a CSS mask, so every client logo shares
  * one colour whatever the file's own colours are (spec 006, FR-003).
@@ -20,7 +23,7 @@ type LogoMarqueeProps = {
 function Logo({ logo }: { logo: ClientLogo }) {
   if (!logo.logo) {
     return (
-      <span className="client-logo-text font-display" style={{ fontSize: logo.displayHeight }}>
+      <span className="client-logo-text font-display" style={sizeVar(logo.displayHeight)}>
         {logo.name}
       </span>
     )
@@ -32,8 +35,8 @@ function Logo({ logo }: { logo: ClientLogo }) {
       aria-label={logo.name}
       className="client-logo"
       style={{
-        width: Math.round((logo.width * logo.displayHeight) / logo.height),
-        height: logo.displayHeight,
+        ...sizeVar(logo.displayHeight),
+        aspectRatio: `${logo.width} / ${logo.height}`,
         maskImage: mask,
         WebkitMaskImage: mask,
       }}
@@ -81,7 +84,7 @@ export function LogoMarquee({ logos, label, pauseLabel, countryUs }: LogoMarquee
         aria-label={pauseLabel}
         title={pauseLabel}
         onClick={() => setPaused((value) => !value)}
-        className="client-marquee__pause interactive border-control text-ink size-11 shrink-0 place-items-center rounded-full border"
+        className="client-marquee__pause interactive border-control text-ink place-items-center rounded-full border"
       >
         {paused ? (
           <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="currentColor">

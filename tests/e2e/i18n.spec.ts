@@ -297,10 +297,16 @@ test.describe('language switch follows the section on screen', () => {
         await page
           .locator(`#${section}`)
           .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }))
+        // On a tall screen a short section near the end cannot reach the top: the page is at its
+        // bottom, where the rule says the last section (contact) wins.
+        const atBottom = await page.evaluate(
+          () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2,
+        )
+        const expected = atBottom ? 'contact' : section
         await switchToEnglish(page, mobile)
-        await page.waitForURL(new RegExp(`/en/#${section}$`))
+        await page.waitForURL(new RegExp(`/en/#${expected}$`))
         await expect
-          .poll(() => page.locator(`#${section}`).evaluate((el) => el.getBoundingClientRect().top))
+          .poll(() => page.locator(`#${expected}`).evaluate((el) => el.getBoundingClientRect().top))
           .toBeLessThan(viewport.height / 2)
         await context.close()
       })

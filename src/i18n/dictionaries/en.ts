@@ -131,12 +131,10 @@ export const en: Dictionary = {
   },
   clients: {
     eyebrow: 'CLIENTS',
-    title: 'Companies that trust WR',
+    title: 'Companies that trust\u00a0WR',
     subtitle: 'Clients in Brazil and the United States.',
     marquee: { label: 'WR clients', pause: 'Pause animation' },
     countryUs: { short: 'USA', full: 'United States' },
-    brandsLabel: 'Brands',
-    ticto: { category: 'Digital platform', description: 'Info-products & payments' },
   },
   finalCta: {
     title: "Let's build your next system?",

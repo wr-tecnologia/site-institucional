@@ -5,11 +5,20 @@ type SectionProps = {
   eyebrow: string
   title: ReactNode
   tone?: 'surface' | 'bg'
+  /** Replaces the title's default 640px max width (e.g. 'md:max-w-none' for a one-line title). */
+  titleClassName?: string
   children: ReactNode
 }
 
 /** Shared section shell: anchor, eyebrow label and an h2 that names the region. */
-export function Section({ id, eyebrow, title, tone = 'surface', children }: SectionProps) {
+export function Section({
+  id,
+  eyebrow,
+  title,
+  tone = 'surface',
+  titleClassName = 'max-w-[640px]',
+  children,
+}: SectionProps) {
   return (
     <section
       id={id}
@@ -20,7 +29,7 @@ export function Section({ id, eyebrow, title, tone = 'surface', children }: Sect
         <p className="text-primary mb-3.5 font-mono text-xs tracking-[0.3em]">{eyebrow}</p>
         <h2
           id={`${id}-title`}
-          className="font-display text-ink max-w-[640px] text-[32px] leading-[1.08] font-bold tracking-[-0.02em] md:text-[44px]"
+          className={`font-display text-ink ${titleClassName} text-[32px] leading-[1.08] font-bold tracking-[-0.02em] md:text-[44px]`}
         >
           {title}
         </h2>

@@ -61,21 +61,11 @@ test.describe('home page (pt)', () => {
     await expect(about.getByRole('img', { name: 'Foto de Wesley Ribeiro' })).toBeVisible()
   })
 
-  test('shows the five client groups with their brands', async ({ page }) => {
-    const expected: Record<string, string[]> = {
-      kontik: ['Grupo Kontik', 'Zupper'],
-      elyon: ['Grupo Elyon', 'Gráfica Elyon', 'mr.print', 'Ampliz'],
-      bbr: ['Grupo BBR', 'CargoBR'],
-      ticto: ['Ticto', 'Plataforma digital', 'Infoprodutos & pagamentos'],
-      invisto: ['Grupo Invisto', 'FineWolf', 'Invisto'],
-    }
-    await expect(page.locator('[data-testid^="client-"]')).toHaveCount(5)
-    for (const [id, texts] of Object.entries(expected)) {
-      const card = page.getByTestId(`client-${id}`)
-      for (const text of texts) {
-        await expect(card.getByText(text, { exact: true }).first()).toBeVisible()
-      }
-    }
+  test('the clients section shows only the logo strip', async ({ page }) => {
+    const clients = page.locator('#clients')
+    await expect(clients.getByTestId('logo-strip')).toBeVisible()
+    await expect(page.locator('[data-testid^="client-"]')).toHaveCount(0)
+    await expect(clients.getByText('Grupo Kontik')).toHaveCount(0)
   })
 
   test('never shows the prototype note about logos', async ({ page }) => {

@@ -81,8 +81,6 @@ export type Dictionary = {
     subtitle: string
     marquee: { label: string; pause: string }
     countryUs: { short: string; full: string }
-    brandsLabel: string
-    ticto: { category: string; description: string }
   }
   finalCta: { title: string; subtitle: string; ctaWhatsapp: string }
   footer: { location: string }
