@@ -49,9 +49,7 @@ SiteConfig
 ├── founder
 │   ├── name: 'Wesley Ribeiro'
 │   ├── birthDate: '1997-07-28'           # ISO date, month is 1-based
-│   ├── githubUrl: 'https://github.com/wesley-rfa'
-│   ├── githubLabel: 'github.com/wesley-rfa'
-│   ├── techTags: ['PHP','Laravel','React','React Native','WordPress','Docker']
+│   ├── (githubUrl, githubLabel, techTags: removed in feature 003)
 │   └── photo: string | null              # path under /public; null → placeholder
 └── clientGroups: ClientGroup[]           # order as in the prototype
 ```

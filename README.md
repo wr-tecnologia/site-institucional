@@ -88,8 +88,11 @@ brand/               prototype and brand guide (visual reference)
 
 - **Copy:** edit `src/i18n/dictionaries/pt.ts` and `en.ts`. Both must have the same keys (the
   `Dictionary` type enforces it). After changing the headline, run `npm run og`.
-- **Founder photo:** put the image in `public/founder/` (for example `public/founder/wesley.webp`)
-  and set `founder.photo: '/founder/wesley.webp'` in `src/content/site.ts`. Until then a branded placeholder is shown.
+- **Founder photo:** run `npm run photo:founder -- <path to the photo>`. It crops to the frame
+  (380:440), writes `public/founder/wesley.webp` as WebP without metadata and fails above 100 KB.
+  `founder.photo` in `src/content/site.ts` points to it (set it to `null` for the branded
+  placeholder). Browsers cache files in `public/` for a day, so a new photo under the same name can
+  take up to a day to show for returning visitors; use a new file name to change it at once.
 - **Client logos:** put each file in `public/clients/` and set `logo` on the group or brand in
   `src/content/site.ts`. `logoTile: 'light' | 'dark'` picks the tile behind the logo, and
   `logoReplacesName: true` is for wordmarks that already contain the name. Until a logo exists, the

@@ -108,6 +108,9 @@ reload and check that the choice is kept.
 
 ### User Story 4 - Trust the founder (Priority: P3)
 
+> **Changed by feature 003** (`specs/003-about-and-language-fix/`): the About section shows the founder
+> photo and no longer has the GitHub link or technology tags.
+
 A visitor wants to know who is behind the studio before getting in touch.
 
 **Why this priority**: trust supports contact, but the hero and services already carry the main message.
@@ -208,7 +211,7 @@ alternate-language links, and check the sitemap and robots files.
 - **FR-008**: Every WhatsApp action MUST open a conversation with +55 83 99178-4922 in a new tab, with
   a greeting pre-filled in the page's language (see Clarifications).
 - **FR-009**: Every e-mail action MUST open a new message to wrtecnologiadev@gmail.com.
-- **FR-010**: Contact details (phone, e-mail, GitHub URL, domain) MUST be defined in one place, so that
+- **FR-010**: Contact details (phone, e-mail, domain; the GitHub URL was removed in 003) MUST be defined in one place, so that
   changing the provisional e-mail is a single edit.
 
 **Languages**
@@ -236,7 +239,7 @@ alternate-language links, and check the sitemap and robots files.
 
 **Placeholders**
 
-- **FR-018**: Until the founder photo exists, the photo area MUST show a branded placeholder. Adding the
+- **FR-018** (photo added in 003; the placeholder remains for when none is configured): Until the founder photo exists, the photo area MUST show a branded placeholder. Adding the
   photo file MUST replace it without changes to copy or layout.
 - **FR-019**: Client logos MUST be swappable by adding image files. A missing logo MUST never show a broken
   image.
@@ -275,11 +278,11 @@ alternate-language links, and check the sitemap and robots files.
 ### Key Entities
 
 - **Locale dictionary**: all visible copy and metadata for one language. Both dictionaries have the same keys.
-- **Contact info**: WhatsApp number and link, e-mail, GitHub profile, domain. Shared by both languages.
+- **Contact info**: WhatsApp number and link, e-mail, domain (GitHub profile removed in 003). Shared by both languages.
 - **Service**: icon, title, description.
 - **Client group**: group name, optional group logo, list of brands (each with name and optional logo), or a
   category and description (Ticto).
-- **Founder**: name, role, birth date, city, education, tech tags, GitHub link, optional photo.
+- **Founder**: name, role, birth date, city, education, optional photo (tech tags and GitHub link removed in 003).
 
 ## Success Criteria *(mandatory)*
 
@@ -310,7 +313,7 @@ alternate-language links, and check the sitemap and robots files.
 - Showing the five client groups and their brand names is allowed by the owner. Logos and the founder
   photo will be supplied later, and placeholders are used until then.
 - The Ticto card shows the Ticto name with its category and description, as in the prototype.
-- The founder's tech tags and services list stay as in the prototype.
+- The services list stays as in the prototype. (The founder's tech tags were removed in 003.)
 - The production domain is wrtecnologia.app, with pages at https://wrtecnologia.app/pt/ and
   https://wrtecnologia.app/en/. These absolute addresses are used for canonical links, sitemap and
   previews.

@@ -73,7 +73,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
 
 ## Phase 4: Polish
 
-- [ ] T005 Docs: notes in `specs/001-landing-page/spec.md` (User Story 4, FR-010, FR-018, Key Entities,
+- [X] T005 Docs: notes in `specs/001-landing-page/spec.md` (User Story 4, FR-010, FR-018, Key Entities,
   the tech-tags assumption) and `specs/001-landing-page/data-model.md` (`githubUrl`, `techTags`)
   pointing to 003; decisions 031–032 in `docs/decisions.md`; "Founder photo" how-to in `README.md`
   (script, one-day browser cache, rename to force); in `docs/open-questions.md` mark the founder photo

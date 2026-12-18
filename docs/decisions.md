@@ -378,3 +378,27 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 **Alternativas:** colar as políticas direto no runbook (ficariam sem teste e sairiam do controle de versão).
 
 **Consequência:** cada arquivo corresponde a um recurso, o que facilita a tradução futura para Terraform.
+
+---
+
+## 031 — Troca de idioma usa a seção que está na tela no momento do clique
+
+**Contexto:** ao trocar de idioma, o site levava o visitante para a seção que estava no endereço (`#servicos`, por exemplo). O endereço só muda quando se clica num link do menu, então quem clicava em "Serviços" e depois rolava até "Clientes" voltava para Serviços no outro idioma.
+
+**Decisão:** no clique, o site mede a página e escolhe a última seção cujo topo já passou de uma "linha de leitura" logo abaixo do cabeçalho (altura do cabeçalho + um quarto do resto da tela). No fim da página vale sempre a última seção, porque em telas altas o Contato nunca chega à linha. No topo (hero) a troca vai sem seção. A regra é uma função pura (`src/lib/current-section.ts`), testada isoladamente e com testes de navegador em celular, desktop e desktop alto (1920×1200).
+
+**Alternativas:** atualizar o endereço enquanto o visitante rola (sujaria o histórico do navegador e roda código a cada rolagem); um `IntersectionObserver` guardando a seção atual (mais código e estado para a mesma resposta, que só importa no clique).
+
+**Consequência:** os testes que chegam por `#clients` agora esperam a rolagem suave terminar antes de clicar, como faria uma pessoa.
+
+---
+
+## 032 — Sobre focado na empresa, com foto e sem GitHub pessoal nem tecnologias
+
+**Contexto:** o site é da empresa. O link para o GitHub pessoal levava o visitante para fora sem chegar ao contato, e as tags de tecnologia faziam o Sobre parecer um currículo.
+
+**Decisão:** o Sobre fica com nome, cargo, os dois parágrafos, a idade e a foto. GitHub e tags saíram, e o site não tem lista de tecnologias em outro lugar (decisão do Wesley). A foto passa por `scripts/prepare-founder-photo.mjs`: recorta na proporção do quadro (380:440) sem aumentar, gera WebP sem metadados (câmera, localização, perfil de cor) e falha acima de 100 KB. O resultado tem 674×780 e 29 KB. O `sharp`, que já vinha com o Next, virou dependência explícita de desenvolvimento.
+
+**Alternativas:** deixar o Next otimizar a imagem (não funciona em export estático, que usa `images.unoptimized`); publicar a foto original (767×780, com metadados e mais pesada).
+
+**Consequência:** trocar a foto é um comando. Como arquivos de `public/` ficam um dia no cache do navegador, uma foto nova com o mesmo nome pode demorar até um dia para aparecer para quem já visitou; o README explica.
