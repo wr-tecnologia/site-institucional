@@ -8,6 +8,16 @@
 
 **Input**: User description: "Institutional one-page website for WR Tecnologia, a custom software studio from João Pessoa, Brazil, based on brand/prototipo-site.html (content and sections) and brand/identidade-visual.html (brand). Visitors are small and mid-size companies in Brazil and abroad looking for a software partner; the goal is to make them get in touch via WhatsApp or e-mail. […] Deployment to AWS is a separate feature and out of scope."
 
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: How should the header behave on narrow screens, where the logo, section links, language switch, theme toggle and WhatsApp action do not fit on one line? → A: Below tablet width (768px), the header shows the logo, the theme toggle and a menu button; the menu holds the section links, the language switch and the WhatsApp action.
+- Q: Should section addresses (anchors) be the same in both languages so the language switch can keep the current section? → A: Yes, language-neutral anchors shared by both pages: `#services`, `#about`, `#clients`, `#contact`.
+- Q: Should WhatsApp actions open with a pre-filled greeting? → A: Yes, a short greeting in the page's language (PT: "Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto." / EN: "Hi! I found WR Tecnologia's website and would like to talk about a project.").
+- Q: Should the link preview image be different per language? → A: Yes, one branded preview image per language (1200×630) showing the logo and that language's headline.
+- Q: In which language should the "page not found" page be shown, since it has no language address? → A: Both languages on the same page (Portuguese first, then English), each with a link to its home page.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Understand the offer and get in touch (Priority: P1)
@@ -30,7 +40,8 @@ action. Each one must open the right channel with the right recipient.
    highlighted, the subtitle, a WhatsApp action, an e-mail action and three stats: "6+ anos de
    experiência", "Full stack · web · mobile · IA" and "Grande escala · sistemas de missão crítica".
 3. **Given** any WhatsApp action (header, hero, final call to action), **When** the visitor activates it,
-   **Then** a conversation with +55 83 99178-4922 opens in a new tab.
+   **Then** a conversation with +55 83 99178-4922 opens in a new tab, with a greeting pre-filled in the
+   page's language.
 4. **Given** any e-mail action, **When** the visitor activates it, **Then** their e-mail client opens a new
    message addressed to wrtecnologiadev@gmail.com.
 5. **Given** the header links Services, About and Clients, **When** the visitor activates one, **Then** the
@@ -165,9 +176,13 @@ alternate-language links, and check the sitemap and robots files.
 - **FR-002**: All copy MUST come from the prototype (`brand/prototipo-site.html`), with these changes:
   experience is "6+" years, the founder's role is "Fundador & CEO · Desenvolvedor Full Stack" / "Founder &
   CEO · Full-Stack Developer", and the prototype's internal note about logos is removed.
-- **FR-003**: The header MUST show the WR logo, links to Services, About and Clients, the PT/EN switch, the
-  theme toggle and a "Fale com a gente" / "Get in touch" WhatsApp action. On narrow screens the section
-  links MAY collapse into a menu that is operable by keyboard and screen reader.
+- **FR-003**: The header MUST stay visible while scrolling and show the WR logo, links to Services, About
+  and Clients, the PT/EN switch, the theme toggle and a "Fale com a gente" / "Get in touch" WhatsApp
+  action. Below 768px wide, it shows the logo, the theme toggle and a menu button; the menu holds the
+  section links, the language switch and the WhatsApp action. The menu opens and closes by keyboard,
+  closes with Escape and after choosing a link, and announces its open/closed state to screen readers.
+- **FR-003a**: Section anchors MUST be the same in both languages: `#services`, `#about`, `#clients`,
+  `#contact` (final call to action).
 - **FR-004**: The services section MUST show four services, each with an icon, title and description:
   custom software, migration & maintenance, applied AI, end-to-end full stack.
 - **FR-005**: The clients section MUST show the five groups listed in User Story 1, scenario 6. Each group
@@ -179,7 +194,8 @@ alternate-language links, and check the sitemap and robots files.
 
 **Contact**
 
-- **FR-008**: Every WhatsApp action MUST open a conversation with +55 83 99178-4922 in a new tab.
+- **FR-008**: Every WhatsApp action MUST open a conversation with +55 83 99178-4922 in a new tab, with
+  a greeting pre-filled in the page's language (see Clarifications).
 - **FR-009**: Every e-mail action MUST open a new message to wrtecnologiadev@gmail.com.
 - **FR-010**: Contact details (phone, e-mail, GitHub URL, domain) MUST be defined in one place, so that
   changing the provisional e-mail is a single edit.
@@ -190,8 +206,8 @@ alternate-language links, and check the sitemap and robots files.
   sections and the same meaning.
 - **FR-012**: The root address MUST send the visitor to their saved language, else to the language that
   matches their browser, else to Portuguese. Without scripts it MUST show links to both languages.
-- **FR-013**: The language switch MUST go to the other language's page, keep the current section, and
-  remember the choice for future visits.
+- **FR-013**: The language switch MUST go to the other language's page, keep the current section anchor
+  (FR-003a), and remember the choice for future visits.
 
 **Themes**
 
@@ -216,11 +232,13 @@ alternate-language links, and check the sitemap and robots files.
 
 **Discoverability**
 
-- **FR-020**: Each language page MUST have its own title, description, preview image (Open Graph), canonical
-  address and alternate-language declarations (including a default for the root).
+- **FR-020**: Each language page MUST have its own title, description, preview image (Open Graph, 1200×630,
+  logo plus that language's headline), canonical address and alternate-language declarations (including
+  a default for the root).
 - **FR-021**: The site MUST publish a sitemap listing both language pages and a robots file that allows
   crawling and points to the sitemap.
-- **FR-022**: Unknown addresses MUST show a branded "page not found" page with links to both languages.
+- **FR-022**: Unknown addresses MUST show a branded "page not found" page with its message in Portuguese and
+  then English, and a link to each language's home page. It MUST not be indexed by search engines.
 - **FR-023**: The site MUST provide a favicon and app icons from the brand assets.
 
 **Accessibility, quality and privacy**
