@@ -161,3 +161,19 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** TypeScript 7.1 com `--legacy-peer-deps` (o lint pode quebrar, e a constituição exige lint em todo PR); TypeScript 5.x (mais antigo do que o necessário).
 
 **Consequência:** quando o `typescript-eslint` aceitar o TS 7, atualizar com um PR `chore(deps)`. Todas as outras dependências estão na versão mais recente (Next 16.5.3, React 19.3.1, ESLint 10.17).
+
+---
+
+## 014 — Ajustes de cor para passar no contraste WCAG AA
+
+**Contexto:** a constituição exige WCAG 2.2 AA nos dois temas. Algumas cores do protótipo não passam: o cinza `#8079A0` tem 3,9:1 no fundo claro, o `#A49CC0` tem 2,5:1, o roxo `#7C5CFC` como texto pequeno tem 4,2:1, e texto branco sobre o gradiente `#7C5CFC → #C13BFF` tem 4,4:1 e 3,9:1 nas pontas.
+
+**Decisão:**
+- Os cinzas de apoio viram `#665E8A` (5,9:1). O `#8079A0` só fica como borda de controle, onde basta 3:1.
+- Texto em roxo (links, rótulos) usa `#6345E8` no tema claro e `#A58DFF` no escuro.
+- O gradiente da marca continua igual em áreas decorativas e no texto grande do título (que só precisa de 3:1). Botões e o bloco final com texto branco usam um gradiente mais escuro da mesma família, `#6A48F0 → #A51FE6` (5,5:1 e 5,3:1).
+- O tema escuro usa as cores do brand guide, e todas passam.
+
+**Alternativas:** manter as cores do protótipo (reprovaria a acessibilidade); usar cor sólida nos botões (perderia a identidade do gradiente).
+
+**Consequência:** o visual fica quase idêntico ao protótipo, um pouco mais escuro nos botões. Os tokens ficam em `src/app/globals.css`, e mudar uma cor é mexer em um lugar só.
