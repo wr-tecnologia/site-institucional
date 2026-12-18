@@ -6,7 +6,12 @@ import { Section } from './Section'
 
 export function Clients({ t }: { t: Dictionary }) {
   return (
-    <Section id="clients" eyebrow={t.clients.eyebrow} title={t.clients.title}>
+    <Section
+      id="clients"
+      eyebrow={t.clients.eyebrow}
+      title={t.clients.title}
+      titleClassName="max-w-[640px] md:max-w-none"
+    >
       <p className="text-muted mt-4 text-lg">{t.clients.subtitle}</p>
       <div className="mt-12 md:mt-16">
         <LogoMarquee

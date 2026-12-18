@@ -130,7 +130,7 @@ export const pt: Dictionary = {
   },
   clients: {
     eyebrow: 'CLIENTES',
-    title: 'Empresas que confiam na WR',
+    title: 'Empresas que confiam na\u00a0WR',
     subtitle: 'Clientes no Brasil e nos Estados Unidos.',
     marquee: { label: 'Clientes da WR', pause: 'Pausar animação' },
     countryUs: { short: 'EUA', full: 'Estados Unidos' },
