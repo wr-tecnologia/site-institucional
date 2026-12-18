@@ -253,9 +253,7 @@
  * button works) and motion is allowed; otherwise the logos sit in static, centred rows.
  */
 .client-marquee {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  position: relative;
 }
 
 .client-marquee__pause {
@@ -263,8 +261,6 @@
 }
 
 .client-marquee__viewport {
-  flex: 1;
-  min-width: 0;
   overflow: hidden;
 }
 
@@ -332,8 +328,30 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* The pause button is visually hidden (skip-link pattern) until keyboard focus reaches it, and
+     stays visible while the strip is paused so anyone can resume (feature 007). It sits outside
+     the masked viewport, above the logos. No transform: .interactive uses one on :active. */
   html.js .client-marquee__pause {
     display: grid;
+    position: absolute;
+    top: calc(50% - 22px);
+    left: 0;
+    z-index: 2;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    background-color: var(--color-surface);
+    scroll-margin-block: 6rem;
+  }
+
+  html.js .client-marquee__pause:focus,
+  html.js .client-marquee[data-paused='true'] .client-marquee__pause {
+    width: 44px;
+    height: 44px;
+    overflow: visible;
+    clip-path: none;
   }
 
   html.js .client-marquee__viewport {

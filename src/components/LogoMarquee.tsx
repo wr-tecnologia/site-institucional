@@ -84,7 +84,7 @@ export function LogoMarquee({ logos, label, pauseLabel, countryUs }: LogoMarquee
         aria-label={pauseLabel}
         title={pauseLabel}
         onClick={() => setPaused((value) => !value)}
-        className="client-marquee__pause interactive border-control text-ink size-11 shrink-0 place-items-center rounded-full border"
+        className="client-marquee__pause interactive border-control text-ink place-items-center rounded-full border"
       >
         {paused ? (
           <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4" fill="currentColor">

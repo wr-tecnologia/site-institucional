@@ -102,7 +102,9 @@ for (const locale of ['pt', 'en'] as const) {
       expect(await strip(page).evaluate((el) => el.firstElementChild?.tagName)).toBe('BUTTON')
       await expect(button).toHaveAttribute('aria-pressed', 'false')
 
-      // No blur and the pointer stays on the button: resuming must work right away.
+      // The button is visually hidden until it has focus (feature 007). No blur and the pointer
+      // stays on it: resuming must work right away.
+      await button.focus()
       await button.click()
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       expect(await style(page, 'animationPlayState')).toBe('paused')
