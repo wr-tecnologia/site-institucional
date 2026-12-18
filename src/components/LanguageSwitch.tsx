@@ -1,5 +1,7 @@
 'use client'
 
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import type { MouseEvent } from 'react'
 
 import { htmlLang, locales, type Locale } from '@/i18n/config'
@@ -16,6 +18,8 @@ type LanguageSwitchProps = {
  * remembers the choice for the root redirect and keeps the current section (#hash).
  */
 export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
+  const router = useRouter()
+
   const onClick = (target: Locale) => (event: MouseEvent<HTMLAnchorElement>) => {
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, target)
@@ -24,7 +28,7 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
     }
     if (target === locale) return
     event.preventDefault()
-    window.location.assign(`/${target}/${window.location.hash}`)
+    router.push(`/${target}/${window.location.hash}`)
   }
 
   return (
@@ -36,7 +40,7 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
       {locales.map((target) => {
         const current = target === locale
         return (
-          <a
+          <Link
             key={target}
             href={`/${target}/`}
             lang={htmlLang(target)}
@@ -49,7 +53,7 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
             }`}
           >
             {target.toUpperCase()}
-          </a>
+          </Link>
         )
       })}
     </div>
