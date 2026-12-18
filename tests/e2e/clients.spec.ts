@@ -33,9 +33,13 @@ async function paintedColours(page: Page) {
     root.append(probe)
     const muted = getComputedStyle(probe).color
     probe.remove()
-    const logos = [...root.querySelectorAll('.client-logo')].map(
-      (el) => getComputedStyle(el).backgroundColor,
-    )
+    const logoEls = [...root.querySelectorAll('.client-logo')]
+    const logos = logoEls.map((el) => getComputedStyle(el).backgroundColor)
+    // Without the mask a logo would be a plain muted rectangle: require it on every logo.
+    const unmasked = logoEls.filter((el) => {
+      const style = getComputedStyle(el)
+      return (style.maskImage || style.webkitMaskImage || 'none') === 'none'
+    }).length
     const texts = [...root.querySelectorAll('.client-logo-text')].map(
       (el) => getComputedStyle(el).color,
     )
@@ -43,6 +47,7 @@ async function paintedColours(page: Page) {
       muted,
       colours: [...new Set([...logos, ...texts])],
       count: logos.length + texts.length,
+      unmasked,
     }
   })
 }
@@ -89,7 +94,7 @@ for (const locale of ['pt', 'en'] as const) {
       }
     })
 
-    test('moves, and the first control in the strip pauses it', async ({ page }) => {
+    test('moves, and the first control in the strip pauses and resumes it', async ({ page }) => {
       await page.mouse.move(0, 0)
       expect(await style(page, 'animationName')).toBe('client-marquee')
       expect(await style(page, 'animationPlayState')).toBe('running')
@@ -98,24 +103,22 @@ for (const locale of ['pt', 'en'] as const) {
       expect(await strip(page).evaluate((el) => el.firstElementChild?.tagName)).toBe('BUTTON')
       await expect(button).toHaveAttribute('aria-pressed', 'false')
 
+      // No blur and the pointer stays on the button: resuming must work right away.
       await button.click()
-      await button.blur()
-      await page.mouse.move(0, 0)
       await expect(button).toHaveAttribute('aria-pressed', 'true')
       expect(await style(page, 'animationPlayState')).toBe('paused')
-
       await button.click()
-      await button.blur()
-      await page.mouse.move(0, 0)
       await expect(button).toHaveAttribute('aria-pressed', 'false')
       expect(await style(page, 'animationPlayState')).toBe('running')
+
+      await button.press('Enter')
+      await expect(button).toHaveAttribute('aria-pressed', 'true')
+      expect(await style(page, 'animationPlayState')).toBe('paused')
     })
 
-    test('pauses while keyboard focus or the pointer is on it', async ({ page }) => {
+    test('pauses while the pointer is over the logos', async ({ page }) => {
+      test.skip(!(await page.evaluate(() => matchMedia('(hover: hover)').matches)), 'touch device')
       await page.mouse.move(0, 0)
-      await strip(page).getByRole('button', { name: t.marquee.pause }).focus()
-      expect(await style(page, 'animationPlayState')).toBe('paused')
-      await strip(page).getByRole('button').blur()
       await strip(page).locator('.client-marquee__viewport').hover()
       expect(await style(page, 'animationPlayState')).toBe('paused')
     })
@@ -128,8 +131,9 @@ test.describe('client logo strip colour', () => {
       await page.emulateMedia({ colorScheme: theme })
       await page.goto(localePath('pt'))
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme)
-      const { muted, colours, count } = await paintedColours(page)
+      const { muted, colours, count, unmasked } = await paintedColours(page)
       expect(count).toBe(ORDER.length * 2)
+      expect(unmasked).toBe(0)
       expect(colours).toEqual([muted])
     })
   }
@@ -171,7 +175,8 @@ test.describe('client logo strip without motion', () => {
   test('has no WCAG A/AA violations while moving', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(`${localePath('pt')}#clients`)
-    // axe needs JavaScript; this static layout is the reduced-motion one that a11y.spec audits.
+    const results = await new AxeBuilder({ page }).include('#clients').withTags(WCAG_TAGS).analyze()
+    expect(results.violations.map((v) => v.id)).toEqual([])
   })
 })
 
@@ -188,6 +193,7 @@ test.describe('client logo strip without JavaScript', () => {
     const darkMuted = 'rgb(169, 159, 224)'
     for (const logo of await strip(page).locator('.client-logo').all()) {
       await expect(logo).toHaveCSS('background-color', darkMuted)
+      await expect(logo).not.toHaveCSS('mask-image', 'none')
     }
     for (const text of await strip(page).locator('.client-logo-text').all()) {
       await expect(text).toHaveCSS('color', darkMuted)

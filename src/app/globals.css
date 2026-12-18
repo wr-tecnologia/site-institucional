@@ -352,10 +352,16 @@
     }
   }
 
-  html.js .client-marquee:hover .client-marquee__track,
-  html.js .client-marquee:focus-within .client-marquee__track,
+  /* Hover over the logos pauses (pointer devices only, so a tap never sticks). Keyboard users
+     have the pause button; pausing on its focus would make "resume" look broken. */
   html.js .client-marquee[data-paused='true'] .client-marquee__track {
     animation-play-state: paused;
+  }
+
+  @media (hover: hover) {
+    html.js .client-marquee__viewport:hover .client-marquee__track {
+      animation-play-state: paused;
+    }
   }
 }
 

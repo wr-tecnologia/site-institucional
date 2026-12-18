@@ -36,9 +36,9 @@ Each logo is a `<span role="img" aria-label={name}>` whose inline style sets `ma
 ### Markup
 
 ```
-<div class="client-marquee" data-paused>          ← wrapper: hover/focus-within pause
+<div class="client-marquee" data-paused>          ← wrapper
   <button class="js-only" aria-pressed>…</button> ← first, ≥44×44, fixed label + icon
-  <div class="client-marquee__viewport">          ← overflow hidden, edge fade only while animated
+  <div class="client-marquee__viewport">          ← overflow hidden, edge fade, hover pause
     <div class="client-marquee__track">            ← width: max-content, flex, no gap
       <ul aria-label={label}>9 × <li></ul>         ← items spaced with padding-inline-end
       <ul aria-hidden="true" inert>9 × <li></ul>   ← duplicate copy for the loop
@@ -47,7 +47,7 @@ Each logo is a `<span role="img" aria-label={name}>` whose inline style sets `ma
 ### Motion
 
 - `@keyframes client-marquee { to { transform: translateX(-50%) } }`, 45 s linear infinite, applied only under `html.js` AND `@media (prefers-reduced-motion: no-preference)`. Two identical copies, no gap on the track, spacing as `padding-inline-end` on each item → −50 % lands exactly on the start of the second copy. One copy is ≈ 1 500 px wide (9 items), wider than the 1 100 px viewport, so no blank gap appears.
-- Paused by `.client-marquee:hover`, `:focus-within` and `[data-paused='true']` (`animation-play-state: paused`).
+- Paused by `[data-paused='true']` and, on `(hover: hover)` devices, by hovering the viewport. No `:focus-within` pause: with the button focused, "resume" would look broken (PR review).
 - Static mode (no JS or reduced motion): the duplicate `ul` is `display: none`, the list wraps (`flex-wrap`, centred, row gap), the edge mask is removed, the button is hidden.
 - `LogoMarquee` is a small client component (state `paused`, toggles `data-paused` and `aria-pressed`).
 

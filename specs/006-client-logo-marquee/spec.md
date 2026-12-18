@@ -41,7 +41,7 @@ A visitor who finds motion distracting can stop it, and visitors who asked their
 **Acceptance Scenarios**:
 
 1. **Given** the strip is moving, **When** the visitor activates the "Pausar animação"/"Pause animation" button (placed before the logos, inside the strip, at least 44×44 px), **Then** the strip stops and the button reports `aria-pressed="true"` (fixed label; its icon changes from pause to play); activating it again resumes.
-2. **Given** the strip is moving, **When** the pointer hovers it or keyboard focus is inside it (the pause button), **Then** it pauses while hover/focus lasts.
+2. **Given** the strip is moving on a device with a pointer that can hover, **When** the pointer is over the logos, **Then** it pauses while the hover lasts. Keyboard and touch users use the pause button; focus alone does not pause, so "resume" always takes effect immediately (PR review finding).
 3. **Given** `prefers-reduced-motion: reduce`, **When** the strip is shown, **Then** it does not move, all logos are visible wrapped over one or more centred rows, and the pause button is not shown.
 4. **Given** JavaScript is off, **When** the strip is shown, **Then** it does not move (static wrapped rows, as in reduced motion) and the pause button is not shown — motion only exists where it can be stopped.
 
@@ -83,7 +83,7 @@ A visitor who finds motion distracting can stop it, and visitors who asked their
 - **SC-001b**: axe also reports no violations on #clients with motion allowed. The no-JS static layout is the same as the reduced-motion one audited by SC-001 in both themes (axe cannot run without JavaScript); its colours are asserted directly.
 - **SC-002**: Lighthouse mobile stays ≥ 95 in every category (its CLS audit covers the strip).
 - **SC-003**: No horizontal page scroll at 320, 768, 1024 and 1280 px, with motion allowed and with reduced motion.
-- **SC-004**: Automated tests cover US1–US3 (names exposed once, single painted colour per theme incl. no-JS dark, pause/resume, focus pause, reduced motion and no-JS static, US tag, subtitle), plus a unit test enforcing FR-004 (size and SVG safety).
+- **SC-004**: Automated tests cover US1–US3 (names exposed once, single painted colour per theme incl. no-JS dark, pause/resume without leaving the button, hover pause, reduced motion and no-JS static, US tag, subtitle), plus a unit test enforcing FR-004 (size and SVG safety).
 
 ## Assumptions
 
