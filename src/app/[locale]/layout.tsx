@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import '../globals.css'
 
 import { fontVariables } from '../fonts'
-import { htmlLang, isLocale, locales } from '@/i18n/config'
+import { site } from '@/content/site'
+import { htmlLang, isLocale, locales, ogLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { themeScript } from '@/lib/inline-scripts'
 
@@ -18,7 +19,34 @@ export async function generateMetadata({
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const t = getDictionary(locale)
-  return { title: t.meta.title, description: t.meta.description }
+  const url = `/${locale}/`
+  const image = { url: `/og/${locale}.png`, width: 1200, height: 630, alt: t.meta.ogAlt }
+
+  return {
+    metadataBase: new URL(site.url),
+    title: t.meta.title,
+    description: t.meta.description,
+    alternates: {
+      canonical: url,
+      languages: { pt: '/pt/', en: '/en/', 'x-default': '/pt/' },
+    },
+    openGraph: {
+      type: 'website',
+      url,
+      siteName: 'WR Tecnologia',
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: ogLocale(locale),
+      alternateLocale: locales.filter((other) => other !== locale).map(ogLocale),
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t.meta.title,
+      description: t.meta.description,
+      images: [image],
+    },
+  }
 }
 
 export function generateStaticParams() {
