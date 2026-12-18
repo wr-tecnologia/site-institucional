@@ -246,7 +246,7 @@ step has a check.
   - Add `test:unit`, `check-site` and `serve-headers` to the commands table.
 
   Commit: `docs: document deployment in the readme`
-- [ ] T013 [P] Record decisions in `docs/decisions.md`, including the accepted queueing on `main`
+- [X] T013 [P] Record decisions in `docs/decisions.md`, including the accepted queueing on `main`
   (research R2) and the constitution 1.0.1 wording:
   - Deploy job inside CI with the tested artifact.
   - No cancel on `main`.
