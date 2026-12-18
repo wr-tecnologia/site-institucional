@@ -18,8 +18,6 @@ export const pt: Dictionary = {
     menuClose: 'Fechar menu',
     languageLabel: 'Idioma',
     languageNames: { pt: 'PT – Português', en: 'EN – English' },
-    themeToDark: 'Ativar tema escuro',
-    themeToLight: 'Ativar tema claro',
     skipToContent: 'Pular para o conteúdo',
   },
   a11y: { newTab: '(abre em nova aba)' },
