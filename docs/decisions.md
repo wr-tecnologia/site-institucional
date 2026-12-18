@@ -113,3 +113,15 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** o Wesley faz todo push e merge de manhã (mais controle, mas trava o fluxo); merge commit ou rebase (o squash deixa a `main` com um commit por PR, mais fácil de ler).
 
 **Consequência:** a revisão de manhã passa a ser feita na `main` e nos PRs já mergeados (`git log`, descrição dos PRs, `docs/decisions.md`). O título do PR vira a mensagem do commit na `main`, por isso ele também segue Conventional Commits.
+
+---
+
+## 010 — Spec Kit 1.5 e constituição v1.0.0
+
+**Contexto:** o projeto segue Spec-Driven Development. O Spec Kit atual instala os comandos como skills do Claude Code (`/speckit-specify`, `/speckit-plan`...), não mais como `/speckit.*`.
+
+**Decisão:** instalar o Spec Kit 1.5 com a integração do Claude (`specify init --here --integration claude`) e ratificar a constituição v1.0.0 com seis princípios: paridade bilíngue, só export estático, qualidade medida (Lighthouse 95+, WCAG 2.2 AA, mobile first), fidelidade à marca (tokens e dois temas), privacidade e segurança por padrão, e testado e simples.
+
+**Alternativas:** não usar Spec Kit e trabalhar só com issues (menos rastreável); constituição genérica (não serviria como critério de revisão).
+
+**Consequência:** toda spec, plano e PR é revisado contra a constituição. Mudar um princípio exige PR e nova versão da constituição. O fluxo de cada feature é: specify → clarify → plan → checklist → tasks → analyze → revisão cega → implement → PR → revisão cega → squash merge.
