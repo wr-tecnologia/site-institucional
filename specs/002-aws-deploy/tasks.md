@@ -204,7 +204,7 @@ step has a check.
   `arn:aws:iam::<<ACCOUNT_ID>>:oidc-provider/token.actions.githubusercontent.com`, `aud` and `sub`
   conditions with `StringEquals`) and `infra/iam/deploy-permissions-policy.json` (research R13).
   Commit: `feat(infra): add least-privilege deploy role policies`
-- [ ] T011 [US3] Write `docs/deploy.md` in Portuguese (spec FR-022, FR-023), with sections in this
+- [X] T011 [US3] Write `docs/deploy.md` in Portuguese (spec FR-022, FR-023), with sections in this
   order:
   - Overview with a Mermaid diagram.
   - Costs and a budget alert (research R17).
