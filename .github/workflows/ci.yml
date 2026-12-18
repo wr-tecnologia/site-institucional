@@ -78,6 +78,6 @@ jobs:
         if: steps.app.outputs.exists == 'true'
         run: npx playwright install --with-deps chromium
 
-      - name: Smoke tests
+      - name: E2E and accessibility tests
         if: steps.app.outputs.exists == 'true'
-        run: npm test
+        run: npm run test:e2e
