@@ -30,7 +30,7 @@ live check verifies their behavior, and the local run of that check needs the he
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `infra/README.md`. It lists each file from data-model.md InfraFile, what it is
+- [X] T001 Create `infra/README.md`. It lists each file from data-model.md InfraFile, what it is
   pasted into, and the placeholder format `<<UPPER_SNAKE>>` with the allowed tokens from
   data-model.md Placeholder. It also states that these files are applied by hand following
   `docs/deploy.md`, and that the agent never applies them. Commit:
@@ -38,7 +38,7 @@ live check verifies their behavior, and the local run of that check needs the he
 
 ## Phase 2: Foundational
 
-- [ ] T002 Add the unit test runner:
+- [X] T002 Add the unit test runner:
   - In `package.json`, add script `test:unit` (`node --test tests/unit/`), and make `test` run
     `npm run build && npm run test:unit && npm run test:e2e`.
   - Add `tests/unit/infra-files.test.mjs`: every `infra/**/*.json` parses, and every `<<…>>` token is
