@@ -71,7 +71,7 @@ live check verifies their behavior, and the local run of that check needs the he
     query string, a `www` host with a port-less `host` header.
 
   Commit: `feat(cdn): add url handler function with unit tests`
-- [ ] T004 [P] [US2] Add `infra/s3/lifecycle.json`: non-current versions expire after 30 days, and
+- [X] T004 [P] [US2] Add `infra/s3/lifecycle.json`: non-current versions expire after 30 days, and
   expired delete markers are removed, in the shape `aws s3api put-bucket-lifecycle-configuration`
   accepts. Add `infra/s3/bucket-policy.json` for `cloudfront.amazonaws.com`, with `AWS:SourceArn` on
   `<<DISTRIBUTION_ID>>`: `s3:GetObject` on objects and `s3:ListBucket` on the bucket (research R12,
