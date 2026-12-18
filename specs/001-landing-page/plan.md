@@ -8,8 +8,8 @@ A bilingual (pt/en) one-page site for WR Tecnologia, exported as static files. N
 `/pt/` and `/en/` from typed dictionaries at build time. The root `/` redirects in the browser to the
 saved or browser language. Light and dark themes come from CSS custom-property tokens, set by an inline
 pre-paint script. Values that change over time (founder's age, © year) are rendered at build time and
-refreshed by tiny client components. Metadata, per-locale Open Graph images, sitemap and robots come from
-Next's file conventions. Quality is enforced by Playwright smoke tests, axe accessibility checks and
+refreshed by tiny client components. Metadata, sitemap and robots come from Next's file conventions;
+per-locale Open Graph images are generated once by a script into `public/og/`. Quality is enforced by Playwright smoke tests, axe accessibility checks and
 Lighthouse CI.
 
 ## Technical Context
@@ -86,8 +86,7 @@ src/
 │   │   └── page.tsx             # "/": redirect script + links to /pt/ and /en/
 │   ├── [locale]/
 │   │   ├── layout.tsx           # <html lang=pt-BR|en>, fonts, theme script, generateMetadata
-│   │   ├── page.tsx             # the one-page site
-│   │   └── opengraph-image.tsx  # per-locale OG PNG at build time
+│   │   └── page.tsx             # the one-page site (header, main, footer)
 │   ├── global-not-found.tsx     # bilingual 404 → out/404.html
 │   ├── globals.css              # Tailwind v4 + design tokens (light/dark)
 │   ├── icon.png
@@ -114,13 +113,17 @@ src/
 │   └── inline-scripts.ts        # constant theme and redirect scripts
 └── assets/fonts/                # Sora-Bold.ttf + OFL.txt (OG image only)
 
+scripts/
+└── generate-og.tsx              # npm run og → public/og/{pt,en}.png
+
 public/
+├── og/                          # committed OG images
 └── clients/  founder/           # image files, added later by the owner
 
 tests/
 └── e2e/
-    ├── home.spec.ts  i18n.spec.ts  theme.spec.ts  contact.spec.ts
-    ├── seo.spec.ts  a11y.spec.ts  layout.spec.ts  privacy.spec.ts
+    ├── home.spec.ts  contact.spec.ts  layout.spec.ts  a11y.spec.ts  i18n.spec.ts
+    ├── theme.spec.ts  about.spec.ts  seo.spec.ts  privacy.spec.ts
     └── helpers.ts
 
 eslint.config.mjs  prettier.config.mjs  postcss.config.mjs  next.config.ts  tsconfig.json
