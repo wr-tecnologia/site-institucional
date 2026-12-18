@@ -1,0 +1,55 @@
+import type { Dictionary } from '@/i18n/types'
+
+import { EmailLink, WhatsAppLink } from './ContactLinks'
+import { WhatsAppIcon } from './icons'
+
+export function Hero({ t }: { t: Dictionary }) {
+  return (
+    <section
+      aria-labelledby="hero-title"
+      className="relative mx-auto max-w-[1200px] bg-[radial-gradient(820px_460px_at_92%_-12%,rgb(124_92_252/0.14),transparent_62%)] px-5 pt-16 pb-16 md:px-12 md:pt-26 md:pb-23"
+    >
+      <p className="border-tag-line bg-tag-bg mb-8 inline-flex items-center gap-2.5 rounded-full border px-4 py-2">
+        <span className="bg-success size-[7px] rounded-full" aria-hidden="true" />
+        <span className="text-muted font-mono text-xs tracking-[0.12em]">{t.hero.badge}</span>
+      </p>
+
+      <h1
+        id="hero-title"
+        className="font-display text-ink max-w-[920px] text-[40px] leading-[1.04] font-extrabold tracking-[-0.03em] sm:text-[56px] lg:text-[78px] lg:leading-[1.02]"
+      >
+        {t.hero.headlinePre}
+        <span className="text-brand">{t.hero.headlineAccent}</span>
+        {t.hero.headlinePost}
+      </h1>
+
+      <p className="text-muted mt-7 max-w-[660px] text-lg leading-normal md:text-[21px]">
+        {t.hero.subtitle}
+      </p>
+
+      <div className="mt-10 flex flex-wrap gap-4">
+        <WhatsAppLink
+          t={t}
+          className="interactive bg-action text-on-action font-display shadow-brand inline-flex min-h-13 items-center gap-2.5 rounded-[14px] px-7 py-4 text-base font-semibold"
+        >
+          <WhatsAppIcon className="size-[18px]" />
+          {t.hero.ctaWhatsapp}
+        </WhatsAppLink>
+        <EmailLink className="interactive border-control bg-surface text-ink font-display inline-flex min-h-13 items-center rounded-[14px] border px-7 py-4 text-base font-semibold">
+          {t.hero.ctaEmail}
+        </EmailLink>
+      </div>
+
+      <dl className="mt-14 flex flex-wrap gap-x-14 gap-y-6">
+        {t.hero.stats.map((stat) => (
+          <div key={stat.value} className="flex flex-col-reverse">
+            <dt className="text-subtle mt-1 text-sm">{stat.label}</dt>
+            <dd className="font-display text-primary text-[28px] font-bold md:text-[34px]">
+              {stat.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
