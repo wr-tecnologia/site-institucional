@@ -64,7 +64,7 @@ test.describe('home page (pt)', () => {
   test('shows the five client groups with their brands', async ({ page }) => {
     const expected: Record<string, string[]> = {
       kontik: ['Grupo Kontik', 'Zupper'],
-      elyon: ['Grupo Elyon', 'Gráfica Elyon', 'mr.print'],
+      elyon: ['Grupo Elyon', 'Gráfica Elyon', 'mr.print', 'Ampliz'],
       bbr: ['Grupo BBR', 'CargoBR'],
       ticto: ['Ticto', 'Plataforma digital', 'Infoprodutos & pagamentos'],
       invisto: ['Grupo Invisto', 'FineWolf', 'Invisto'],

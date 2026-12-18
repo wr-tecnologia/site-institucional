@@ -77,7 +77,7 @@ export const site: SiteConfig = {
       logo: null,
       logoTile: 'dark',
       logoReplacesName: false,
-      brands: [brand('Gráfica Elyon'), brand('mr.print')],
+      brands: [brand('Gráfica Elyon'), brand('mr.print'), brand('Ampliz')],
       kind: 'brands',
       wide: false,
     },

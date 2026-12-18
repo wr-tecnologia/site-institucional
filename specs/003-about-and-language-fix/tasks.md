@@ -65,7 +65,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
 
 ## Phase 3: User Story 3 - Ampliz (P3)
 
-- [ ] T004 [US3] Add `brand('Ampliz')` after mr.print in Grupo Elyon (`src/content/site.ts`) and update
+- [X] T004 [US3] Add `brand('Ampliz')` after mr.print in Grupo Elyon (`src/content/site.ts`) and update
   the expected list in `tests/e2e/home.spec.ts`.
   Commit: `feat(clients): add ampliz to grupo elyon`
 
