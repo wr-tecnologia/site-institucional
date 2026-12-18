@@ -145,7 +145,7 @@ with a notice. `check-site` passes against the local server in CI.
   local server answers `/404/` with 404 like CloudFront.
 
   Commit: `feat(deploy): add live site check and run it against the local build`
-- [ ] T008 [US1] Update `.github/workflows/ci.yml` for deploys (contracts/pipeline.md):
+- [X] T008 [US1] Update `.github/workflows/ci.yml` for deploys (contracts/pipeline.md):
   - Workflow `concurrency.cancel-in-progress: ${{ github.event_name == 'pull_request' }}`.
   - `checks` uploads `out/` as artifact `site-build` (7 days).
   - New `deploy` job:
@@ -166,6 +166,9 @@ with a notice. `check-site` passes against the local server in CI.
     9. `npm run check-site` against `vars.SITE_URL` with `--expect-hsts --expect-cache`.
     10. Job summary.
   - Every step after the variable check has `if: steps.vars.outputs.configured == 'true'`.
+
+  The sync passes live in `.github/scripts/sync-site.sh` (`upload` / `delete` modes) so the
+  filters exist once.
 
   Commit: `ci: deploy the tested build to s3 and cloudfront on main`
 
