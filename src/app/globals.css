@@ -1,0 +1,192 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens. Components use only these tokens (never `dark:` variants), so the
+ * no-JS `prefers-color-scheme` fallback below themes everything.
+ * Light values come from brand/prototipo-site.html, dark values from brand/identidade-visual.html.
+ * Greys and link colors were darkened/lightened where the originals fail WCAG AA
+ * (see docs/decisions.md, decision 014).
+ */
+:root {
+  color-scheme: light;
+  --color-bg: #faf9fe;
+  --color-surface: #ffffff;
+  --color-card: #faf9fe;
+  --color-ink: #15122a;
+  --color-ink-2: #4a4568;
+  --color-muted: #5e5680;
+  --color-subtle: #665e8a;
+  --color-primary: #6345e8;
+  --color-tag: #5c3fb0;
+  --color-tag-bg: rgb(124 92 252 / 0.1);
+  --color-tag-line: rgb(124 92 252 / 0.25);
+  --color-line: rgb(20 18 42 / 0.08);
+  --color-control: #8079a0;
+  --color-header: rgb(250 249 254 / 0.85);
+  --color-focus: #6345e8;
+  --color-success: #0ea968;
+  --color-on-action: #ffffff;
+  --color-tile-dark: #0a0a0a;
+  --color-tile-light: #f2f0fa;
+  --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.32);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-bg: #0a0816;
+  --color-surface: #0e0b1f;
+  --color-card: #13102a;
+  --color-ink: #f4f2ff;
+  --color-ink-2: #c8c2e8;
+  --color-muted: #a99fe0;
+  --color-subtle: #9a93b5;
+  --color-primary: #a58dff;
+  --color-tag: #c8c2e8;
+  --color-tag-bg: rgb(124 92 252 / 0.18);
+  --color-tag-line: rgb(124 92 252 / 0.4);
+  --color-line: rgb(244 242 255 / 0.09);
+  --color-control: #7c7599;
+  --color-header: rgb(10 8 22 / 0.85);
+  --color-focus: #a58dff;
+  --color-success: #34d399;
+  --color-tile-light: #f4f2ff;
+  --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
+}
+
+/* No JavaScript: follow the device setting (the pre-paint script sets data-theme otherwise). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-bg: #0a0816;
+    --color-surface: #0e0b1f;
+    --color-card: #13102a;
+    --color-ink: #f4f2ff;
+    --color-ink-2: #c8c2e8;
+    --color-muted: #a99fe0;
+    --color-subtle: #9a93b5;
+    --color-primary: #a58dff;
+    --color-tag: #c8c2e8;
+    --color-tag-bg: rgb(124 92 252 / 0.18);
+    --color-tag-line: rgb(124 92 252 / 0.4);
+    --color-line: rgb(244 242 255 / 0.09);
+    --color-control: #7c7599;
+    --color-header: rgb(10 8 22 / 0.85);
+    --color-focus: #a58dff;
+    --color-success: #34d399;
+    --color-tile-light: #f4f2ff;
+    --shadow-brand: 0 14px 34px rgb(124 92 252 / 0.22);
+  }
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-card: var(--color-card);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-muted: var(--color-muted);
+  --color-subtle: var(--color-subtle);
+  --color-primary: var(--color-primary);
+  --color-tag: var(--color-tag);
+  --color-tag-bg: var(--color-tag-bg);
+  --color-tag-line: var(--color-tag-line);
+  --color-line: var(--color-line);
+  --color-control: var(--color-control);
+  --color-header: var(--color-header);
+  --color-focus: var(--color-focus);
+  --color-success: var(--color-success);
+  --color-on-action: var(--color-on-action);
+  --color-tile-dark: var(--color-tile-dark);
+  --color-tile-light: var(--color-tile-light);
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --shadow-brand: var(--shadow-brand);
+  --radius-card: 20px;
+  --radius-button: 14px;
+}
+
+@utility bg-brand {
+  /* Decorative gradient: logo tiles, large display text. */
+  background-image: linear-gradient(135deg, #7c5cfc, #c13bff);
+}
+
+@utility bg-action {
+  /* Darker brand gradient behind text: white text stays above 4.5:1 on both ends. */
+  background-image: linear-gradient(135deg, #6a48f0, #a51fe6);
+}
+
+@utility text-brand {
+  background-image: linear-gradient(135deg, #7c5cfc, #c13bff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@utility interactive {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+  &:hover {
+    opacity: 0.88;
+  }
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+
+  /* Controls that need JavaScript are hidden without it; their no-JS fallbacks are shown instead. */
+  html.no-js .js-only {
+    display: none !important;
+  }
+  html.js .no-js-only {
+    display: none !important;
+  }
+
+  /* Theme toggle content for the current theme (works before hydration). */
+  html:not([data-theme='dark']) .theme-when-dark,
+  html[data-theme='dark'] .theme-when-light {
+    display: none;
+  }
+}

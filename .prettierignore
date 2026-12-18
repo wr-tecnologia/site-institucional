@@ -1,0 +1,14 @@
+brand/
+specs/
+.specify/
+.claude/
+docs/
+out/
+.next/
+node_modules/
+playwright-report/
+test-results/
+.lighthouseci/
+package-lock.json
+next-env.d.ts
+*.md
