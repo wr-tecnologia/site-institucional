@@ -79,7 +79,7 @@ commit keeps `lint`, `typecheck`, `build`, `test:unit` and `test:e2e` green.
   (script, one-day browser cache, rename to force); in `docs/open-questions.md` mark the founder photo
   done and add Ampliz to the pending client logos. `t.a11y.newTab` stays (used by ContactLinks).
   Commit: `docs: record about section and language switch decisions`
-- [ ] T006 Validate: `npm test`, local Lighthouse not required (CI runs it); view `/pt/` and `/en/`
+- [X] T006 Validate: `npm test`, local Lighthouse not required (CI runs it); view `/pt/` and `/en/`
   in both themes on desktop and mobile sizes. Mark tasks done.
   Commit: `chore: validate and close 003 tasks`
 
