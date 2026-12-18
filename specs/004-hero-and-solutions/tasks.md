@@ -39,7 +39,7 @@ test:unit and test:e2e green.
 
 ## Phase 4: Polish
 
-- [ ] T004 Docs: note in `specs/001-landing-page/spec.md` FR-003a pointing to 004; decisions 033 (one-shot CSS hero, reduced-motion strategy) and 034 (solutions
+- [X] T004 Docs: note in `specs/001-landing-page/spec.md` FR-003a pointing to 004; decisions 033 (one-shot CSS hero, reduced-motion strategy) and 034 (solutions
   section and Juntos identity as accent) in `docs/decisions.md`; Juntos copy and the AI-available
   claim to `docs/open-questions.md` for review; README section list.
   Commit: `docs: record hero and solutions decisions`

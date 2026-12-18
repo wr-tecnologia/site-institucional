@@ -12,3 +12,6 @@ Decisões de produto que dependem do Wesley.
 - [ ] **Imagem de compartilhamento (OG):** fundo escuro com o título do hero e o domínio. Trocar se preferir outra arte (ver `npm run og`).
 - [ ] **CSP com `'unsafe-inline'`** (clarificação da spec 002): o build estático tem scripts inline que mudam a cada build, então a política de segurança libera scripts inline do próprio site. Dá para endurecer depois com hashes, se valer o esforço.
 - [ ] **Conta AWS:** a criação dos recursos segue `docs/deploy.md` e fica com o Wesley (região `us-east-1`, todos os pontos de presença da CDN). Custo esperado: menos de US$ 2/mês.
+- [ ] **Seção Soluções / Juntos (feature 004):** revisar os textos em PT e EN em `src/i18n/dictionaries`. Decidido com o Wesley: categorização com IA anunciada como **disponível** (o agente existe na API, mas ainda não é chamado por nenhuma rota — ligar antes de o site ir ao ar), servidor MCP como "em breve", "Gratuito, na web. iOS e Android em breve.", verde do Juntos só como destaque. Os números do celular de exemplo (R$ 1.240, R$ 12.480) são fictícios.
+- [ ] **Hero animado (feature 004):** inspirado no orddum.com só na técnica (animação única, calma, só CSS). Se quiser mais movimento (por exemplo, cartões flutuando sem parar), isso exige um botão de pausa (WCAG 2.2.2).
+

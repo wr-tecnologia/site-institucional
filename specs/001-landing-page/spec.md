@@ -187,7 +187,7 @@ alternate-language links, and check the sitemap and robots files.
   to the menu button when closed with Escape, and announces its open/closed state to screen readers.
   Without scripts, the narrow header shows the section links in a wrapped row instead of the menu
   button, and controls that need scripts (theme toggle, menu button) are hidden.
-- **FR-003a**: Section anchors MUST be the same in both languages: `#services`, `#about`, `#clients`,
+- **FR-003a** (feature 004 adds `#solutions` between `#services` and `#about`): Section anchors MUST be the same in both languages: `#services`, `#about`, `#clients`,
   `#contact` (final call to action).
 - **FR-004**: The services section MUST show four services, each with an icon, title and description:
   custom software, migration & maintenance, applied AI, end-to-end full stack.
