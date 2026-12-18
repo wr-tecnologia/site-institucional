@@ -7,6 +7,7 @@ import { Hero } from '@/components/Hero'
 import { LanguageSwitch } from '@/components/LanguageSwitch'
 import { Services } from '@/components/Services'
 import { SkipLink } from '@/components/SkipLink'
+import { ThemeToggle } from '@/components/ThemeToggle'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 
@@ -18,7 +19,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <SkipLink label={t.nav.skipToContent} />
-      <Header t={t} locale={locale} languageSwitch={<LanguageSwitch locale={locale} t={t} />} />
+      <Header
+        t={t}
+        locale={locale}
+        languageSwitch={<LanguageSwitch locale={locale} t={t} />}
+        themeToggle={
+          <ThemeToggle toDarkLabel={t.nav.themeToDark} toLightLabel={t.nav.themeToLight} />
+        }
+      />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero t={t} />
         <Services t={t} />

@@ -95,7 +95,7 @@ switch in US2 and the theme toggle in US3 (FR-003 is fully met after both).
 
 **Independent Test**: spec US3 scenarios 1–4.
 
-- [ ] T024 [US3] Create `src/components/ThemeToggle.tsx` (client; flips `data-theme`, saves data-model.md Browser state `wr-theme`; accessible name from `nav.themeToDark`/`nav.themeToLight` describing the target theme, set correctly before hydration from `data-theme`; hidden under `.no-js`; FR-005b) and place it in the header at both widths. Commit: `feat(theme): add theme toggle`
+- [X] T024 [US3] Create `src/components/ThemeToggle.tsx` (client; flips `data-theme`, saves data-model.md Browser state `wr-theme`; accessible name from `nav.themeToDark`/`nav.themeToLight` describing the target theme, set correctly before hydration from `data-theme`; hidden under `.no-js`; FR-005b) and place it in the header at both widths. Commit: `feat(theme): add theme toggle`
 - [ ] T025 [US3] Write `tests/e2e/theme.spec.ts` (`colorScheme` emulation sets the initial theme; `data-theme` present before first paint, checked with an init script on `DOMContentLoaded`; toggle switches and persists across reload and locale; saved choice beats the device; toggle name matches the current theme right after load; JS disabled + dark scheme renders dark tokens and hides the toggle) and extend `tests/e2e/a11y.spec.ts` to the dark theme on `/pt/` and `/en/`. Commit: `test(theme): cover theme preference, toggle and contrast`
 
 ---

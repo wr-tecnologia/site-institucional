@@ -183,4 +183,10 @@
   html.js .no-js-only {
     display: none !important;
   }
+
+  /* Theme toggle content for the current theme (works before hydration). */
+  html:not([data-theme='dark']) .theme-when-dark,
+  html[data-theme='dark'] .theme-when-light {
+    display: none;
+  }
 }
