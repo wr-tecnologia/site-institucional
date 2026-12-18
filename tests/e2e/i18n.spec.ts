@@ -155,3 +155,61 @@ test.describe('language switch', () => {
     await context.close()
   })
 })
+
+test.describe('language switch keeps the page state', () => {
+  for (const viewport of [
+    { name: 'desktop', width: 1280, height: 800 },
+    { name: 'mobile', width: 390, height: 844 },
+  ]) {
+    test(`clicking EN keeps the chosen theme, scripts and section (${viewport.name})`, async ({
+      browser,
+    }) => {
+      const context = await browser.newContext({
+        colorScheme: 'dark',
+        viewport: { width: viewport.width, height: viewport.height },
+      })
+      const page = await context.newPage()
+      await page.goto(`${localePath('pt')}#clients`)
+      await page.getByRole('button', { name: pt.nav.themeToLight }).first().click()
+      await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
+
+      if (viewport.name === 'mobile') {
+        await page.getByRole('button', { name: pt.nav.menuOpen }).click()
+        await page.locator('#mobile-menu').getByRole('link', { name: 'EN – English' }).click()
+      } else {
+        await page
+          .getByRole('group', { name: pt.nav.languageLabel })
+          .first()
+          .getByRole('link', { name: 'EN – English' })
+          .click()
+      }
+
+      await page.waitForURL(/\/en\/#clients$/)
+      const html = page.locator('html')
+      await expect(html).toHaveAttribute('lang', 'en')
+      await expect(html).toHaveAttribute('data-theme', 'light')
+      await expect(html).toHaveClass(/\bjs\b/)
+      await expect(html).not.toHaveClass(/\bno-js\b/)
+      await expect(page.getByRole('button', { name: en.nav.themeToDark }).first()).toBeVisible()
+      await expect
+        .poll(() => page.locator('#clients-title').evaluate((el) => el.getBoundingClientRect().top))
+        .toBeLessThan(viewport.height / 2)
+      await context.close()
+    })
+  }
+
+  test('without JavaScript the mobile header still offers the other language', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      javaScriptEnabled: false,
+      viewport: { width: 390, height: 844 },
+    })
+    const page = await context.newPage()
+    await page.goto(localePath('pt'))
+    const link = page.locator('body > header').getByRole('link', { name: 'EN – English' })
+    await expect(link).toBeVisible()
+    await expect(link).toHaveAttribute('href', '/en/')
+    await context.close()
+  })
+})

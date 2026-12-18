@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import type { MouseEvent } from 'react'
 
 import { htmlLang, locales, type Locale } from '@/i18n/config'
@@ -18,8 +17,6 @@ type LanguageSwitchProps = {
  * remembers the choice for the root redirect and keeps the current section (#hash).
  */
 export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
-  const router = useRouter()
-
   const onClick = (target: Locale) => (event: MouseEvent<HTMLAnchorElement>) => {
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, target)
@@ -28,7 +25,10 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
     }
     if (target === locale) return
     event.preventDefault()
-    router.push(`/${target}/${window.location.hash}`)
+    // A full page load, not a client-side navigation: both locales share one root layout, and a
+    // client navigation would re-render <html> and drop the theme and js state set before paint.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign(`/${target}/${window.location.hash}`)
   }
 
   return (

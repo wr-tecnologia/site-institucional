@@ -270,7 +270,8 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 **Decisão:**
 - O link do logo usa o texto visível "WR TECNOLOGIA" como nome acessível (o axe reprovou um `aria-label` diferente do texto visível, regra WCAG 2.5.3).
-- Links internos usam o `Link` do Next, e a troca de idioma usa o roteador do Next, como pede o lint.
+- Links internos usam o `Link` do Next, como pede o lint. A troca de idioma, porém, faz um carregamento completo da página (`window.location.assign`), com a regra do lint desligada só nessa linha: os dois idiomas usam o mesmo layout raiz, e a navegação do roteador recriava o `<html>`, perdendo o tema escolhido e os controles que dependem de JavaScript (achado da revisão do PR).
+- Sem JavaScript, no celular, a linha de links do cabeçalho também mostra o seletor PT/EN.
 - `tsx` entrou como dependência de desenvolvimento só para rodar o script das imagens OG.
 
 **Alternativas:** desligar as regras de lint (perderia o aviso para os próximos casos).

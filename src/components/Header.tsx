@@ -76,17 +76,20 @@ export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) 
         </div>
 
         {/* Without JavaScript the menu button is hidden; show the links in a wrapped row instead. */}
-        <nav aria-label={t.nav.ariaLabel} className="no-js-only w-full md:hidden">
-          <ul className="font-display flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium">
-            {links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="interactive text-ink-2 inline-block py-1">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="no-js-only flex w-full flex-wrap items-center justify-between gap-3 md:hidden">
+          <nav aria-label={t.nav.ariaLabel}>
+            <ul className="font-display flex flex-wrap gap-x-5 gap-y-2 text-[15px] font-medium">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="interactive text-ink-2 inline-block py-1">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {languageSwitch}
+        </div>
       </div>
     </header>
   )

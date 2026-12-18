@@ -48,7 +48,12 @@ test.describe('themes', () => {
 
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
-    await page.goto(localePath('en'))
+    await page
+      .getByRole('group', { name: pt.nav.languageLabel })
+      .first()
+      .getByRole('link', { name: 'EN – English' })
+      .click()
+    await page.waitForURL(/\/en\/$/)
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
     await expect(page.getByRole('button', { name: en.nav.themeToLight })).toBeVisible()
   })
