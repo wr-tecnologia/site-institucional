@@ -6,7 +6,7 @@
 |---|---|---|
 | Unit tests (function, infra files) | `npm run test:unit` | all pass |
 | Full suite with production headers | `npm test` | build, unit and Playwright pass; no CSP violation |
-| Live-site check against local build | `npx serve out -l 3001 -c ../serve.json` then `npm run check-site -- http://localhost:3001` | every line `ok` |
+| Live-site check against local build | `npx serve out -l 3002 -c ../serve.json` then `npm run check-site -- http://localhost:3002` | every line `ok` (25 checks) |
 | Headers in sync | `npm run serve-headers && git diff --exit-code serve.json` | no diff |
 | Workflow syntax | open the PR | CI runs `checks` and `lighthouse`; `deploy` does not run on PRs |
 

@@ -258,7 +258,7 @@ step has a check.
   - Infra files with placeholders as the single source for the runbook.
 
   Update `docs/open-questions.md` if needed. Commit: `docs: record deploy decisions`
-- [ ] T014 Run the quickstart.md local checks, fix anything found, and mark tasks complete. Commit:
+- [X] T014 Run the quickstart.md local checks, fix anything found, and mark tasks complete. Commit:
   `chore: validate quickstart and close 002 tasks`
 
 ---
