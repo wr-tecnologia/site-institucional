@@ -149,3 +149,15 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** rodar o Lighthouse à mão antes de publicar (esquecível e sem histórico).
 
 **Consequência:** o PR quebra se a nota cair. O CI fica alguns minutos mais lento.
+
+---
+
+## 013 — TypeScript 6.0.3 em vez do 7.1 (ajusta a decisão 005)
+
+**Contexto:** a decisão 005 pede a versão mais recente de tudo. O TypeScript mais recente é o 7.1, mas o `typescript-eslint` e o `eslint-config-next` só aceitam `typescript >=4.8.4 <6.1.0`.
+
+**Decisão:** usar o TypeScript 6.0.3, a versão mais nova que o lint suporta.
+
+**Alternativas:** TypeScript 7.1 com `--legacy-peer-deps` (o lint pode quebrar, e a constituição exige lint em todo PR); TypeScript 5.x (mais antigo do que o necessário).
+
+**Consequência:** quando o `typescript-eslint` aceitar o TS 7, atualizar com um PR `chore(deps)`. Todas as outras dependências estão na versão mais recente (Next 16.5.3, React 19.3.1, ESLint 10.17).
