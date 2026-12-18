@@ -504,3 +504,13 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 - **Alternativas:** usar a logo da Kontik Business Travel (não é a marca do grupo cliente); manter os nomes em texto (o Wesley tinha os arquivos).
 - **Consequência:** só a CargoBR continua como nome em texto.
 
+## 040 — Textos em linguagem simples
+
+- **Contexto:** o Wesley notou que termos como "anos de experiência", "full stack", "em produção", "testes passando" e "app.ts" não fazem sentido para quem contrata a WR, que normalmente não é da área.
+- **Decisão:**
+  - Os textos falam com o dono ou gestor da empresa: "6+ anos de atuação no mercado", "Web e mobile · todas as plataformas, com IA", "sistemas que não podem parar", "do planejamento ao lançamento", "Seu sistema · tudo certo", "no ar", "Do começo ao fim", "Modernização & manutenção". O cargo virou "Desenvolvedor de software" e a bio não repete mais o cargo.
+  - O "Servidor MCP" do Juntos virou "No seu assistente de IA"; a palavra MCP continua só no detalhe, porque o Wesley quer citar o plano.
+  - **Testes:** um teste unitário passa por todas as frases dos dicionários (inclusive a descrição para o Google, o texto de compartilhamento e os textos alternativos) e reprova se aparecer full stack, deploy, stack, app.ts, testes passando, em produção ou anos de experiência; um teste e2e faz o mesmo no texto da página em PT e EN.
+- **Alternativas:** "Todas as plataformas" e "Multiplataforma" como valor do número do meio (ficavam longos demais: quebravam no celular); "tudo funcionando" no cartão (estourava o cartão a 320 px).
+- **Consequência:** o id interno `full-stack` do serviço continua (ele escolhe o ícone); só o texto mudou.
+
