@@ -13,7 +13,7 @@ const en = getDictionary('en')
 
 export const metadata: Metadata = {
   title: `${pt.notFound.title} · WR Tecnologia`,
-  robots: { index: false, follow: true },
+  // Next.js adds <meta name="robots" content="noindex"> to the not-found page by itself.
 }
 
 /** Bilingual 404 for any unknown URL (emitted as out/404.html). */
