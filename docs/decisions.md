@@ -78,6 +78,7 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 - Idioma: a raiz `/` detecta o idioma do navegador e redireciona para `/pt` ou `/en`. A troca manual fica salva.
 - Sem analytics por enquanto.
 - Clientes: todos os do protótipo serão exibidos.
+- Cargo: "Fundador & CEO · Desenvolvedor Full Stack" / "Founder & CEO · Full-Stack Developer".
 
 ---
 
@@ -100,3 +101,15 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Decisão:** usar regras de proteção (rulesets) na `main`. No plano gratuito elas funcionam em repositórios **públicos**, e este repositório será público.
 
 **Consequência:** se o repositório virar privado, a proteção para de valer e o fluxo de PR passa a depender só de disciplina.
+
+---
+
+## 009 — O agente faz push das branches e squash merge dos PRs
+
+**Contexto:** a regra original era nunca dar push. Com o fluxo de PR (decisão 001), isso deixava todo PR parado esperando o Wesley.
+
+**Decisão:** o agente pode dar push das branches de feature, abrir o PR e fazer o merge por **squash**, sempre depois do CI verde. Nunca dá push direto na `main` nem force push. A única exceção foi o primeiro push da `main`, para criar o repositório.
+
+**Alternativas:** o Wesley faz todo push e merge de manhã (mais controle, mas trava o fluxo); merge commit ou rebase (o squash deixa a `main` com um commit por PR, mais fácil de ler).
+
+**Consequência:** a revisão de manhã passa a ser feita na `main` e nos PRs já mergeados (`git log`, descrição dos PRs, `docs/decisions.md`). O título do PR vira a mensagem do commit na `main`, por isso ele também segue Conventional Commits.
