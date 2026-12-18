@@ -60,7 +60,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       <svg
         viewBox="0 0 196 120"
         fill="none"
-        className="hero-mark absolute top-[4%] left-1/2 w-[40%] max-w-[160px] -translate-x-1/2 lg:top-[4%] lg:w-[68%] lg:max-w-none"
+        className="hero-mark absolute top-[2%] left-1/2 w-[40%] max-w-[160px] -translate-x-1/2 lg:top-[4%] lg:w-[68%] lg:max-w-none"
         focusable="false"
       >
         <defs>
@@ -111,7 +111,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line absolute top-[38%] right-0 w-[44%] max-w-[200px] rounded-2xl border p-3 shadow-[0_18px_40px_rgb(20_18_42/0.12)] lg:top-[40%] lg:right-0 lg:w-[42%]"
+        className="hero-card bg-surface border-line absolute top-[40%] right-0 w-[46%] max-w-[200px] rounded-2xl border p-2.5 shadow-[0_18px_40px_rgb(20_18_42/0.12)] sm:p-3 lg:top-[40%] lg:right-0 lg:w-[42%]"
         style={delay(620)}
       >
         <p className="text-ink-2 font-mono text-[11px]">{v.codeFile}</p>
@@ -132,8 +132,13 @@ export function HeroVisual({ t }: { t: Dictionary }) {
             </div>
           ))}
         </div>
-        <p className="border-line text-ink-2 mt-3 flex items-center gap-1.5 border-t pt-2.5 font-mono text-[10px] whitespace-nowrap lg:text-[11px]">
-          <svg viewBox="0 0 12 12" className="text-success size-3" fill="none" focusable="false">
+        <p className="border-line text-ink-2 mt-3 flex items-center gap-1 border-t pt-2.5 font-mono text-[10px] whitespace-nowrap lg:text-[11px]">
+          <svg
+            viewBox="0 0 12 12"
+            className="text-success size-3 shrink-0"
+            fill="none"
+            focusable="false"
+          >
             <path
               d="M2 6.5 L5 9 L10 3"
               stroke="currentColor"

@@ -90,7 +90,8 @@ length.
 ### Content
 
 - `src/i18n/types.ts`: `nav.solutions`; `hero.visual: { aiChip: string; dashboardLabel: string;
-  phoneLabel: string; phoneValue: string }`; `solutions: { eyebrow, title, support, juntos: {
+  phoneLabel: string; phoneValue: string }` (feature 005 replaced `phoneLabel`, `phoneValue` and `aiChip`
+  with `codeFile`, `codeStatus` and `liveChip`); `solutions: { eyebrow, title, support, juntos: {
   headline, leadQuestion, leadAnswer, highlights: { title; detail; soon?: boolean }[], soon, cta,
   note }, mock: { monthLabel, value, expense, category, ai } }`.
 - `src/content/site.ts`: `juntosUrl: 'https://juntos.wrtecnologia.app'`.

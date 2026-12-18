@@ -93,7 +93,7 @@ test.describe('hero visual', () => {
       expect(text).not.toMatch(/R\$|saldo|balance|\bIA\b|\bAI\b|categor/i)
     })
 
-    for (const width of [320, 390]) {
+    for (const width of [320, 390, 480, 600, 768]) {
       test(`nothing overlaps or is cut at ${width}px (${locale})`, async ({ page }) => {
         await page.setViewportSize({ width, height: 800 })
         await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -130,20 +130,50 @@ test.describe('hero visual', () => {
     })
   }
 
-  for (const width of [390, 1280]) {
-    test(`the underline leaves room for the next line's accents at ${width}px`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 800 })
-      await page.goto(localePath('pt'))
-      const gapInEm = await page.locator('#hero-title .hero-underline').evaluate((line) => {
-        const span = line.parentElement!
-        const fontSize = parseFloat(getComputedStyle(span).fontSize)
-        return (
-          (span.getBoundingClientRect().bottom - line.getBoundingClientRect().bottom) / fontSize
-        )
+  test('the check icon keeps its size on a small phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 })
+    await page.goto(localePath('pt'))
+    const width = await page
+      .getByTestId('hero-visual')
+      .locator('p svg')
+      .evaluate((icon) => icon.getBoundingClientRect().width)
+    expect(width).toBe(12)
+  })
+
+  for (const locale of ['pt', 'en'] as const) {
+    for (const width of [320, 390, 1024, 1280]) {
+      test(`the underline clears the next line's accents at ${width}px (${locale})`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 800 })
+        await page.goto(localePath(locale))
+        // Gap between the underline and the top of the tallest accented glyph on the next line.
+        const gap = await page.locator('#hero-title .hero-underline').evaluate((line) => {
+          const accent = line.parentElement!
+          const title = accent.closest('h1')!
+          const after = document.createRange()
+          after.setStartAfter(accent)
+          after.setEndAfter(title.lastChild!)
+          const underline = line.getBoundingClientRect()
+          const accentTop = accent.getBoundingClientRect().top
+          const nextLine = Array.from(after.getClientRects()).find(
+            (rect) => rect.top > accentTop + 1 && rect.width > 0,
+          )
+          if (!nextLine) return Infinity // the accent is on the last line
+          const style = getComputedStyle(title)
+          const context = document.createElement('canvas').getContext('2d')!
+          context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+          const glyphs = context.measureText('óáéíúãõbdfhklt') // tallest lowercase glyphs: accents and ascenders
+          const content = context.measureText('Hg')
+          const contentTop =
+            nextLine.top +
+            (nextLine.height - (content.fontBoundingBoxAscent + content.fontBoundingBoxDescent)) / 2
+          const glyphTop =
+            contentTop + content.fontBoundingBoxAscent - glyphs.actualBoundingBoxAscent
+          return glyphTop - underline.bottom
+        })
+        expect(gap).toBeGreaterThanOrEqual(2)
       })
-      expect(gapInEm).toBeGreaterThanOrEqual(0.15)
-    })
+    }
   }
 })
