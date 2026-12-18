@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 
+import '../globals.css'
+
 export const dynamicParams = false
 
 export function generateStaticParams() {
