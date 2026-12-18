@@ -201,3 +201,54 @@
     display: none;
   }
 }
+
+/*
+ * Hero animation (feature 004): plays once and ends in about 1.5 s. Keyframes only run when the
+ * visitor has not asked for reduced motion; the base styles are the final state.
+ */
+.hero-dots {
+  background-image: radial-gradient(var(--color-tag-line) 1.5px, transparent 1.6px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 72%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark path {
+    /* pathLength="1": a dash of 1 and a gap of 2, shifted by 1, hides the stroke (round caps included). */
+    stroke-dasharray: 1 2;
+    animation: hero-draw 1.2s var(--ease-out-soft) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .hero-card {
+    animation: hero-rise 0.7s var(--ease-out-soft) backwards;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .hero-underline {
+    transform-origin: left;
+    animation: hero-underline 0.8s var(--ease-out-soft) 300ms backwards;
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes hero-underline {
+  from {
+    transform: scaleX(0);
+  }
+}

@@ -21,7 +21,7 @@ test:unit and test:e2e green.
 
 ## Phase 2: User Story 1 - Animated hero (P1)
 
-- [ ] T002 [US1] `WrMark` accepts `pathLength` and a `gradientId` stroke; add
+- [X] T002 [US1] `WrMark` accepts `pathLength` and a `gradientId` stroke; add
   `src/components/HeroVisual.tsx` and the animation block in `globals.css` (plan "Animations",
   "Hero"); update `Hero.tsx` to the two-column layout and the accent underline. Tests in
   `tests/e2e/hero.spec.ts` (plan "Tests"). Make the axe runs in `tests/e2e/a11y.spec.ts` use
