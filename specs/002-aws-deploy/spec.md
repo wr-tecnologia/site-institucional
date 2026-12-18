@@ -165,8 +165,9 @@ that version.
 - The deploy upload fails halfway (network, permission): the job fails, cached copies are not
   refreshed, and the next successful deploy fixes the bucket. Old hashed files stay until the next
   full sync, so pages cached by browsers keep working.
-- A visitor has an old HTML page cached while a deploy happens: the old hashed files it refers to
-  stay available until the next deploy removes them, so the page still loads.
+- A visitor has an old page open while a deploy happens: old hashed files are deleted only after
+  the new pages are uploaded and the CDN is refreshed, so a page loaded before that still finds its
+  files; HTML is always revalidated, so the next load gets the new version.
 - The certificate is still pending validation: the runbook says to wait and how to check, and the
   distribution step comes after it.
 - The maintainer turns the Cloudflare proxy on (orange cloud) by mistake: the runbook warns against
@@ -192,15 +193,16 @@ that version.
   variables. If any is missing, the deploy MUST be skipped with a notice that names the missing
   variables, and the pipeline MUST stay green.
 - **FR-004**: The upload MUST mirror the build output: new and changed files uploaded, files no
-  longer in the build deleted.
+  longer in the build deleted (hashed static files last, see FR-006).
 - **FR-005**: The upload MUST set caching per file type:
   - `/_next/static/**`: cacheable for one year, immutable.
   - HTML, `.txt` (React Server Component payloads), `sitemap.xml`, `robots.txt`: no caching without
     revalidation.
   - Everything else (images, icons, fonts outside `_next/static`): cacheable for one day.
   - Content types MUST match file extensions (HTML, CSS, JS, PNG, XML, TXT, JSON, WOFF2).
-- **FR-006**: After the upload, the pipeline MUST refresh the CDN's cached copies of everything
-  that is not under `/_next/static/`.
+- **FR-006**: After the upload, the pipeline MUST refresh the CDN's cached copies with a single
+  wildcard request (one billable path), then remove hashed files under `/_next/static/` that are no
+  longer in the build.
 - **FR-007**: After the refresh, the pipeline MUST check the live site (status codes for `/`,
   `/pt/`, `/en/`, `/pt` redirect, `/sitemap.xml`, `/robots.txt`, an unknown URL, and the presence of
   the security headers) and fail if any check fails.
