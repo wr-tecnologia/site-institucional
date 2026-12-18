@@ -1,4 +1,4 @@
-export const locales = ['pt'] as const satisfies readonly Locale[]
+export const locales = ['pt', 'en'] as const satisfies readonly Locale[]
 
 export type Locale = 'pt' | 'en'
 

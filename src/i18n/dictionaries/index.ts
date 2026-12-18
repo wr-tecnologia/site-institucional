@@ -1,11 +1,10 @@
 import type { Locale } from '../config'
 import type { Dictionary } from '../types'
+import { en } from './en'
 import { pt } from './pt'
 
-const dictionaries: Partial<Record<Locale, Dictionary>> = { pt }
+const dictionaries: Record<Locale, Dictionary> = { pt, en }
 
 export function getDictionary(locale: Locale): Dictionary {
-  const dictionary = dictionaries[locale]
-  if (!dictionary) throw new Error(`Missing dictionary for locale "${locale}"`)
-  return dictionary
+  return dictionaries[locale]
 }
