@@ -130,9 +130,11 @@ details) and FR-018 (the photo now exists). The rest of 001 is unchanged.
 
 ### Measurable Outcomes
 
-- **SC-001**: In automated tests, switching language after scrolling to any of the four sections opens
+- **SC-001**: In automated tests, switching language after scrolling to Services, About or Clients, or
+  reaching the bottom of the page (Contact), opens
   the other language at that section, on mobile, desktop (1280×800) and tall desktop (1920×1200)
-  sizes, 100% of the time.
+  sizes, 100% of the time. (FR-009, the placeholder fallback, is unchanged code from 001 and is
+  not re-tested now that a photo is configured.)
 - **SC-002**: Lighthouse scores stay at or above 95 in every category on `/pt/` and `/en/` (mobile).
 - **SC-003**: The automated accessibility check (WCAG 2.2 AA rules) reports zero violations on both
   pages in both themes, including the new image.

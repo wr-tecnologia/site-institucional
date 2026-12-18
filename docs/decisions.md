@@ -389,7 +389,7 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 **Alternativas:** atualizar o endereço enquanto o visitante rola (sujaria o histórico do navegador e roda código a cada rolagem); um `IntersectionObserver` guardando a seção atual (mais código e estado para a mesma resposta, que só importa no clique).
 
-**Consequência:** os testes que chegam por `#clients` agora esperam a rolagem suave terminar antes de clicar, como faria uma pessoa.
+**Consequência:** os testes que chegam por `#clients` agora esperam a rolagem suave terminar antes de clicar, como faria uma pessoa. Se o visitante clicar num link do menu e trocar de idioma em menos de meio segundo, a medida pega a rolagem no meio e pode escolher a seção vizinha; antes valia o endereço. É um caso raro e aceito.
 
 ---
 
@@ -397,7 +397,7 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 **Contexto:** o site é da empresa. O link para o GitHub pessoal levava o visitante para fora sem chegar ao contato, e as tags de tecnologia faziam o Sobre parecer um currículo.
 
-**Decisão:** o Sobre fica com nome, cargo, os dois parágrafos, a idade e a foto. GitHub e tags saíram, e o site não tem lista de tecnologias em outro lugar (decisão do Wesley). A foto passa por `scripts/prepare-founder-photo.mjs`: recorta na proporção do quadro (380:440) sem aumentar, gera WebP sem metadados (câmera, localização, perfil de cor) e falha acima de 100 KB. O resultado tem 674×780 e 29 KB. O `sharp`, que já vinha com o Next, virou dependência explícita de desenvolvimento.
+**Decisão:** o Sobre fica com nome, cargo, os dois parágrafos, a idade e a foto. GitHub e tags saíram, e o site não tem lista de tecnologias em outro lugar (decisão do Wesley). A foto passa por `scripts/prepare-founder-photo.mjs`: recorta na proporção do quadro (380:440) sem aumentar, converte as cores para sRGB, gera WebP sem metadados (câmera, localização, perfil de cor) numa única compressão e se recusa a gravar acima de 100 KB, mantendo a foto anterior. O resultado tem 674×780 e 29 KB. O `sharp`, que já vinha com o Next, virou dependência explícita de desenvolvimento.
 
 **Alternativas:** deixar o Next otimizar a imagem (não funciona em export estático, que usa `images.unoptimized`); publicar a foto original (767×780, com metadados e mais pesada).
 

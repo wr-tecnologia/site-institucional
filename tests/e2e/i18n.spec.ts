@@ -231,6 +231,8 @@ test.describe('language switch keeps the page state', () => {
 })
 
 test.describe('currentSectionId', () => {
+  // A pure function: one browser project is enough.
+  test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop', 'runs once'))
   const sections = [
     { id: 'services', top: -900 },
     { id: 'about', top: 100 },
@@ -256,6 +258,10 @@ test.describe('currentSectionId', () => {
 })
 
 test.describe('language switch follows the section on screen', () => {
+  // Each test sets its own viewport, so running it in both browser projects would only repeat it.
+  test.beforeEach(({}, info) =>
+    test.skip(info.project.name !== 'desktop', 'sets its own viewports'),
+  )
   const viewports = [
     { name: 'mobile', width: 390, height: 844 },
     { name: 'desktop', width: 1280, height: 800 },
@@ -279,27 +285,32 @@ test.describe('language switch follows the section on screen', () => {
     const mobile = viewport.name === 'mobile'
     const size = { width: viewport.width, height: viewport.height }
 
-    test(`a section scrolled to after a menu link wins (${viewport.name})`, async ({ browser }) => {
-      const context = await browser.newContext({ viewport: size })
-      const page = await context.newPage()
-      await page.goto(`${localePath('pt')}#services`)
-      await page
-        .locator('#clients')
-        .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }))
-      expect(new URL(page.url()).hash).toBe('#services')
-      await switchToEnglish(page, mobile)
-      await page.waitForURL(/\/en\/#clients$/)
-      await expect
-        .poll(() => page.locator('#clients-title').evaluate((el) => el.getBoundingClientRect().top))
-        .toBeLessThan(viewport.height / 2)
-      await context.close()
-    })
+    // The address keeps #contact (as after a menu click) while the visitor scrolls elsewhere.
+    for (const section of ['services', 'about', 'clients']) {
+      test(`scrolling to ${section} after a menu link wins (${viewport.name})`, async ({
+        browser,
+      }) => {
+        const context = await browser.newContext({ viewport: size })
+        const page = await context.newPage()
+        await page.goto(localePath('pt'))
+        await page.evaluate(() => history.replaceState(null, '', '#contact'))
+        await page
+          .locator(`#${section}`)
+          .evaluate((el) => el.scrollIntoView({ behavior: 'instant', block: 'start' }))
+        await switchToEnglish(page, mobile)
+        await page.waitForURL(new RegExp(`/en/#${section}$`))
+        await expect
+          .poll(() => page.locator(`#${section}`).evaluate((el) => el.getBoundingClientRect().top))
+          .toBeLessThan(viewport.height / 2)
+        await context.close()
+      })
+    }
 
     test(`the top of the page has no section (${viewport.name})`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: size })
       const page = await context.newPage()
-      await page.goto(`${localePath('pt')}#services`)
-      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await page.goto(localePath('pt'))
+      await page.evaluate(() => history.replaceState(null, '', '#services'))
       await switchToEnglish(page, mobile)
       await page.waitForURL((url) => url.pathname === '/en/' && url.hash === '')
       await context.close()
