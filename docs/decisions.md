@@ -1,0 +1,80 @@
+# Decisões técnicas
+
+Uma entrada por decisão relevante: contexto, decisão, alternativas e consequência.
+
+---
+
+## 001 — Fluxo de branches: tudo via PR para a `main`
+
+**Contexto:** o projeto é portfólio e precisa mostrar um fluxo profissional. Ninguém deve commitar direto na `main`.
+
+**Decisão:** toda mudança sai de uma branch criada a partir da `main` atualizada e volta por Pull Request. O título do PR segue Conventional Commits, porque é ele que vira a mensagem do commit no squash merge.
+
+**Alternativas:** commitar direto na `main` (mais rápido, mas sem revisão e sem CI antes do merge); Git Flow com `develop` (pesado demais para um site de uma pessoa).
+
+**Consequência:** a `main` fica sempre estável. É preciso ativar a proteção de branch no GitHub (exigir PR e CI verde), o que é feito manualmente no repositório.
+
+---
+
+## 002 — CI no GitHub Actions desde o primeiro commit
+
+**Contexto:** a constituição exige build, lint e teste em todo PR. O app Next.js ainda não existe.
+
+**Decisão:** o workflow `.github/workflows/ci.yml` roda em todo PR e push na `main`, com dois jobs:
+- `pr-title`: valida o título do PR em Conventional Commits.
+- `checks`: instala, roda lint, build (export estático) e smoke tests com Playwright. Enquanto não existir `package.json`, os passos são pulados, para o pipeline ficar verde.
+
+**Alternativas:** só criar o CI depois do app (perde a garantia desde o início); usar commitlint em todos os commits (mais rígido, mas o squash merge torna o título do PR suficiente).
+
+**Consequência:** quando o app for criado, o `package.json` precisa ter os scripts `lint`, `build` e `test`. A guarda de "app existe" pode ser removida depois.
+
+---
+
+## 003 — Deploy: S3 privado + CloudFront, com DNS no Cloudflare
+
+**Contexto:** o site é 100% estático (`output: 'export'`). O domínio `wrtecnologia.app` já está no Cloudflare.
+
+**Decisão:** o build gera a pasta `out/`, que é enviada para um bucket S3 privado. O CloudFront serve o site com HTTPS (certificado do ACM em `us-east-1`) e lê o bucket via OAC. O Cloudflare fica só como DNS (sem proxy), com CNAME para o CloudFront. O deploy é feito pelo GitHub Actions com login via OIDC (sem chave da AWS guardada no GitHub).
+
+**Alternativas:**
+- Docker + nginx num droplet (plano original): exige manter um servidor para servir arquivos estáticos.
+- Cloudflare como CDN direto no S3: o bucket teria que ser público e o trecho Cloudflare → S3 ficaria sem HTTPS.
+- Vercel ou Cloudflare Pages: mais simples, mas mostra menos conhecimento de AWS no portfólio.
+
+**Consequência:** custo de centavos a poucos dólares por mês e nenhum servidor para manter. Precisa de `trailingSlash: true` no Next (para `/pt` virar `pt/index.html`) e de uma CloudFront Function para a raiz `/`. Criar os recursos na AWS e mexer no DNS fica a cargo do Wesley.
+
+---
+
+## 004 — Sem Docker neste projeto
+
+**Contexto:** o `PADROES.md` diz que `docker compose up` sobe tudo em cada repositório.
+
+**Decisão:** este projeto não usa Docker. É uma exceção à regra.
+
+**Alternativas:** Dockerfile com nginx só para preview local.
+
+**Consequência:** em produção não existe servidor para empacotar, só arquivos no S3. Localmente `npm run dev` basta, e o CI usa as imagens do próprio GitHub/Playwright. Docker aqui seria complexidade sem ganho.
+
+---
+
+## 005 — Versões mais recentes de tudo
+
+**Contexto:** o site é vitrine técnica.
+
+**Decisão:** usar a versão estável mais recente de cada ferramenta. Em 2026-12-17: Next.js 16.5, React 19.3, Tailwind CSS 4.3, TypeScript 7.1, Playwright 1.66, ESLint 10. No CI, Node na última LTS.
+
+**Alternativas:** fixar versões mais antigas e testadas.
+
+**Consequência:** se alguma combinação não funcionar (ex.: TypeScript 7 com o Next), cai para a última versão compatível e registra aqui o motivo.
+
+---
+
+## 006 — Conteúdo e comportamento definidos
+
+- Experiência: **6+ anos**.
+- Idade do fundador: calculada em JavaScript no navegador, para nunca ficar desatualizada no site estático.
+- Dois temas (claro e escuro) via tokens de cor. Padrão segue o sistema do visitante, com botão para trocar. A escolha final de manter um ou os dois fica para depois.
+- E-mail de contato: `wrtecnologiadev@gmail.com` (provisório).
+- Idioma: a raiz `/` detecta o idioma do navegador e redireciona para `/pt` ou `/en`. A troca manual fica salva.
+- Sem analytics por enquanto.
+- Clientes: todos os do protótipo serão exibidos.
