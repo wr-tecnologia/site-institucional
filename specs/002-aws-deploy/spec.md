@@ -8,6 +8,25 @@
 
 **Input**: User description: "Publish the static website built by feature 001 at https://wrtecnologia.app. The build output is uploaded to a private S3 bucket and served by CloudFront (HTTPS with an ACM certificate, Origin Access Control). DNS stays on Cloudflare in DNS-only mode, pointing to CloudFront. Every merge to main deploys automatically from GitHub Actions using OIDC (no stored AWS keys), only after the quality checks pass. A CloudFront Function rewrites directory URLs to index.html. Security headers (HSTS, CSP, X-Content-Type-Options, Referrer-Policy, frame protection) come from a CloudFront response headers policy. The maintainer creates the AWS resources by hand following a step-by-step runbook (docs/deploy.md) written for someone learning AWS; Terraform comes later as a study exercise. The agent never creates or changes AWS resources or DNS records. Cost should stay within a few dollars a month."
 
+## Clarifications
+
+### Session 2026-12-18
+
+- Q: Should the content security policy allow inline scripts, or list a hash for each one? → A: Allow
+  inline scripts (`'unsafe-inline'`) for scripts and styles, nothing else external. The static build
+  puts about 17 inline scripts on each page and their content changes with every build, so per-page
+  hashes cannot live in one CDN-wide header. The site loads no third-party code and has no user
+  input, which keeps the risk low. Hash-based CSP stays a possible later upgrade.
+- Q: Which edge locations should the CDN use? → A: All of them, because only the full set includes
+  South America, where most visitors are. At the expected traffic the price difference is cents.
+- Q: Should the bucket keep old versions of files? → A: Yes, with versions older than 30 days
+  deleted automatically. It protects against an accidental delete at almost no cost. Rollback still
+  happens by redeploying an earlier commit (User Story 5).
+- Q: Which name is canonical, with or without `www`? → A: Without (`wrtecnologia.app`); `www`
+  redirects to it (FR-014), matching the canonical URLs from feature 001.
+- Q: Should the post-deploy check fail the pipeline if the live site is wrong even though the upload
+  worked? → A: Yes (FR-007); a red pipeline is the alert, since there is no other monitoring.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Merging to main publishes the site (Priority: P1)
@@ -208,11 +227,14 @@ that version.
 **Security**
 
 - **FR-018**: The bucket MUST block all public access; only the distribution may read it.
+- **FR-018a**: The bucket MUST keep previous versions of objects and delete versions that have
+  been non-current for 30 days.
 - **FR-019**: Every response MUST carry:
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains` (preload not requested yet).
   - A content security policy that allows only the site's own origin for scripts, styles, fonts,
-    images and connections, with the minimum exceptions the static build needs (documented in the
-    plan). Framing by other sites, plugins (`object-src`) and `base-uri` changes are blocked.
+    images and connections, plus inline scripts and styles (see Clarifications) and `data:` images.
+    Framing by other sites, plugins (`object-src`), `base-uri` changes and form submissions are
+    blocked.
   - `X-Content-Type-Options: nosniff`.
   - `Referrer-Policy: strict-origin-when-cross-origin`.
   - `X-Frame-Options: DENY`.
@@ -275,8 +297,8 @@ that version.
 - The domain `wrtecnologia.app` stays registered and managed on Cloudflare; the `.app` top-level
   domain already requires HTTPS in browsers (HSTS preload list), which matches this design.
 - Region: `us-east-1` for the certificate (a CDN requirement); the bucket also lives in
-  `us-east-1` to keep the runbook simple. Which edge locations to pay for is decided in the plan,
-  as long as visitors in Brazil are served from South America.
+  `us-east-1` to keep the runbook simple. The CDN uses all edge locations so visitors in Brazil are
+  served from South America.
 - Only production exists. Preview environments per pull request remain an open question
   (`docs/open-questions.md`).
 - Terraform is out of scope; the runbook is written so it can later be translated resource by
