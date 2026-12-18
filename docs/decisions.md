@@ -41,7 +41,7 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 - Cloudflare como CDN direto no S3: o bucket teria que ser público e o trecho Cloudflare → S3 ficaria sem HTTPS.
 - Vercel ou Cloudflare Pages: mais simples, mas mostra menos conhecimento de AWS no portfólio.
 
-**Consequência:** custo de centavos a poucos dólares por mês e nenhum servidor para manter. Precisa de `trailingSlash: true` no Next (para `/pt` virar `pt/index.html`) e de uma CloudFront Function para a raiz `/`. Criar os recursos na AWS e mexer no DNS fica a cargo do Wesley.
+**Consequência:** custo de centavos a poucos dólares por mês e nenhum servidor para manter. Precisa de `trailingSlash: true` no Next (para `/pt/` virar `pt/index.html`) e de uma CloudFront Function que só reescreve `/pt/` → `/pt/index.html`, porque o S3 acessado via OAC não resolve índice de pasta sozinho. O redirecionamento de idioma da raiz é feito no navegador (decisão 011), não na CDN. Criar os recursos na AWS e mexer no DNS fica a cargo do Wesley.
 
 ---
 
@@ -113,3 +113,39 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 **Alternativas:** o Wesley faz todo push e merge de manhã (mais controle, mas trava o fluxo); merge commit ou rebase (o squash deixa a `main` com um commit por PR, mais fácil de ler).
 
 **Consequência:** a revisão de manhã passa a ser feita na `main` e nos PRs já mergeados (`git log`, descrição dos PRs, `docs/decisions.md`). O título do PR vira a mensagem do commit na `main`, por isso ele também segue Conventional Commits.
+
+---
+
+## 010 — Spec Kit 1.5 e constituição v1.0.0
+
+**Contexto:** o projeto segue Spec-Driven Development. O Spec Kit atual instala os comandos como skills do Claude Code (`/speckit-specify`, `/speckit-plan`...), não mais como `/speckit.*`.
+
+**Decisão:** instalar o Spec Kit (build `1.5.2.dev0`, a versão atual do repositório oficial) com a integração do Claude (`specify init --here --integration claude`) e ratificar a constituição v1.0.0 com seis princípios: paridade bilíngue, só export estático, qualidade medida (Lighthouse 95+, WCAG 2.2 AA, mobile first), fidelidade à marca (tokens e dois temas), privacidade e segurança por padrão, e testado e simples.
+
+**Alternativas:** não usar Spec Kit e trabalhar só com issues (menos rastreável); constituição genérica (não serviria como critério de revisão).
+
+**Consequência:** toda spec, plano e PR é revisado contra a constituição. Mudar um princípio exige PR e nova versão da constituição. O fluxo de cada feature é: specify → clarify → plan → checklist → tasks → analyze → revisão cega → implement → PR → revisão cega → squash merge.
+
+---
+
+## 011 — Idioma da raiz decidido no navegador, preferências em `localStorage`
+
+**Contexto:** a raiz `/` precisa mandar o visitante para `/pt/` ou `/en/`. O site é estático e a constituição proíbe cookies.
+
+**Decisão:** `/` é uma página estática com um script curto que redireciona para o idioma salvo no `localStorage`, senão para o idioma do navegador, senão para `pt`. Sem JavaScript, a página mostra links para os dois idiomas. Tema e idioma escolhidos ficam no `localStorage`.
+
+**Alternativas:** CloudFront Function lendo o header `Accept-Language` (rápido, mas não sabe a escolha manual do visitante sem cookie); cookie de preferência (exigiria aviso de consentimento).
+
+**Consequência:** há um redirecionamento no navegador na primeira visita à raiz (alguns milissegundos). As páginas `/pt/` e `/en/` continuam indexáveis e independentes.
+
+---
+
+## 012 — Lighthouse CI e axe como portões de qualidade
+
+**Contexto:** a constituição exige Lighthouse 95+ e WCAG AA. Sem medir, é só promessa.
+
+**Decisão:** o CI roda Lighthouse CI contra o build estático (preset mobile, `/pt/` e `/en/`) e testes de acessibilidade com axe dentro do Playwright, nos dois temas. Também entra o passo `npm run typecheck`.
+
+**Alternativas:** rodar o Lighthouse à mão antes de publicar (esquecível e sem histórico).
+
+**Consequência:** o PR quebra se a nota cair. O CI fica alguns minutos mais lento.
