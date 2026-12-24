@@ -2,8 +2,8 @@
 
 /*
  * Design tokens in the petroleum green brand (feature 013), from brand/identidade-visual.html.
- * Dark is the default for everyone, with or without JavaScript; the optional light theme applies
- * under html[data-theme='light'], set before the first paint from the saved choice (feature 015).
+ * Dark lives in :root (also the no-JavaScript fallback); light applies under
+ * html[data-theme='light'], set before the first paint from the saved choice or the device (016).
  * Components use only these tokens. Every text colour keeps WCAG AA contrast on bg, surface, card
  * and band in both themes (docs/decisions.md, decisions 014, 042, 043 and 045).
  */

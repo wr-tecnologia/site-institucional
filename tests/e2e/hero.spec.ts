@@ -186,7 +186,7 @@ test.describe('hero glow (feature 011)', () => {
 
   test('is not cut at the content column on a 2560px screen', async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1200 })
-    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto(localePath('pt'))
     const hero = page.locator('section[aria-labelledby="hero-title"]')
     const { left, width, top, viewport } = await hero.evaluate((el) => {

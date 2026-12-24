@@ -11,7 +11,7 @@ import { THEME_COLOR, themeScript } from '@/lib/inline-scripts'
 const pt = getDictionary('pt')
 const en = getDictionary('en')
 
-/** Dark by default (feature 015); themeScript and the toggle switch these metas to light. */
+/** Dark fallback (no JavaScript); themeScript sets the device or saved theme (feature 016). */
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: THEME_COLOR.dark }
 
 export const metadata: Metadata = {

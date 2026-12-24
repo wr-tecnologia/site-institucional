@@ -9,7 +9,7 @@ import { htmlLang, isLocale, locales, ogLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
 import { THEME_COLOR, themeScript } from '@/lib/inline-scripts'
 
-/** Dark by default (feature 015); themeScript and the toggle switch these metas to light. */
+/** Dark fallback (no JavaScript); themeScript sets the device or saved theme (feature 016). */
 export const viewport: Viewport = { colorScheme: 'dark', themeColor: THEME_COLOR.dark }
 
 export const dynamicParams = false
@@ -67,7 +67,7 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) throw new Error(`Unknown locale "${locale}"`)
 
   return (
-    // The js/no-js class and a saved light theme are set by themeScript before the first paint.
+    // The js/no-js class and the theme (saved choice, else device) are set by themeScript before paint.
     <html lang={htmlLang(locale)} className={`no-js ${fontVariables}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

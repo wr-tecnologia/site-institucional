@@ -15,7 +15,6 @@ const ORDER = [
   'mr.print',
   'Ampliz',
   'Ticto',
-  'CargoBR',
   'Grupo Invisto',
   'FineWolf',
 ]
@@ -80,8 +79,12 @@ for (const locale of ['pt', 'en'] as const) {
       await expect(copy).toHaveAttribute('inert', '')
     })
 
-    test('shows the subtitle and the US tag on FineWolf', async ({ page }) => {
-      await expect(page.locator('#clients').getByText(t.subtitle, { exact: true })).toBeVisible()
+    test('shows the country chips and the US tag on FineWolf', async ({ page }) => {
+      // Feature 016: a label plus a list of two country chips; the flags are decorative.
+      const countries = page.getByRole('list', { name: t.countriesLabel })
+      await expect(countries.getByRole('listitem')).toHaveText([t.countryBr, t.countryUs.full])
+      await expect(countries.locator('img[alt=""]')).toHaveCount(2)
+      await expect(countries.getByRole('img')).toHaveCount(0)
       for (const scope of [
         page.getByRole('list', { name: t.marquee.label }).getByRole('listitem').last(),
       ]) {
@@ -129,7 +132,6 @@ for (const locale of ['pt', 'en'] as const) {
 
 test.describe('client logo strip colour', () => {
   test('uses one muted colour for every logo', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' })
     await page.goto(localePath('pt'))
     const { muted, colours, count, unmasked } = await paintedColours(page)
     expect(count).toBe(ORDER.length * 2)
@@ -241,7 +243,7 @@ test.describe('bigger strip and hidden pause control (feature 007)', () => {
   })
 
   test('the pause button appears only for keyboard focus and while paused', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(localePath('pt'))
     const button = strip(page).getByRole('button', { name: pt.clients.marquee.pause })
     expect((await button.boundingBox())?.width).toBeLessThanOrEqual(2)
@@ -310,27 +312,45 @@ test.describe('clients title keeps "WR" on its line (feature 007)', () => {
     }
 
     test(`the title binds "WR" to the word before it (${locale})`, () => {
+      // The component swaps this trailing "WR" for the monogram, so the copy must keep it.
       expect(dictionaries[locale].clients.title).toMatch(/\S\u00a0WR$/)
+    })
+
+    test(`the title shows the WR monogram and keeps its spoken name (${locale})`, async ({
+      page,
+    }) => {
+      await page.goto(localePath(locale))
+      const title = page.locator('#clients-title')
+      await expect(
+        page.getByRole('heading', {
+          name: dictionaries[locale].clients.title.replace('\u00a0', ' '),
+          exact: true,
+        }),
+      ).toHaveCount(1)
+      await expect(title.locator('svg[aria-hidden="true"]')).toHaveCount(1)
+      await expect(title.locator('.sr-only')).toHaveText('WR')
     })
 
     for (const width of [320, 390, 414, 480]) {
       test(`"WR" never sits alone on a line at ${width}px (${locale})`, async ({ page }) => {
         await page.setViewportSize({ width, height: 900 })
         await page.goto(localePath(locale))
+        // Feature 016: the written "WR" became the monogram; it must share the previous word's line.
         const tops = await page.locator('#clients-title').evaluate((el) => {
-          const node = el.firstChild as Text
-          const text = node.data
-          const wr = text.lastIndexOf('WR')
-          const before = text.lastIndexOf(' ', wr - 2) + 1
-          const top = (start: number, end: number) => {
-            const range = document.createRange()
-            range.setStart(node, start)
-            range.setEnd(node, end)
-            return range.getBoundingClientRect().top
+          const group = el.querySelector('span.whitespace-nowrap')!
+          const word = group.firstChild as Text
+          const range = document.createRange()
+          range.selectNodeContents(word)
+          const svg = group.querySelector('svg')!.getBoundingClientRect()
+          return {
+            previousWord: range.getBoundingClientRect().top,
+            wrBottom: svg.bottom,
+            wordBottom: range.getBoundingClientRect().bottom,
+            wr: svg.top,
           }
-          return { previousWord: top(before, wr - 1), wr: top(wr, wr + 2) }
         })
-        expect(tops.wr).toBeCloseTo(tops.previousWord, 0)
+        expect(Math.abs(tops.wrBottom - tops.wordBottom)).toBeLessThan(20)
+        expect(tops.wr).toBeGreaterThanOrEqual(tops.previousWord - 2)
       })
     }
   }

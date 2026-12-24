@@ -56,10 +56,13 @@ test.describe('home page (pt)', () => {
     const about = page.locator('#about')
     await expect(about.getByRole('heading', { level: 2 })).toHaveText('Wesley Ribeiro')
     await expect(
-      about.getByText('Fundador & CEO · Desenvolvedor de software', { exact: true }),
+      about.getByText('Fundador & CEO · Engenheiro de software', { exact: true }),
     ).toBeVisible()
     await expect(about.getByText('João Pessoa (PB)', { exact: false })).toBeVisible()
     await expect(about.getByText('São mais de 6 anos', { exact: false })).toBeVisible()
+    await expect(
+      about.getByText('Universidade Federal da Paraíba (UFPB)', { exact: false }),
+    ).toBeVisible()
     await expect(about.getByRole('img', { name: 'Foto de Wesley Ribeiro' })).toBeVisible()
   })
 

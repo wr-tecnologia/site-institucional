@@ -78,7 +78,8 @@ export type Dictionary = {
   clients: {
     eyebrow: string
     title: string
-    subtitle: string
+    countriesLabel: string
+    countryBr: string
     marquee: { label: string; pause: string }
     countryUs: { short: string; full: string }
   }
