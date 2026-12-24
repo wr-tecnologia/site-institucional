@@ -27,6 +27,13 @@ for (const locale of ['pt', 'en'] as const) {
       await expect(f.getByText(t.footer.privacy, { exact: false })).toBeVisible()
       await expect(f.getByText(site.domainLabel, { exact: false })).toBeVisible()
       await expect(f.getByTestId('year')).toHaveText(String(new Date().getFullYear()))
+      // Feature 018: legal name and CNPJ, once on the page.
+      await expect(f.getByText(site.company.legalName, { exact: false })).toBeVisible()
+      await expect(page.getByText(site.company.cnpj, { exact: false })).toHaveCount(1)
+      await expect(f.getByTestId('cnpj').locator('abbr')).toHaveAttribute(
+        'title',
+        t.footer.cnpjTitle,
+      )
       await expect(f.getByText(t.footer.location, { exact: true })).toHaveCount(1)
     })
 
@@ -125,10 +132,19 @@ test.describe('footer layout', () => {
     expect(t.contact).toBeGreaterThan(t.site + 100)
   })
 
-  test('no horizontal scroll at 320px with the footer in view', async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 700 })
-    await page.goto(localePath('pt'))
-    await footer(page).scrollIntoViewIfNeeded()
-    await expectNoHorizontalScroll(page)
-  })
+  for (const locale of ['pt', 'en'] as const) {
+    test(`no horizontal scroll at 320px with the footer in view (${locale})`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 })
+      await page.goto(localePath(locale))
+      await footer(page).scrollIntoViewIfNeeded()
+      await expectNoHorizontalScroll(page)
+      // Feature 018: "CNPJ" and its number stay on one line.
+      const cnpj = footer(page).getByTestId('cnpj')
+      const { height, lineHeight } = await cnpj.evaluate((el) => ({
+        height: el.getBoundingClientRect().height,
+        lineHeight: parseFloat(getComputedStyle(el.parentElement!).lineHeight),
+      }))
+      expect(height).toBeLessThanOrEqual(lineHeight * 1.2)
+    })
+  }
 })

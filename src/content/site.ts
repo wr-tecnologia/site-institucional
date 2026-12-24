@@ -22,6 +22,8 @@ export type ClientLogo = {
 export type SiteConfig = {
   url: string
   domainLabel: string
+  /** Registered company, from the Junta Comercial certificate (decision 048). */
+  company: { legalName: string; cnpj: string }
   /** WR's own product (section #solutions). */
   juntosUrl: string
   contact: {
@@ -43,6 +45,7 @@ export type SiteConfig = {
 export const site: SiteConfig = {
   url: 'https://wrtecnologia.app',
   domainLabel: 'wrtecnologia.app',
+  company: { legalName: 'WR Tecnologia Ltda.', cnpj: '49.613.025/0001-50' },
   juntosUrl: 'https://juntos.wrtecnologia.app',
   contact: {
     whatsappNumber: '5583991784922',

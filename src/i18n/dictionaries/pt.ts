@@ -150,6 +150,8 @@ export const pt: Dictionary = {
     headings: { site: 'NAVEGAÇÃO', solutions: 'SOLUÇÕES', contact: 'CONTATO' },
     contactLink: 'Contato',
     privacy: 'Este site não usa cookies.',
+    cnpjLabel: 'CNPJ',
+    cnpjTitle: 'Cadastro Nacional da Pessoa Jurídica',
   },
   whatsappGreeting: 'Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto.',
   root: { chooseLanguage: 'Escolha o idioma:', link: 'Ver o site em português' },
