@@ -399,7 +399,7 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 **Contexto:** o site é da empresa. O link para o GitHub pessoal levava o visitante para fora sem chegar ao contato, e as tags de tecnologia faziam o Sobre parecer um currículo.
 
-**Decisão:** o Sobre fica com nome, cargo, os dois parágrafos, a idade e a foto. GitHub e tags saíram, e o site não tem lista de tecnologias em outro lugar (decisão do Wesley). A foto passa por `scripts/prepare-founder-photo.mjs`: recorta na proporção do quadro (380:440) sem aumentar, converte as cores para sRGB, gera WebP sem metadados (câmera, localização, perfil de cor) numa única compressão e se recusa a gravar acima de 100 KB, mantendo a foto anterior. O resultado tem 674×780 e 29 KB. O `sharp`, que já vinha com o Next, virou dependência explícita de desenvolvimento.
+**Decisão:** o Sobre fica com nome, cargo, os dois parágrafos, a idade e a foto. GitHub e tags saíram, e o site não tem lista de tecnologias em outro lugar (decisão do Wesley). A foto passa por `scripts/prepare-founder-photo.mjs`: recorta na proporção do quadro (380:440) sem aumentar, converte as cores para sRGB, gera WebP sem metadados (câmera, localização, perfil de cor) numa única compressão e se recusa a gravar acima de 100 KB, mantendo a foto anterior. O resultado tinha 674×780 e 29 KB _(foto trocada na decisão 044)_. O `sharp`, que já vinha com o Next, virou dependência explícita de desenvolvimento.
 
 **Alternativas:** deixar o Next otimizar a imagem (não funciona em export estático, que usa `images.unoptimized`); publicar a foto original (767×780, com metadados e mais pesada).
 
@@ -553,4 +553,11 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - A constituição foi para a versão 2.1.0, porque o Princípio IV citava o gradiente roxo.
 - **Alternativas:** aplicar o mapa ao pé da letra (destaque em sálvia, sombras na cor do fundo), que deixaria a hierarquia e as sombras invisíveis.
 - **Consequência:** um teste (`tests/unit/no-purple.test.mjs`) reprova o CI se qualquer cor da marca roxa voltar em `src/`, `scripts/`, `brand/`, nos SVGs de `public/` ou no CSS e HTML gerados (no CI ele roda de novo depois do build). O `INSTRUCOES.md` é histórico e continua citando a paleta roxa de propósito.
+
+## 044 — Foto nova do fundador
+
+- **Contexto:** o Wesley mandou uma foto nova de perfil (quadrada, fundo verde-petróleo, combinando com a marca da decisão 043).
+- **Decisão:** a foto passou pelo mesmo script da decisão 032 (`npm run photo:founder`): corte central na proporção do quadro (380:440), WebP sem metadados. Resultado: 760×880 e 26 KB. O `site.ts` não mudou, porque guarda só o caminho e o quadro tem tamanho fixo no CSS.
+- **Alternativas:** trocar o nome do arquivo para furar o cache do navegador. Não foi preciso: o deploy invalida o CloudFront e o site ainda não está no ar, então ninguém tem a foto antiga guardada.
+- **Consequência:** se a foto for trocada depois do lançamento, quem já visitou pode ver a antiga por até 24 h (cache dos arquivos); nesse caso, vale trocar o nome do arquivo.
 
