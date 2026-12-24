@@ -1,4 +1,12 @@
 <!--
+Sync Impact Report — 2.1.0 (feature 013)
+- Updated: IV. Brand Fidelity — brand gradient is now petroleum green `#2F5F61 → #3F7F75`
+  (the brand guide changed from purple). The principle itself is unchanged.
+- MINOR: a value inside a principle changes; no principle is removed or redefined.
+- Templates (`.specify/templates/*`): checked, no colour references, no change.
+- Docs: docs/decisions.md (043), brand/ reference files.
+-->
+<!--
 Sync Impact Report — 2.0.0 (feature 012)
 - Redefined: IV. Brand Fidelity — single dark theme instead of light + dark with a toggle.
 - Updated: II (theme no longer computed at visit time), III (contrast and axe for one theme),
@@ -53,7 +61,7 @@ Rationale: the site is a portfolio piece; quality must be verifiable, not claime
 ### IV. Brand Fidelity
 
 - Colors, gradients and typography MUST come from design tokens derived from
-  `brand/identidade-visual.html` (gradient `#7C5CFC → #C13BFF`, Sora, JetBrains Mono,
+  `brand/identidade-visual.html` (gradient `#2F5F61 → #3F7F75`, Sora, JetBrains Mono,
   IBM Plex Sans). No ad-hoc colors in components.
 - The site MUST have a single dark theme, with tokens from `brand/identidade-visual.html`, applied
   from CSS alone (no script, no toggle, no stored choice) and declared to the browser
@@ -129,4 +137,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-18
+**Version**: 2.1.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24

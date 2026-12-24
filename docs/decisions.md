@@ -166,6 +166,8 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 ## 014 — Ajustes de cor para passar no contraste WCAG AA
 
+_(As cores desta decisão eram da marca roxa; a decisão 043 troca tudo pelo verde-petróleo.)_
+
 **Contexto:** a constituição exige WCAG 2.2 AA nos dois temas. Algumas cores do protótipo não passam: o cinza `#8079A0` tem 3,9:1 no fundo claro, o `#A49CC0` tem 2,5:1, o roxo `#7C5CFC` como texto pequeno tem 4,2:1, e texto branco sobre o gradiente `#7C5CFC → #C13BFF` tem 4,4:1 e 3,9:1 nas pontas. _(Parte de temas substituída pela decisão 042: o site tem só o tema escuro.)_
 
 **Decisão:**
@@ -523,6 +525,8 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 ## 042 — Só o tema escuro
 
+_(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
+
 - **Contexto:** o site tinha tema claro e escuro com botão para alternar, e a escolha final estava em aberto. O Wesley decidiu ficar só com o escuro.
 - **Decisão:**
   - Um único conjunto de cores (os valores escuros) no `:root`, aplicado só pelo CSS: sem script de tema, sem botão, sem escolha salva. A página declara `color-scheme: dark` e `theme-color` escuro (barra do navegador no celular, barras de rolagem e campos).
@@ -532,4 +536,21 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
   - Substitui a parte de temas das decisões anteriores (cores do tema claro na 014, os dois temas, o axe nos dois temas e o botão de tema).
 - **Alternativas:** manter o botão com o escuro como padrão (o Wesley preferiu uma identidade só).
 - **Consequência:** os testes simulam um aparelho no modo claro (com e sem JavaScript, na página 404 também) e conferem que o site continua escuro; o teste novo também confirma que a marca `js` entra antes da primeira pintura, que era coberto pelo teste antigo do tema.
+
+## 043 — Marca em verde-petróleo
+
+- **Contexto:** o Wesley trocou a identidade visual da WR do roxo para verde-petróleo, para combinar com o perfil no LinkedIn e com o app Juntos. O manual e os logos novos já estavam no projeto de design dele no claude.ai.
+- **Decisão:**
+  - **Cores do site (tema escuro):** fundo `#16292B`, superfície `#1A2F31`, cartão `#1D3537`, texto `#F3F7F5`, texto secundário `#B4C8C4`, texto apagado `#9BB5B0` e `#8FAAA6`, destaque `#86BBAE`, foco `#A9D3C8` (sálvia), borda do seletor de idioma `#6F8E89`.
+  - **Gradientes:** a marca usa `#2F5F61 → #3F7F75` (ícone, botões, chamada final). Texto e traço em destaque sobre o fundo escuro usam `#7FB5A8 → #A9D3C8`, que é o que o manual usa na "marca monolinha" para fundos escuros. Gradiente escuro em texto sobre fundo escuro ficaria ilegível (2:1).
+  - **Por que o destaque não é a sálvia:** `#A9D3C8` fica quase igual ao texto secundário (1,07:1), e rótulos, números e links se confundiriam com o texto. Usei o verde dos rótulos do manual, `#86BBAE`. A sálvia ficou para o anel de foco e para o gradiente.
+  - **Botões cheios:** o gradiente verde contrasta pouco com o fundo (2,1 a 3,2:1). Não é falha de acessibilidade, porque o texto branco identifica o botão (7,2:1 e 4,7:1), mas ganharam um contorno fino em sálvia para se destacar.
+  - **Sombras:** o mapa trocava a sombra roxo-escura pela cor do fundo, que sumiria. Usei um verde quase preto, `rgb(6 14 15)`.
+  - **Ordem das superfícies:** o manual chama `#1D3537` de "Superfície" e usa `#1A2F31` no cartão de visita. No site eles ficam na ordem fundo < superfície < cartão, como antes.
+  - **O dourado `#F0C27A`** fica reservado para detalhes e não entrou no site por enquanto.
+  - Ícones (192 e 180 px) e imagens de compartilhamento gerados de novo. Os PNGs do logo em `brand/` vieram do projeto de design, com o mesmo monograma. O manual e o protótipo em `brand/` também vieram de lá; no protótipo mantive "6+ anos".
+  - O verde do Juntos continua o do app.
+  - A constituição foi para a versão 2.1.0, porque o Princípio IV citava o gradiente roxo.
+- **Alternativas:** aplicar o mapa ao pé da letra (destaque em sálvia, sombras na cor do fundo), que deixaria a hierarquia e as sombras invisíveis.
+- **Consequência:** um teste (`tests/unit/no-purple.test.mjs`) reprova o build se qualquer cor da marca roxa voltar em `src/`, `scripts/`, `brand/` ou no CSS gerado.
 
