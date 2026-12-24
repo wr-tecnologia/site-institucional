@@ -1,9 +1,11 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens: one dark theme (feature 012) in the petroleum green brand (feature 013), from
- * brand/identidade-visual.html. Components use only these tokens. Every text colour keeps WCAG AA
- * contrast on bg, surface and card (docs/decisions.md, decisions 014, 042 and 043).
+ * Design tokens in the petroleum green brand (feature 013), from brand/identidade-visual.html.
+ * Dark is the default for everyone, with or without JavaScript; the optional light theme applies
+ * under html[data-theme='light'], set before the first paint from the saved choice (feature 015).
+ * Components use only these tokens. Every text colour keeps WCAG AA contrast on bg, surface, card
+ * and band in both themes (docs/decisions.md, decisions 014, 042, 043 and 045).
  */
 :root {
   color-scheme: dark;
@@ -28,6 +30,35 @@
   --color-juntos-tile: #16a075;
   --color-juntos-soft: rgb(52 199 154 / 0.14);
   --shadow-brand: 0 14px 34px rgb(63 127 117 / 0.35);
+  --brand-text-from: #7fb5a8;
+  --brand-text-to: #a9d3c8;
+  --color-band: #11201f;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-bg: #f6f8f6;
+  --color-surface: #ffffff;
+  --color-card: #f6f8f6;
+  --color-ink: #16292b;
+  --color-ink-2: #3a5254;
+  --color-muted: #51686a;
+  --color-subtle: #587170;
+  --color-primary: #2f5f61;
+  --color-tag: #2f5f61;
+  --color-tag-bg: rgb(47 95 97 / 0.1);
+  --color-tag-line: rgb(47 95 97 / 0.25);
+  --color-line: rgb(22 41 43 / 0.08);
+  --color-control: #6f8e89;
+  --color-header: rgb(246 248 246 / 0.85);
+  --color-focus: #2f5f61;
+  --color-success: #0ea968;
+  --color-juntos: #0b6e55;
+  --color-juntos-soft: rgb(14 138 107 / 0.14);
+  --shadow-brand: 0 14px 34px rgb(47 95 97 / 0.25);
+  --brand-text-from: #2f5f61;
+  --brand-text-to: #3f7f75;
+  --color-band: #eaf0ed;
 }
 
 @theme inline {
@@ -81,13 +112,13 @@
     filter: brightness(0.9);
   }
   & :focus-visible {
-    outline-color: var(--color-ink);
+    outline-color: #f3f7f5;
   }
 }
 
 @utility text-brand {
-  /* Light green gradient for text and lines on the dark background (brand guide monoline). */
-  background-image: linear-gradient(135deg, #7fb5a8, #a9d3c8);
+  /* Accent gradient: light green on dark (brand guide monoline), brand green on light. */
+  background-image: linear-gradient(135deg, var(--brand-text-from), var(--brand-text-to));
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -152,6 +183,12 @@
   }
   html.js .no-js-only {
     display: none !important;
+  }
+
+  /* Theme toggle labels: no data-theme attribute means dark (feature 015). */
+  html:not([data-theme='light']) .theme-when-light,
+  html[data-theme='light'] .theme-when-dark {
+    display: none;
   }
 }
 
@@ -372,4 +409,31 @@
     rgb(63 127 117 / 0.2),
     transparent 62%
   );
+}
+
+/*
+ * Highlighted sections (feature 015): Solutions (Juntos) and About sit on a full-width band, a step
+ * darker than the page in both themes, with a soft glow; cards on it stay lighter. The two
+ * sections are neighbours, so they read as one block split by About's top border.
+ */
+.section-band {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-band);
+}
+.section-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    min(900px, 90vw) 520px at var(--band-glow-at, 85% 0%),
+    var(--band-glow, rgb(63 127 117 / 0.18)),
+    transparent 65%
+  );
+}
+.section-band--juntos {
+  --band-glow: var(--color-juntos-soft);
+  --band-glow-at: 10% 30%;
 }

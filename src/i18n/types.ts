@@ -17,6 +17,8 @@ export type Dictionary = {
     languageLabel: string
     languageNames: Record<Locale, string>
     skipToContent: string
+    themeToDark: string
+    themeToLight: string
   }
   a11y: { newTab: string }
   hero: {

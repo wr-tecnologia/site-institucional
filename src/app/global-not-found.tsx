@@ -6,13 +6,13 @@ import './globals.css'
 import { fontVariables } from './fonts'
 import { WrMark } from '@/components/WrMark'
 import { getDictionary } from '@/i18n/dictionaries'
-import { jsClassScript } from '@/lib/inline-scripts'
+import { THEME_COLOR, themeScript } from '@/lib/inline-scripts'
 
 const pt = getDictionary('pt')
 const en = getDictionary('en')
 
-/** Single dark theme (feature 012): browser UI, form controls and scrollbars match it. */
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#16292b' }
+/** Dark by default (feature 015); themeScript and the toggle switch these metas to light. */
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: THEME_COLOR.dark }
 
 export const metadata: Metadata = {
   title: `${pt.notFound.title} · WR Tecnologia`,
@@ -24,7 +24,7 @@ export default function GlobalNotFound() {
   return (
     <html lang="pt-BR" className={`no-js ${fontVariables}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: jsClassScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh font-sans">
         <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-10 px-6 py-16">

@@ -525,6 +525,8 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 ## 042 — Só o tema escuro
 
+_(Revertida em parte pela decisão 045: o tema claro voltou como opção.)_
+
 _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 
 - **Contexto:** o site tinha tema claro e escuro com botão para alternar, e a escolha final estava em aberto. O Wesley decidiu ficar só com o escuro.
@@ -560,4 +562,19 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 - **Decisão:** a foto passou pelo mesmo script da decisão 032 (`npm run photo:founder`): corte central na proporção do quadro (380:440), WebP sem metadados. Resultado: 760×880 e 26 KB. O `site.ts` não mudou, porque guarda só o caminho e o quadro tem tamanho fixo no CSS.
 - **Alternativas:** trocar o nome do arquivo para furar o cache do navegador. Não foi preciso: o deploy invalida o CloudFront e o site ainda não está no ar, então ninguém tem a foto antiga guardada.
 - **Consequência:** se a foto for trocada depois do lançamento, quem já visitou pode ver a antiga por até 24 h (cache dos arquivos); nesse caso, vale trocar o nome do arquivo.
+
+## 045 — Tema claro opcional e destaque do Juntos e do Sobre
+
+- **Contexto:** o Wesley quis ver o site verde nas versões clara e escura, com um botão no site e o escuro como padrão, e quis que o Juntos e o Sobre se destacassem com um fundo próprio.
+- **Decisão:**
+  - **Escuro continua o padrão** para todo mundo, com ou sem JavaScript, qualquer que seja a configuração do aparelho. O claro só aparece quando o visitante aperta o botão (sol/lua no cabeçalho, ao lado do PT/EN; no celular, ao lado do menu). A escolha fica salva no navegador (`wr-theme`) e um script no `<head>` aplica o claro antes da primeira pintura, junto com a cor da barra do navegador (`theme-color`) e o `color-scheme`.
+  - Sem atributo `data-theme` = escuro; o claro é `data-theme="light"`. Diferente da versão antiga (antes da decisão 042), o padrão não segue mais o aparelho.
+  - **Cores do claro** (do mapa do Wesley): fundo `#F6F8F6`, superfície branca, texto `#16292B`, secundário `#3A5254`, apagado `#51686A` e `#587170`, destaque `#2F5F61`. O gradiente de destaque no claro é `#2F5F61 → #3F7F75`; no escuro continua `#7FB5A8 → #A9D3C8`. Todos os textos passam no AA nos dois temas, e o axe roda nos dois.
+  - **Anel de foco dentro do painel verde da chamada final:** fixo em quase branco (`#F3F7F5`), porque no claro a cor do texto escuro ficaria abaixo de 3:1 sobre o gradiente. Os botões verdes soltos na página mantêm o anel normal, que fica por fora do botão, sobre o fundo.
+  - **Destaque:** Solutions (Juntos) e Sobre ficam numa faixa de largura total, um tom mais escuro que o fundo nos dois temas (`#11201F` no escuro, `#EAF0ED` no claro), com brilho verde: o do Juntos no verde do app, o do Sobre no verde da marca. Como as duas seções são vizinhas, viram um bloco só, dividido pela borda do Sobre. Os cartões e a foto ficam mais claros que a faixa.
+  - Depois da hidratação o React pode duplicar as metas `theme-color` e `color-scheme`; o navegador usa a primeira, que o script ajusta, e o botão atualiza todas.
+  - Entre o script e a hidratação do React (frações de segundo), o botão aparece mas ainda não responde.
+  - A constituição foi para a versão 3.0.0 (Princípio IV redefinido; III e VI ajustados).
+- **Alternativas:** seguir a preferência do aparelho (o Wesley preferiu o escuro como padrão); faixas separadas para cada seção (não dá, porque são vizinhas).
+- **Consequência:** a pergunta "qual tema fica" voltou a ficar aberta; se o Wesley escolher um só, basta tirar o botão e o bloco do tema que sair.
 

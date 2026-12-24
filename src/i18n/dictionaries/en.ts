@@ -19,6 +19,8 @@ export const en: Dictionary = {
     languageLabel: 'Language',
     languageNames: { pt: 'PT – Português', en: 'EN – English' },
     skipToContent: 'Skip to content',
+    themeToDark: 'Switch to dark theme',
+    themeToLight: 'Switch to light theme',
   },
   a11y: { newTab: '(opens in a new tab)' },
   hero: {

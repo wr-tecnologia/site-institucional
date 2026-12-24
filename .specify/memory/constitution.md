@@ -1,4 +1,14 @@
 <!--
+Sync Impact Report — 3.0.0 (feature 015)
+- Redefined: IV. Brand Fidelity — dark theme by default plus an optional light theme chosen with a
+  header button and remembered in localStorage (was: single dark theme).
+- Updated: III (contrast and axe in both themes), VI (smoke tests cover the dark default and the
+  theme toggle).
+- MAJOR because a MUST was redefined.
+- Templates (`.specify/templates/*`): checked, no theme references, no change.
+- Docs: docs/decisions.md (045), README, .github/pull_request_template.md.
+-->
+<!--
 Sync Impact Report — 2.1.0 (feature 013)
 - Updated: IV. Brand Fidelity — brand gradient is now petroleum green `#2F5F61 → #3F7F75`
   (the brand guide changed from purple). The principle itself is unchanged.
@@ -49,9 +59,10 @@ Rationale: the site is hosted as static files on S3 + CloudFront; there is no se
 
 - Lighthouse scores MUST be 95 or higher for Performance, Accessibility, Best Practices and SEO on
   both locales, with the mobile preset, measured in CI against the static build on every PR.
-- Accessibility MUST meet WCAG 2.2 AA: text contrast in the site's theme, full keyboard navigation,
+- Accessibility MUST meet WCAG 2.2 AA: text contrast in both themes, full keyboard navigation,
   visible focus, semantic landmarks and headings, alt text, and respect for
-  `prefers-reduced-motion`. Automated accessibility checks (axe) run in the Playwright suite.
+  `prefers-reduced-motion`. Automated accessibility checks (axe) run in the Playwright suite,
+  in both themes.
 - Layout MUST be mobile first and work from 320px wide to large desktop without horizontal scroll.
   The prototype in `brand/prototipo-site.html` is the visual and content reference, not a fixed
   pixel layout.
@@ -63,13 +74,14 @@ Rationale: the site is a portfolio piece; quality must be verifiable, not claime
 - Colors, gradients and typography MUST come from design tokens derived from
   `brand/identidade-visual.html` (gradient `#2F5F61 → #3F7F75`, Sora, JetBrains Mono,
   IBM Plex Sans). No ad-hoc colors in components.
-- The site MUST have a single dark theme, with tokens from `brand/identidade-visual.html`, applied
-  from CSS alone (no script, no toggle, no stored choice) and declared to the browser
-  (`color-scheme` and `theme-color`), whatever the visitor's device setting. The owner fixed this
-  choice in feature 012; adding a light theme back would be a new feature and an amendment.
+- The site MUST be dark by default, whatever the visitor's device setting and with or without
+  JavaScript, with tokens from `brand/identidade-visual.html`. An optional light theme, driven by
+  the same tokens, is chosen with a header button, remembered in `localStorage` and applied before
+  the first paint; the browser is told the active scheme (`color-scheme` and `theme-color`).
+  Keeping both themes or only one is an open product decision (feature 015).
 - Fonts MUST be self-hosted through `next/font`; no runtime requests to third-party font CDNs.
 
-Rationale: one source of truth for the brand; one theme keeps the identity consistent and the code simple.
+Rationale: one source of truth for the brand; dark by default keeps the identity, the light option lets visitors and the owner compare.
 
 ### V. Privacy and Security by Default
 
@@ -85,7 +97,7 @@ Rationale: there is no consent mechanism, so nothing that needs consent ships.
 - Every change MUST pass `npm run lint`, `npm run typecheck`, `npm run build` (static export) and
   `npm test` (Playwright) locally and in CI before merge.
 - Smoke tests MUST cover, at minimum: both locales render their sections, the root redirect, the
-  locale switch, the single dark theme on any device setting, and the contact links.
+  locale switch, the dark default on any device setting, the theme toggle, and the contact links.
 - Prefer the platform and the framework over extra dependencies. Every new dependency needs a
   reason recorded in `docs/decisions.md`.
 - Dependencies use the latest stable versions; a downgrade is allowed only with a recorded reason.
@@ -137,4 +149,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 2.1.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24
+**Version**: 3.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24

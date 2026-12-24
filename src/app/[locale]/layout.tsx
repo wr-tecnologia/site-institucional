@@ -7,10 +7,10 @@ import { fontVariables } from '../fonts'
 import { site } from '@/content/site'
 import { htmlLang, isLocale, locales, ogLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
-import { jsClassScript } from '@/lib/inline-scripts'
+import { THEME_COLOR, themeScript } from '@/lib/inline-scripts'
 
-/** Single dark theme (feature 012): browser UI, form controls and scrollbars match it. */
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#16292b' }
+/** Dark by default (feature 015); themeScript and the toggle switch these metas to light. */
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: THEME_COLOR.dark }
 
 export const dynamicParams = false
 
@@ -67,10 +67,10 @@ export default async function LocaleLayout({
   if (!isLocale(locale)) throw new Error(`Unknown locale "${locale}"`)
 
   return (
-    // The js/no-js class is set by jsClassScript before the first paint.
+    // The js/no-js class and a saved light theme are set by themeScript before the first paint.
     <html lang={htmlLang(locale)} className={`no-js ${fontVariables}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: jsClassScript }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh font-sans">{children}</body>
     </html>

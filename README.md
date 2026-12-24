@@ -1,7 +1,7 @@
 # WR Tecnologia — institutional website
 
 One-page website for [WR Tecnologia](https://wrtecnologia.app), a custom software studio from João
-Pessoa, Brazil. It exists in Portuguese and English, has a single dark theme, and is exported as
+Pessoa, Brazil. It exists in Portuguese and English, is dark by default with an optional light theme, and is exported as
 plain static files: no server, no database, no tracking.
 
 - **Stack:** Next.js 16 (App Router, `output: 'export'`), React 19, TypeScript, Tailwind CSS 4.
@@ -29,9 +29,10 @@ flowchart LR
   `<html lang>`. `src/app/(root)/` renders `/`, a non-indexed page whose inline script sends the
   visitor to the saved language, else the browser language, else Portuguese. Without JavaScript it
   shows a link to each language.
-- **One dark theme.** Colors are CSS custom properties in `src/app/globals.css`, applied by CSS
-  alone, so there is no flash and nothing depends on JavaScript. The page declares
-  `color-scheme: dark` and a dark `theme-color` for the browser UI.
+- **Dark by default, light on request.** Colors are CSS custom properties in
+  `src/app/globals.css`. Dark applies by CSS alone, so it works without JavaScript. A header button
+  switches to the light theme (`html[data-theme='light']`); an inline script in `<head>` applies a
+  saved light choice before the first paint and updates `theme-color` and `color-scheme`.
 - **Values that change with time** (founder age, footer year) are computed at build time and
   updated in the browser.
 - **Open Graph images** are generated once by `npm run og` and committed to `public/og/`.
