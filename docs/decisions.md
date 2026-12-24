@@ -557,7 +557,7 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 ## 044 — Foto nova do fundador
 
 - **Contexto:** o Wesley mandou uma foto nova de perfil (quadrada, fundo verde-petróleo, combinando com a marca da decisão 043).
-- **Decisão:** a foto passou pelo mesmo script da decisão sobre o Sobre (`npm run photo:founder`): corte central na proporção do quadro (380:440), WebP sem metadados. Resultado: 760×880 e 26 KB. O `site.ts` não mudou, porque guarda só o caminho e o quadro tem tamanho fixo no CSS.
+- **Decisão:** a foto passou pelo mesmo script da decisão 032 (`npm run photo:founder`): corte central na proporção do quadro (380:440), WebP sem metadados. Resultado: 760×880 e 26 KB. O `site.ts` não mudou, porque guarda só o caminho e o quadro tem tamanho fixo no CSS.
 - **Alternativas:** trocar o nome do arquivo para furar o cache do navegador. Não foi preciso: o deploy invalida o CloudFront e o site ainda não está no ar, então ninguém tem a foto antiga guardada.
 - **Consequência:** se a foto for trocada depois do lançamento, quem já visitou pode ver a antiga por até 24 h (cache dos arquivos); nesse caso, vale trocar o nome do arquivo.
 
