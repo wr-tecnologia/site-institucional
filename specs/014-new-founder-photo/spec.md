@@ -17,7 +17,7 @@ A visitor sees the new founder photo in the About section, in both locales, crop
 ## Requirements
 
 - **FR-001**: Process the photo with the existing `npm run photo:founder` script (feature 003), which crops to 380:440 without enlarging, encodes WebP, strips metadata and enforces the size cap; the output replaces `public/founder/wesley.webp`.
-- **FR-002**: Width and height in `src/content/site.ts` (`founder.photo`) match the new file; layout does not shift.
+- **FR-002**: `src/content/site.ts` stays unchanged: `founder.photo` is only a path, and the About frame is a fixed `aspect-[380/440]` box with `<Image fill>`, so layout cannot shift.
 - **FR-003**: The existing founder-photo unit test and About e2e tests keep passing; no other change.
 
 ## Success Criteria
