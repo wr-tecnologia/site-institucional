@@ -29,9 +29,9 @@ A visitor whose device or browser is set to light sees the light theme on the fi
 
 ### User Story 3 - Brazil and United States stand out (Priority: P2)
 
-The clients subtitle becomes two chips, one per country, each with a small flag and the country name ("Brasil" / "Estados Unidos", "Brazil" / "United States"), introduced by a short label ("Clientes em" / "Clients in"). The chips sit on the tag colours of each theme and are larger than body text, so the international reach reads at a glance.
+The clients subtitle becomes two chips, one per country, each with a small flag and the country name ("Brasil" / "Estados Unidos", "Brazil" / "United States"), introduced by a label ("Clientes em dois países" / "Clients in two countries"; a preposition before the chips would break Portuguese grammar). The chips sit on the tag colours of each theme and are larger than body text, so the international reach reads at a glance.
 
-- Flags are simplified SVG files in `public/flags/` (not emoji, which Windows shows as letters), decorative (`alt=""`), so screen readers hear "Clientes em Brasil, Estados Unidos".
+- Flags are simplified SVG files in `public/flags/` (not emoji, which Windows shows as letters), decorative (`alt=""`), and the list is labelled by the label, so screen readers hear "Clientes em dois países: Brasil, Estados Unidos". Flag colours are content assets, like client logos (constitution exception).
 - The "EUA"/"USA" tag on FineWolf in the logo strip stays.
 
 ### Edge Cases
@@ -43,7 +43,7 @@ The clients subtitle becomes two chips, one per country, each with a small flag 
 ## Requirements _(mandatory)_
 
 - **FR-001**: With JavaScript, the pre-paint script sets `data-theme` to the saved choice if it is `light` or `dark`, else to the device preference (`prefers-color-scheme: light` → light, otherwise dark), and keeps the `theme-color` and `color-scheme` metas in sync. Without JavaScript the page stays dark.
-- **FR-002**: While no choice is saved, a change of device preference updates the theme live (same attribute and metas).
+- **FR-002**: While no choice is saved and the button was not used on this page (`data-theme-chosen` marker on `<html>`, set by the button, covers blocked storage), a change of device preference updates the theme live (same attribute and metas).
 - **FR-003**: The button keeps toggling and storing `light`/`dark`; the stored value wins over the device.
 - **FR-004**: The constitution's Principle IV is amended: the initial theme follows the visitor's device, dark is the fallback (no preference, no JavaScript), the button choice persists. MAJOR bump (4.0.0) because a MUST is redefined.
 - **FR-005**: Copy changes in both dictionaries (role, UFPB) and the WR monogram in the clients title (decorative SVG plus a screen-reader-only "WR").
