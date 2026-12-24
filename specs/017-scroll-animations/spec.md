@@ -13,7 +13,7 @@ As the visitor scrolls, each block below the hero enters once with a short, soft
 
 **Acceptance Scenarios**:
 
-1. **Given** JavaScript and no reduced-motion request, **When** a section heading block, service card, the Juntos card, phone and highlights, the founder photo and text, the country chips, the client logo strip or the final call to action enters the viewport (about 20% visible), **Then** it animates once from 24 px lower, transparent and slightly blurred to its final state in about 0.6 s with an ease-out curve.
+1. **Given** JavaScript and no reduced-motion request, **When** a section heading block, service card, the Juntos card, phone and highlights, the founder photo and text, the country chips or the final call to action (the client logo strip keeps its own marquee motion and is not wrapped; the Services heading, which can sit in the first viewport, is not wrapped either) enters the viewport (about 20% visible), **Then** it animates once from 24 px lower and transparent (small items such as cards, chips and headings also start slightly blurred; large blocks never blur) to its final state in about 0.6 s with an ease-out curve.
 2. **Given** a grid (services, Juntos highlights, country chips), **Then** items start one after another, about 0.08 s apart.
 3. **Given** the Juntos phone and the founder photo, **Then** they also scale from 0.96 to 1.
 4. **Given** reduced motion, **Then** nothing animates: every element renders in its final state.
@@ -29,10 +29,10 @@ As the visitor scrolls, each block below the hero enters once with a short, soft
 ## Requirements _(mandatory)_
 
 - **FR-001**: Use the `motion` library (latest stable, `motion/react`), loaded lean with `LazyMotion` + `domAnimation` and the `m` components; no other animation dependency. The dependency reason is recorded in `docs/decisions.md` (constitution: new dependencies need a recorded reason).
-- **FR-002**: One client component `Reveal` (and a `RevealGroup`/stagger helper) wraps server-rendered content, so sections stay server components; only `opacity`, `transform` (y, scale) and `filter` animate (no layout shift).
+- **FR-002**: One client component `Reveal` (stagger through an `index` prop) wraps server-rendered content, so sections stay server components; only `opacity`, `transform` (y, scale) and `filter` animate (no layout shift).
 - **FR-003**: No-JS safety: the server HTML of a reveal element carries its hidden initial style, so a CSS rule `html.no-js [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important }` shows it when JavaScript is off (the pre-paint script removes `no-js` when JavaScript runs). Print gets the same override.
-- **FR-004**: Reduced motion: `MotionConfig reducedMotion="user"` plus `Reveal` rendering with `initial={false}` when `useReducedMotion()` is true, so nothing moves or fades.
-- **FR-005**: Tests: reduced motion → reveal elements have opacity 1 and no transform at load; with motion, a below-fold element is hidden before scrolling and fully visible (opacity 1, no transform) after scrolling to it; no-JS → reveal elements visible; axe and Lighthouse (≥ 95, CLS < 0.1) still pass; the first viewport has no reveal element.
+- **FR-004**: Reduced motion is handled in CSS, like no-JS and print: `@media (prefers-reduced-motion: reduce) { [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important } }`. `Reveal` renders the same `initial` on server and client (no `useReducedMotion` branch, no hydration mismatch); an author `!important` rule beats both the inline style and Motion's animations.
+- **FR-005**: Tests: reduced motion → reveal elements have opacity 1 and no transform at load; with motion, a below-fold element is hidden before scrolling and fully visible (opacity 1, no transform) after scrolling to it; no-JS → reveal elements visible; axe and Lighthouse (≥ 95, CLS < 0.1) still pass; no reveal element sits in the first viewport on the desktop or mobile project; reveal tests check computed opacity and transform, not `toBeVisible` (which counts opacity 0 as visible).
 
 ## Success Criteria _(mandatory)_
 
