@@ -11,6 +11,7 @@ import { SkipLink } from '@/components/SkipLink'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { isLocale } from '@/i18n/config'
 import { getDictionary } from '@/i18n/dictionaries'
+import { MotionProvider } from '@/components/motion/MotionProvider'
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -28,14 +29,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           <ThemeToggle toDarkLabel={t.nav.themeToDark} toLightLabel={t.nav.themeToLight} />
         }
       />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero t={t} />
-        <Services t={t} />
-        <Solutions t={t} />
-        <About t={t} />
-        <Clients t={t} />
-        <FinalCta t={t} />
-      </main>
+      <MotionProvider>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero t={t} />
+          <Services t={t} />
+          <Solutions t={t} />
+          <About t={t} />
+          <Clients t={t} />
+          <FinalCta t={t} />
+        </main>
+      </MotionProvider>
       <Footer t={t} />
     </>
   )

@@ -4,6 +4,8 @@ import type { Dictionary } from '@/i18n/types'
 import { JuntosIcon } from './JuntosIcon'
 import { JuntosPhone } from './JuntosPhone'
 import { Section } from './Section'
+import { Reveal } from './motion/Reveal'
+import { Parallax } from './motion/Parallax'
 
 /** "Our solutions": WR's own products. Juntos is the first one. */
 export function Solutions({ t }: { t: Dictionary }) {
@@ -19,14 +21,21 @@ export function Solutions({ t }: { t: Dictionary }) {
     >
       <p className="text-muted mt-4 max-w-[640px] text-lg leading-relaxed">{s.support}</p>
 
-      <article className="border-line bg-surface relative mt-12 grid gap-10 overflow-hidden rounded-3xl border p-6 md:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+      <Reveal
+        as="article"
+        className="border-line bg-surface relative mt-12 grid gap-10 overflow-hidden rounded-3xl border p-6 md:p-10 lg:grid-cols-2 lg:items-center lg:gap-14"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-40 -left-40 size-[480px] rounded-full bg-[radial-gradient(circle,var(--color-juntos-soft),transparent_70%)]"
         />
 
         <div className="relative order-2 lg:order-1">
-          <JuntosPhone t={t} />
+          <Reveal scale from="left" index={1}>
+            <Parallax>
+              <JuntosPhone t={t} />
+            </Parallax>
+          </Reveal>
         </div>
 
         <div className="relative order-1 lg:order-2">
@@ -43,8 +52,15 @@ export function Solutions({ t }: { t: Dictionary }) {
           </p>
 
           <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-            {j.highlights.map((item) => (
-              <li key={item.title} className="border-line bg-card rounded-2xl border p-4">
+            {j.highlights.map((item, index) => (
+              <Reveal
+                as="li"
+                key={item.title}
+                from="right"
+                index={index + 1}
+                blur
+                className="border-line bg-card rounded-2xl border p-4"
+              >
                 <p className="font-display text-ink flex flex-wrap items-center gap-2 text-[15px] font-semibold">
                   {item.title}
                   {item.soon && (
@@ -54,7 +70,7 @@ export function Solutions({ t }: { t: Dictionary }) {
                   )}
                 </p>
                 <p className="text-muted mt-1.5 text-[14px] leading-relaxed">{item.detail}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
 
@@ -71,7 +87,7 @@ export function Solutions({ t }: { t: Dictionary }) {
             <p className="text-muted text-sm">{j.note}</p>
           </div>
         </div>
-      </article>
+      </Reveal>
     </Section>
   )
 }

@@ -13,6 +13,8 @@ export default defineConfig({
     trace: 'on-first-retry',
     // The site starts in the device's theme (feature 016); most checks expect the dark theme.
     colorScheme: 'dark',
+    // Scroll reveals (feature 017) show their final state; tests that need motion opt in.
+    reducedMotion: 'reduce',
   },
   projects: [
     {

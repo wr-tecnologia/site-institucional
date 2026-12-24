@@ -437,3 +437,32 @@
   --band-glow: var(--color-juntos-soft);
   --band-glow-at: 10% 30%;
 }
+
+/*
+ * Scroll reveals (feature 017): Motion renders the hidden start inline. Until Motion has hydrated
+ * (html.motion-ready: no JavaScript, slow or failed script), when printing and for reduced motion
+ * the content shows in its final state; !important beats both the inline style and Motion's
+ * animations. Keyboard focus inside a block shows it at once.
+ */
+html:not(.motion-ready) [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+[data-reveal]:focus-within {
+  opacity: 1 !important;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/*
+ * Side reveals start up to 64 px outside their box: never let them widen the page. On #main, not
+ * body, because body overflow would move to the viewport, where clip acts as hidden.
+ */
+#main {
+  overflow-x: clip;
+}
