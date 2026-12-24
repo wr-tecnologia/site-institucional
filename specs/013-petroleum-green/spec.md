@@ -35,15 +35,16 @@ A developer opening `brand/` finds the same identity as the design project: logo
 
 ## Requirements
 
-- **FR-001**: Dark tokens become: bg `#16292B`, surface `#1A2F31`, card `#1D3537`, ink `#F3F7F5`, ink-2 `#B4C8C4`, muted `#9BB5B0`, subtle `#8FAAA6`, primary and focus `#A9D3C8`, tag `#B4C8C4`, tag background/line `rgb(63 127 117 / 0.18 | 0.4)`, line `rgb(243 247 245 / 0.09)`, control `#6F8E89`, header `rgb(22 41 43 / 0.85)`, brand shadow from `rgb(47 95 97 / x)`. Success and Juntos colours stay.
+- **FR-001**: Dark tokens become: bg `#16292B`, surface `#1A2F31`, card `#1D3537`, ink `#F3F7F5`, ink-2 `#B4C8C4`, muted `#9BB5B0`, subtle `#8FAAA6`, primary `#86BBAE` (the guide's eyebrow green: sage `#A9D3C8` sits at 1.07:1 against ink-2, so accents would merge with body text), focus `#A9D3C8`, tag `#B4C8C4`, tag background/line `rgb(63 127 117 / 0.18 | 0.4)`, line `rgb(243 247 245 / 0.09)`, control `#6F8E89`, header `rgb(22 41 43 / 0.85)`, brand shadow `rgb(63 127 117 / 0.35)` (a visible green glow under filled buttons). Success and Juntos colours stay.
 - **FR-002**: Gradients: `bg-brand` and `bg-action` = `linear-gradient(135deg, #2F5F61, #3F7F75)`; `text-brand` and the hero mark = `#7FB5A8 → #A9D3C8`.
-- **FR-003**: Hero glow uses `rgb(63 127 117 / 0.20)`; card shadows use `rgb(22 41 43 / x)`; the final CTA white button text uses `#2F5F61`.
+- **FR-003**: Hero glow uses `rgb(63 127 117 / 0.20)`; card shadows use `rgb(6 14 15 / x)` (the map's `rgb(22 41 43)` equals the page colour and would vanish); the final CTA white button text uses `#2F5F61`. Filled buttons get a 1 px inset sage outline (`rgb(169 211 200 / 0.25)`) so they stay easy to pick out against the page (the gradient is 2.1–3.2:1 against bg; not a WCAG failure because the label identifies the control).
 - **FR-004**: `theme-color` is `#16292B` in all three root layouts.
 - **FR-005**: Favicon (`src/app/icon.png`, 192 px) and Apple icon (180 px) are regenerated from the new `wr-icon-1024.png`; Open Graph images are regenerated with the new palette.
 - **FR-006**: Every text colour keeps WCAG 2.2 AA contrast (≥ 4.5:1 on bg, surface and card; white on both ends of the action gradient ≥ 4.5:1); the language-switch border keeps ≥ 3:1.
 - **FR-007**: `brand/` PNGs are replaced by the green versions from the design project; `brand/identidade-visual.html` and `brand/prototipo-site.html` are recoloured with the owner's map, including the PT/EN button gradient in the prototype script.
 - **FR-008**: The gold `#F0C27A` is reserved for small details; this feature does not add new uses of it on the site.
-- **FR-009**: A test fails if any purple brand value from the old palette reappears in `src/` or in the served CSS.
+- **FR-009**: A test fails if any old purple value (hex any case, `rgb(r g b` and `r,g,b` forms, including values outside the owner's map such as `#6a48f0`, `#a51fe6`, `#5b1aa8`, `#d36bff`, `#0e0b1f`, `#9a93b5`, `#7c7599`, `20 18 42`, `10 8 22`, `244 242 255`) reappears in `src/`, `scripts/`, `brand/*.html` or the built `out/**/*.css`. The test asserts it scanned at least one file per location and that its pattern matches a planted sample.
+- **FR-010**: Constitution Principle IV names the brand gradient; it is amended to `#2F5F61 → #3F7F75` (MINOR bump: a value inside a principle changes, the principle stays).
 
 ## Success Criteria
 
