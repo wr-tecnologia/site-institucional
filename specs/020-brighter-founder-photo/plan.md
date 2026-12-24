@@ -6,3 +6,7 @@
 - Check the result visually (face fully inside the frame) and with the unit tests.
 - Decision 050 in `docs/decisions.md` (same script as 032/044, source with corrected light).
 - No code, copy or constitution change.
+
+## Constitution Check
+
+No principle affected: same asset pipeline (decision 032), no new colours, copy or code.

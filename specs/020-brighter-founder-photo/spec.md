@@ -19,7 +19,7 @@ The About section shows the new, brighter photo in the same frame, in both theme
 ### Edge Cases
 
 - The source is square; the centre crop removes only the sides (background and shoulders), since the face is centred.
-- The site is not live yet, so the file keeps its name (no cache busting needed, decision 044).
+- The site is not live yet (the deploy job is still skipped: no AWS variables), so the file keeps its name (no cache busting needed, decision 044).
 
 ## Requirements _(mandatory)_
 
@@ -28,4 +28,4 @@ The About section shows the new, brighter photo in the same frame, in both theme
 
 ## Success Criteria _(mandatory)_
 
-- **SC-001**: 760×880, at most 100 KB, no metadata; the face is visibly brighter than in the previous file.
+- **SC-001**: 760×880, at most 100 KB, no metadata; the mean luminance of the face region is higher than in the previous file (measured at implementation), and a before/after is shown to the owner.
