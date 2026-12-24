@@ -122,16 +122,18 @@ export const pt: Dictionary = {
   },
   about: {
     eyebrow: 'QUEM ESTÁ POR TRÁS',
-    role: 'Fundador & CEO · Desenvolvedor de software',
+    role: 'Fundador & CEO · Engenheiro de software',
     bio1Pre: 'À frente da WR Tecnologia está Wesley Ribeiro, ',
-    bio1Post: ' anos, natural de João Pessoa (PB) e formado em Ciência da Computação pela UFPB.',
+    bio1Post:
+      ' anos, natural de João Pessoa (PB) e formado em Ciência da Computação pela Universidade Federal da Paraíba (UFPB).',
     bio2: 'São mais de 6 anos atuando em times de alto desempenho, resolvendo problemas de grande escala e liderando equipes de desenvolvimento. É essa bagagem que a WR aplica em cada projeto sob medida.',
     photoAlt: 'Foto de Wesley Ribeiro',
   },
   clients: {
     eyebrow: 'CLIENTES',
     title: 'Empresas que confiam na\u00a0WR',
-    subtitle: 'Clientes no Brasil e nos Estados Unidos.',
+    countriesLabel: 'Clientes em dois países',
+    countryBr: 'Brasil',
     marquee: { label: 'Clientes da WR', pause: 'Pausar animação' },
     countryUs: { short: 'EUA', full: 'Estados Unidos' },
   },
