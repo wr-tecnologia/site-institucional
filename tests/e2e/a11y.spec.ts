@@ -15,9 +15,10 @@ for (const { name, path } of pages) {
     test(`${name} has no WCAG A/AA violations in the ${theme} theme`, async ({ page }) => {
       // Reduced motion shows the final state of the one-shot hero animation (its base style), so
       // axe measures final colors instead of a card halfway through its fade-in.
+      // The dark run uses a light device: it must still get (and pass on) the dark default.
       if (theme === 'light')
         await page.addInitScript(() => localStorage.setItem('wr-theme', 'light'))
-      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' })
       await page.goto(path)
       const results = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
       expect(

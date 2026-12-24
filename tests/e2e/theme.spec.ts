@@ -77,8 +77,10 @@ test.describe('theme', () => {
   })
 
   test('the light choice survives the language switch', async ({ page }) => {
-    await saveLight(page)
+    // Choose light with the button (stored once), then navigate: nothing re-seeds the storage.
     await page.goto(localePath('pt'))
+    await toggle(page).filter({ visible: true }).click()
+    await expectTheme(page, 'light')
     const menu = page.locator('button[aria-controls="mobile-menu"]')
     if (await menu.isVisible()) await menu.click()
     await page.getByRole('link', { name: 'EN – English' }).filter({ visible: true }).click()
@@ -87,7 +89,8 @@ test.describe('theme', () => {
   })
 
   test('the 404 page honours a saved light choice', async ({ page }) => {
-    await saveLight(page)
+    await page.goto(localePath('pt'))
+    await toggle(page).filter({ visible: true }).click()
     await page.goto('/does-not-exist/')
     await expectTheme(page, 'light')
   })
