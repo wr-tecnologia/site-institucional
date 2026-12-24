@@ -1,4 +1,11 @@
 <!--
+Sync Impact Report — 4.0.1 (feature 019)
+- Wording: Technology and Infrastructure Constraints — the AWS infrastructure is managed with
+  Terraform in `wr-tecnologia/wr-infra`; infrastructure changes go there. No rule changed meaning.
+- PATCH.
+- Docs: docs/decisions.md (049), docs/deploy.md, README.
+-->
+<!--
 Sync Impact Report — 4.0.0 (feature 016)
 - Redefined: IV. Brand Fidelity — the initial theme follows the visitor's device (light or dark),
   dark is the fallback (no preference, no JavaScript), and the header button choice persists and
@@ -122,7 +129,8 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Stack: Next.js (App Router) with TypeScript, Tailwind CSS, `next/font`, ESLint, Playwright.
   Latest stable versions at the time of each feature.
 - Hosting: private S3 bucket behind CloudFront (OAC, HTTPS via ACM); DNS stays on Cloudflare in
-  DNS-only mode; deploy from GitHub Actions with OIDC.
+  DNS-only mode; deploy from GitHub Actions with OIDC. The infrastructure is managed with Terraform
+  in the `wr-tecnologia/wr-infra` repository; this repository only ships the built files.
 - Images use `next/image` with `images.unoptimized` (required by static export) and are
   pre-optimized in the repository.
 - Every locale page ships canonical URL, `hreflang` alternates and Open Graph image; the build
@@ -132,7 +140,7 @@ Rationale: a small static site should stay small and easy to explain in an inter
   index, trailing slash, canonical host); it holds no business logic.
 - No Docker: there is no server to package (recorded in `docs/decisions.md`).
 - The agent MUST NOT create or change AWS resources, DNS records, secrets or real `.env` files.
-  Infrastructure changes are documented for the maintainer to apply.
+  Infrastructure changes go to the `wr-infra` repository and are applied by the maintainer.
 
 ## Development Workflow and Quality Gates
 
@@ -162,4 +170,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 4.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24
+**Version**: 4.0.1 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24

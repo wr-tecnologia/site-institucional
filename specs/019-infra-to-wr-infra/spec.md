@@ -2,7 +2,7 @@
 
 **Feature Branch**: `019-infra-to-wr-infra`
 **Created**: 2026-12-24
-**Status**: Draft
+**Status**: Implemented
 **Input**: Owner: "The site's AWS infrastructure moves to a separate repository (wr-tecnologia/wr-infra), managed with Terraform. Remove the infra/ folder from this repository and adjust what depends on it: delete tests/unit/url-handler.test.mjs and tests/unit/infra-files.test.mjs; in scripts/serve-headers.mjs keep the security headers inside the script (copy the values from response-headers-policy.json) so local testing keeps working; in docs/deploy.md, docs/decisions.md and README.md replace the manual step-by-step with a note that the infra lives in wr-infra and this repository only deploys the files (build → S3 → CloudFront invalidation). Keep specs/002-aws-deploy as history, with a note at the top saying it was superseded. Run lint, tests and build at the end."
 
 ## User Scenarios & Testing _(mandatory)_

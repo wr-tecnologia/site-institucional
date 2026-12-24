@@ -84,6 +84,8 @@ Uma entrada por decisão relevante: contexto, decisão, alternativas e consequê
 
 ## 007 — Infra da AWS criada à mão primeiro, Terraform depois
 
+> **Substituída pela decisão 049:** a infraestrutura agora é mantida com Terraform no repositório `wr-tecnologia/wr-infra`.
+
 **Contexto:** o Wesley quer usar Terraform na WR no futuro, mas ainda está aprendendo. Na entrevista ele precisa saber explicar cada peça da infraestrutura.
 
 **Decisão:** o primeiro deploy é feito à mão pelo console da AWS, seguindo um passo a passo documentado em `docs/deploy.md` (S3, CloudFront, OAC, ACM, CloudFront Function, IAM com OIDC e DNS no Cloudflare). Depois, como projeto de estudo separado, essa mesma infraestrutura é reescrita em Terraform e importada (`terraform import`).
@@ -308,9 +310,11 @@ _(As cores desta decisão eram da marca roxa; a decisão 043 troca tudo pelo ver
 
 ## 025 — Login na AWS por OIDC, preso ao ambiente `production` e à branch `main`
 
+> **Implementação movida para o `wr-infra` (decisão 049).** A regra continua valendo: a role confia só no ambiente `production`, que só aceita a `main`.
+
 **Contexto:** guardar uma chave da AWS no GitHub é o jeito mais comum de vazar acesso.
 
-**Decisão:** o GitHub prova a identidade a cada execução (OIDC) e recebe uma credencial de uma hora. A role `wr-site-deploy` só aceita o `sub` `repo:wr-tecnologia/site-institucional:environment:production`. O ambiente `production` só aceita a branch `main` (regra configurada no GitHub, passo 9 do `docs/deploy.md`). A role só pode listar, ler, gravar e apagar arquivos daquele bucket e invalidar aquela distribuição.
+**Decisão:** o GitHub prova a identidade a cada execução (OIDC) e recebe uma credencial de uma hora. A role `wr-site-deploy` só aceita o `sub` `repo:wr-tecnologia/site-institucional:environment:production`. O ambiente `production` só aceita a branch `main` (regra configurada no GitHub, seção "Ambiente `production`" do `docs/deploy.md`). A role só pode listar, ler, gravar e apagar arquivos daquele bucket e invalidar aquela distribuição.
 
 **Alternativas:** chave de acesso nos secrets (proibida pela spec); confiar na branch (`ref:refs/heads/main`) em vez do ambiente (não cobriria a execução manual e perderia o histórico de deploys do ambiente).
 
@@ -349,6 +353,8 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 ## 028 — CloudFront Function só normaliza URLs (constituição 1.0.1)
 
+> **Implementação movida para o `wr-infra` (decisão 049).** A regra continua valendo; `infra/cloudfront/url-handler.js` e seus testes saíram deste repositório.
+
 **Contexto:** o S3 privado não entende `/pt/` como `/pt/index.html`. A constituição dizia que a função "só reescreve URLs de pasta para index.html", mas o site também precisa adicionar a barra final e mandar `www` para o domínio principal.
 
 **Decisão:** a função `infra/cloudfront/url-handler.js` faz três coisas: `www` → domínio sem `www` (301), `/pt/` → `/pt/index.html`, e `/pt` → `/pt/` (301), mantendo a query string. A constituição passou para a versão 1.0.1, com o texto "só normaliza URLs (índice de pasta, barra final, domínio canônico)". O código tem testes unitários com `node --test`.
@@ -360,6 +366,8 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 ---
 
 ## 029 — Bucket com versionamento e só 404 mapeado para a página de erro
+
+> **Implementação movida para o `wr-infra` (decisão 049).** A regra continua valendo.
 
 **Contexto:** um arquivo apagado por engano não tem volta sem versionamento. E, com OAC, o S3 responde 403 para arquivo inexistente se o CloudFront não puder listar o bucket.
 
@@ -373,7 +381,9 @@ A ordem é: primeiro tudo sobe sem apagar nada (estáticos, depois arquivos, dep
 
 ## 030 — Arquivos de infraestrutura no repositório, com placeholders
 
-**Contexto:** a infraestrutura é criada à mão (decisão 008), mas as políticas precisam ser revisadas e testadas como código.
+> **Substituída pela decisão 049:** a pasta `infra/` e os testes dela saíram deste repositório.
+
+**Contexto:** a infraestrutura é criada à mão (decisão 007), mas as políticas precisam ser revisadas e testadas como código.
 
 **Decisão:** tudo que o runbook manda colar fica em `infra/`, com placeholders no formato `<<ACCOUNT_ID>>`, `<<BUCKET_NAME>>`, `<<DISTRIBUTION_ID>>`. Testes unitários garantem que os JSON são válidos, que só esses placeholders existem, que a role só tem as seis permissões previstas e que o `serve.json` local manda os mesmos headers que o CloudFront.
 
@@ -612,3 +622,17 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - O endereço registrado (Av. Paulista, em São Paulo, que é endereço fiscal) **não** aparece; o rodapé continua com João Pessoa.
 - **Alternativas:** colocar o endereço completo (expõe um endereço que não é onde a empresa atende); dados estruturados (JSON-LD) com `legalName` e `taxID`, que podem vir numa feature futura.
 - **Consequência:** fecha as perguntas de razão social, rótulo dos países e autorização das logos, que o Wesley respondeu na mesma mensagem.
+
+## 049 — Infraestrutura da AWS no repositório `wr-infra`, com Terraform
+
+- **Contexto:** o Wesley decidiu manter a infraestrutura da AWS do site num repositório separado, `wr-tecnologia/wr-infra`, gerenciado com Terraform. Até aqui, este repositório guardava as políticas e a função de URL em `infra/` e um passo a passo para criar tudo à mão no console (decisões 007 e 030).
+- **Decisão:**
+  - **O que saiu:** a pasta `infra/` e os testes `url-handler.test.mjs` e `infra-files.test.mjs`.
+  - **O que este repositório faz agora:** só publica os arquivos (build → `aws s3 sync` → invalidação do CloudFront → checagem do site no ar). O job de deploy do CI não mudou: ele só precisa das cinco variáveis do ambiente `production`.
+  - **Cabeçalhos de segurança:** os valores agora ficam dentro de `scripts/serve-headers.mjs`, copiados da política do CloudFront. O `serve.json` continuou idêntico, e um teste novo (`serve-headers.test.mjs`) reprova se ele ficar diferente do script.
+  - **`docs/deploy.md`:** virou uma nota curta. Ela diz onde fica a infra, o que o deploy faz, as variáveis, o rollback, os problemas comuns e **o que o `wr-infra` precisa entregar**: o `sub` exato da trust policy, as seis permissões da role e o comportamento do CloudFront (índice de pasta, `/pt` → `/pt/`, `www` → domínio sem `www`, HTTP → HTTPS, 404 e headers).
+  - **Decisões antigas:** 007 e 030 ficam marcadas como substituídas. 025, 028 e 029 continuam valendo, só a implementação mudou de lugar. A spec 002 fica como histórico, com uma nota no topo. A constituição foi para a 4.0.1.
+- **Alternativas:**
+  - Manter `infra/` aqui com Terraform: mistura o site com a infraestrutura de toda a WR.
+  - Manter o passo a passo manual: era o plano de estudo (decisão 007), agora feito direto em Terraform.
+- **Consequência:** os testes da função de URL e das políticas IAM devem ser refeitos no `wr-infra`. Os headers de segurança existem em dois lugares (o script daqui e o Terraform de lá), e quem mudar um precisa mudar o outro; o comentário no script e o `docs/deploy.md` avisam isso.
