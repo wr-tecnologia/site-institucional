@@ -640,7 +640,7 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 ## 050 — Foto do fundador com luz corrigida no rosto
 
 - **Contexto:** o Wesley editou a foto de perfil para deixar o rosto mais claro ("Foto de perfil - LinkedIn - luz corrigida.jpg", 1060×1060, mesma pose e fundo da foto da decisão 044).
-- **Decisão:** a foto passou pelo mesmo script das decisões 032 e 044 (`npm run photo:founder`): corte central na proporção do quadro (380:440), 760×880, WebP sem metadados, 26,4 KB. Como a foto é quadrada, o corte tira só 60 px de cada lado (fundo e ombros); o rosto continua inteiro. A luminância média da região do rosto subiu de 79,5 para 82,6 (escala de 0 a 255). O nome do arquivo continua o mesmo, porque o site ainda não está no ar (o deploy segue pulado, sem as variáveis da AWS).
+- **Decisão:** a foto passou pelo mesmo script das decisões 032 e 044 (`npm run photo:founder`): corte central na proporção do quadro (380:440), 760×880, WebP sem metadados, 26,4 KB. Como a foto é quadrada, o corte tira só 60 px de cada lado (fundo e ombros); o rosto continua inteiro. A luminância média do rosto (recorte x 250–510, y 260–560 da imagem de 760×880, em tons de cinza) subiu de 121,8 para 132,9, uns 9% (escala de 0 a 255). O nome do arquivo continua o mesmo, porque o site ainda não está no ar (o deploy segue pulado, sem as variáveis da AWS).
 - **Alternativas:** clarear mais a foto no próprio script (mexer na edição do Wesley sem pedir); trocar o nome do arquivo para furar cache (desnecessário antes do lançamento).
-- **Consequência:** a diferença é sutil, como na edição original. Se o Wesley quiser o rosto ainda mais claro, o ajuste deve ser feito na edição da foto, e o script roda de novo.
+- **Consequência:** o rosto fica mais claro e mais quente, com o mesmo enquadramento. Se o Wesley quiser o rosto ainda mais claro, o ajuste deve ser feito na edição da foto, e o script roda de novo.
 
