@@ -602,5 +602,5 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - O HTML gerado já vem com o estado inicial escondido. Por isso o CSS mostra tudo na hora quando não há JavaScript, na impressão e para quem pediu menos movimento no sistema (regra `!important` em `[data-reveal]`). Assim o servidor e o navegador desenham o mesmo HTML, sem erro de hidratação.
   - Não animam: o topo (que já tem a animação própria), o cabeçalho, o título de Serviços (pode estar na primeira tela) e a faixa de logos (já se move, e o botão de pausa nunca pode ficar invisível).
 - **Alternativas:** animações por rolagem só com CSS (`animation-timeline`), que não precisam de biblioteca mas ainda não funcionam no Firefox e não são o que o Wesley pediu; GSAP, mais pesada e com licença própria.
-- **Consequência:** mais JavaScript na página (medido no fim da feature); o Lighthouse no CI continua exigindo 95+.
+- **Consequência:** a página ganhou cerca de 32 KB de JavaScript comprimido (229 KB contra 197 KB, somando todos os arquivos JS do build), um pouco acima dos 25 KB estimados. O Lighthouse no CI continua exigindo 95+ no celular, e é ele quem garante que isso não pesou. Todos os testes rodam por padrão com "menos movimento"; os que conferem animação pedem o movimento explicitamente.
 
