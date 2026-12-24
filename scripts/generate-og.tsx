@@ -41,11 +41,11 @@ async function main() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 80,
-          background: '#0a0816',
+          background: '#16292b',
           backgroundImage:
-            'radial-gradient(circle at 92% 0%, rgba(124,92,252,0.45), rgba(10,8,22,0) 60%)',
+            'radial-gradient(circle at 92% 0%, rgba(63,127,117,0.45), rgba(22,41,43,0) 60%)',
           fontFamily: 'Sora',
-          color: '#f4f2ff',
+          color: '#f3f7f5',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
@@ -57,14 +57,14 @@ async function main() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              backgroundImage: 'linear-gradient(135deg, #7c5cfc, #c13bff)',
+              backgroundImage: 'linear-gradient(135deg, #2f5f61, #3f7f75)',
             }}
           >
             <Mark size={64} />
           </div>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             <span style={{ fontSize: 40, lineHeight: 1 }}>WR</span>
-            <span style={{ fontSize: 18, letterSpacing: 8, color: '#a58dff', marginTop: 6 }}>
+            <span style={{ fontSize: 18, letterSpacing: 8, color: '#86bbae', marginTop: 6 }}>
               TECNOLOGIA
             </span>
           </div>
@@ -81,7 +81,7 @@ async function main() {
           <span>{t.hero.headlinePre.trim()}</span>
           <span
             style={{
-              backgroundImage: 'linear-gradient(90deg, #a58dff, #d36bff)',
+              backgroundImage: 'linear-gradient(90deg, #7fb5a8, #a9d3c8)',
               backgroundClip: 'text',
               color: 'transparent',
             }}
@@ -90,7 +90,7 @@ async function main() {
           </span>
           <span>{t.hero.headlinePost.trim()}</span>
         </div>
-        <span style={{ fontSize: 28, color: '#a99fe0' }}>wrtecnologia.app</span>
+        <span style={{ fontSize: 28, color: '#9bb5b0' }}>wrtecnologia.app</span>
       </div>,
       {
         width: WIDTH,

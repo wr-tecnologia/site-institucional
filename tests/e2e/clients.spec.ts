@@ -189,7 +189,7 @@ test.describe('client logo strip without JavaScript', () => {
     await expect(track(page)).toHaveCSS('animation-name', 'none')
     await expect(strip(page).getByRole('button')).toBeHidden()
     await expect(strip(page).locator('ul[aria-hidden="true"]')).toBeHidden()
-    const darkMuted = 'rgb(169, 159, 224)'
+    const darkMuted = 'rgb(155, 181, 176)'
     for (const logo of await strip(page).locator('.client-logo').all()) {
       await expect(logo).toHaveCSS('background-color', darkMuted)
       await expect(logo).not.toHaveCSS('mask-image', 'none')

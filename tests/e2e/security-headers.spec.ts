@@ -1,6 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
 
-import { en } from '../../src/i18n/dictionaries/en'
 import { pt } from '../../src/i18n/dictionaries/pt'
 import { localePath } from './helpers'
 

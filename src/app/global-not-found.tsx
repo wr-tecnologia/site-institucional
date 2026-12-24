@@ -12,7 +12,7 @@ const pt = getDictionary('pt')
 const en = getDictionary('en')
 
 /** Single dark theme (feature 012): browser UI, form controls and scrollbars match it. */
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#0a0816' }
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#16292b' }
 
 export const metadata: Metadata = {
   title: `${pt.notFound.title} · WR Tecnologia`,

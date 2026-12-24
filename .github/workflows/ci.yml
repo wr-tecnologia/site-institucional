@@ -76,6 +76,11 @@ jobs:
       - name: Build (static export)
         run: npm run build
 
+      - name: No purple in the built site
+        run: node --test tests/unit/no-purple.test.mjs
+        env:
+          REQUIRE_BUILD: '1'
+
       # The deploy job publishes exactly this build, the one the tests below check.
       - name: Upload build for deploy
         if: github.event_name != 'pull_request'
