@@ -10,23 +10,30 @@ type ThemeToggleProps = {
 }
 
 /**
- * Switches between the dark default (no data-theme attribute) and the light theme (feature 015).
+ * Switches between the dark and light themes and remembers the choice (features 015 and 016).
  * The accessible name comes from whichever label is visible for the current theme (CSS keyed on
  * html[data-theme]), so it is right before React hydrates. Hidden without JavaScript.
  */
+type Theme = keyof typeof THEME_COLOR
+
+function syncMetas(theme: Theme) {
+  document
+    .querySelectorAll('meta[name="theme-color"]')
+    .forEach((meta) => meta.setAttribute('content', THEME_COLOR[theme]))
+  document
+    .querySelectorAll('meta[name="color-scheme"]')
+    .forEach((meta) => meta.setAttribute('content', theme))
+}
+
 export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
   const toggle = () => {
     const root = document.documentElement
     const next = root.dataset.theme === 'light' ? 'dark' : 'light'
-    if (next === 'light') root.dataset.theme = 'light'
-    else root.removeAttribute('data-theme')
-    // React can append a second copy of these metas after hydration: keep every copy in sync.
-    document
-      .querySelectorAll('meta[name="theme-color"]')
-      .forEach((meta) => meta.setAttribute('content', THEME_COLOR[next]))
-    document
-      .querySelectorAll('meta[name="color-scheme"]')
-      .forEach((meta) => meta.setAttribute('content', next))
+    root.dataset.theme = next
+    // Marks an explicit choice, so a later device change no longer overrides it (even when storage
+    // is blocked and the choice cannot be saved).
+    root.dataset.themeChosen = ''
+    syncMetas(next)
     try {
       localStorage.setItem(THEME_STORAGE_KEY, next)
     } catch {

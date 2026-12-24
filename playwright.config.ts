@@ -11,6 +11,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: 'on-first-retry',
+    // The site starts in the device's theme (feature 016); most checks expect the dark theme.
+    colorScheme: 'dark',
   },
   projects: [
     {

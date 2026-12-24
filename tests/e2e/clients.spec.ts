@@ -129,7 +129,6 @@ for (const locale of ['pt', 'en'] as const) {
 
 test.describe('client logo strip colour', () => {
   test('uses one muted colour for every logo', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' })
     await page.goto(localePath('pt'))
     const { muted, colours, count, unmasked } = await paintedColours(page)
     expect(count).toBe(ORDER.length * 2)
@@ -241,7 +240,7 @@ test.describe('bigger strip and hidden pause control (feature 007)', () => {
   })
 
   test('the pause button appears only for keyboard focus and while paused', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'no-preference' })
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(localePath('pt'))
     const button = strip(page).getByRole('button', { name: pt.clients.marquee.pause })
     expect((await button.boundingBox())?.width).toBeLessThanOrEqual(2)
