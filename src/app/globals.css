@@ -437,3 +437,21 @@
   --band-glow: var(--color-juntos-soft);
   --band-glow-at: 10% 30%;
 }
+
+/*
+ * Scroll reveals (feature 017): Motion renders the hidden start inline. Without JavaScript, when
+ * printing and for reduced motion the content shows in its final state; !important beats both the
+ * inline style and Motion's animations.
+ */
+html.no-js [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+@media print, (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

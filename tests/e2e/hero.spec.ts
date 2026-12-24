@@ -56,6 +56,7 @@ test.describe('hero visual', () => {
   }
 
   test('animates once, without looping', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
     await page.goto(localePath('pt'))
     const animations = await page.evaluate(() =>
       ['.hero-card', '.hero-mark path', '.hero-underline'].map((selector) => {

@@ -595,3 +595,12 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 - **Alternativas:** emoji de bandeira (não funciona no Windows); manter "Clientes no Brasil e nos Estados Unidos" com bandeiras no meio da frase (fica poluído e quebra mal no celular); sem JavaScript seguir o aparelho via CSS (exigiria duplicar todas as cores do tema claro).
 - **Consequência:** a pergunta "qual tema fica" foi encerrada: ficam os dois.
 
+## 047 — Animações ao rolar com a biblioteca Motion
+
+- **Contexto:** o Wesley pediu animações modernas conforme a página rola, usando uma biblioteca comum em Next/React. A constituição pede um motivo registrado para cada dependência nova.
+- **Decisão:** usar a **Motion** (`motion`, antiga Framer Motion), a biblioteca de animação mais usada com React. Ela entra enxuta: `LazyMotion` com só os recursos de animação do DOM (`domAnimation`) e os componentes `m`. Um componente `Reveal` faz os blocos subirem 24 px e aparecerem quando cerca de 20% deles entra na tela, uma vez só; itens pequenos também saem de um leve desfoque, e a foto e o celular do Juntos crescem de 96% a 100%.
+  - O HTML gerado já vem com o estado inicial escondido. Por isso o CSS mostra tudo na hora quando não há JavaScript, na impressão e para quem pediu menos movimento no sistema (regra `!important` em `[data-reveal]`). Assim o servidor e o navegador desenham o mesmo HTML, sem erro de hidratação.
+  - Não animam: o topo (que já tem a animação própria), o cabeçalho, o título de Serviços (pode estar na primeira tela) e a faixa de logos (já se move, e o botão de pausa nunca pode ficar invisível).
+- **Alternativas:** animações por rolagem só com CSS (`animation-timeline`), que não precisam de biblioteca mas ainda não funcionam no Firefox e não são o que o Wesley pediu; GSAP, mais pesada e com licença própria.
+- **Consequência:** mais JavaScript na página (medido no fim da feature); o Lighthouse no CI continua exigindo 95+.
+
