@@ -40,9 +40,10 @@ The Playwright server still sends the same security headers as production, so th
 - **FR-002**: `scripts/serve-headers.mjs` defines the production header values itself (CSP without `upgrade-insecure-requests` locally, no HSTS locally, as today) and `serve.json` stays byte-identical.
 - **FR-003**: New `tests/unit/serve-headers.test.mjs` checks `serve.json` matches the script's output and that the CSP keeps the expected directives.
 - **FR-004**: `docs/deploy.md` is rewritten as a short Portuguese note (infra in wr-infra, deploy flow, variables, rollback, live check); `README.md` and the CI comments/notices updated.
-- **FR-005**: Decision 049 added; decisions 007, 028, 029 and 030 get a "superseded by 049" line; `docs/open-questions.md` "Conta AWS" item points to wr-infra.
-- **FR-006**: `specs/002-aws-deploy/spec.md` and `plan.md` get a superseded note at the top; nothing else in 002 changes.
-- **FR-007**: Constitution 4.0.1: the hosting section says the infrastructure is managed in `wr-tecnologia/wr-infra` with Terraform.
+- **FR-005**: Decision 049 added; decisions 007 and 030 get a "superseded by 049" line; 025, 028 and 029 (still true in production) get "implementation moved to wr-infra (049)"; the wrong "decisão 008" references to the Terraform study become 007; `docs/open-questions.md` "Conta AWS" item points to wr-infra.
+- **FR-006**: `specs/002-aws-deploy/spec.md`, `plan.md` and `quickstart.md` get a superseded note at the top; nothing else in 002 changes.
+- **FR-007**: Constitution 4.0.1: the hosting section says the infrastructure is managed in `wr-tecnologia/wr-infra` with Terraform, and "infrastructure changes are documented for the maintainer to apply" becomes "infrastructure changes go to wr-infra, applied by the maintainer".
+- **FR-008**: `docs/deploy.md` keeps, as the contract wr-infra must meet: the role trust `sub` `repo:wr-tecnologia/site-institucional:environment:production` and audience; exactly six role actions; the `production` environment rule allowing only `main` (and why); what CloudFront must do (folder index, `/pt` → `/pt/`, `www` → apex, HTTP → HTTPS, 404 page, security headers); the deploy-side troubleshooting rows; the rollback caveats (7-day artifact, queued run discarded).
 
 ## Success Criteria _(mandatory)_
 
