@@ -608,8 +608,7 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 ## 048 — Razão social e CNPJ no rodapé
 
 - **Contexto:** o Wesley pediu razão social e CNPJ no site e disse que estavam no Google Drive dele.
-- **Decisão:** usar os dados da Certidão de Inteiro Teor da Junta Comercial e dos contratos: **WR Tecnologia Ltda.**, CNPJ **49.613.025/0001-50**. Ficam em `site.company` e aparecem na linha de baixo do rodapé: "© ano WR Tecnologia Ltda. · CNPJ 49.613.025/0001-50". "Ltda." com ponto, que é a abreviação usual de "Limitada". "CNPJ" e o número nunca se separam em linhas diferentes. O rótulo "CNPJ" vem do dicionário e tem uma explicação ao passar o mouse (em inglês: "Brazilian company registry number").
+- **Decisão:** usar os dados da Certidão de Inteiro Teor da Junta Comercial e dos contratos: **WR Tecnologia Ltda.**, CNPJ **49.613.025/0001-50**. Ficam em `site.company` e aparecem na linha de baixo do rodapé: "© ano WR Tecnologia Ltda. · CNPJ 49.613.025/0001-50". "Ltda." com ponto, que é a abreviação usual de "Limitada". "CNPJ" e o número nunca se separam em linhas diferentes. O rótulo "CNPJ" vem do dicionário, tem sublinhado pontilhado com a explicação ao passar o mouse e a mesma explicação escondida para leitores de tela (em inglês: "Brazilian company registry number").
   - O endereço registrado (Av. Paulista, em São Paulo, que é endereço fiscal) **não** aparece; o rodapé continua com João Pessoa.
 - **Alternativas:** colocar o endereço completo (expõe um endereço que não é onde a empresa atende); dados estruturados (JSON-LD) com `legalName` e `taxID`, que podem vir numa feature futura.
 - **Consequência:** fecha as perguntas de razão social, rótulo dos países e autorização das logos, que o Wesley respondeu na mesma mensagem.
-

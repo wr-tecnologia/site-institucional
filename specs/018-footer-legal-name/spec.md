@@ -2,7 +2,7 @@
 
 **Feature Branch**: `018-footer-legal-name`
 **Created**: 2026-12-24
-**Status**: Draft
+**Status**: Implemented
 **Input**: Owner: "the legal name and CNPJ are in my Google Drive". Source: the Junta Comercial certificate (Certidão de Inteiro Teor) and the service contracts: **WR TECNOLOGIA LTDA**, CNPJ **49.613.025/0001-50**.
 
 ## User Scenarios & Testing _(mandatory)_

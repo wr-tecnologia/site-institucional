@@ -95,10 +95,10 @@ export function Footer({ t }: { t: Dictionary }) {
           <p>
             © <LiveYear buildYear={new Date().getFullYear()} /> {site.company.legalName} ·{' '}
             <span className="whitespace-nowrap" data-testid="cnpj">
-              <abbr title={f.cnpjTitle} className="no-underline">
+              <abbr title={f.cnpjTitle} className="cursor-help underline decoration-dotted">
                 {f.cnpjLabel}
-              </abbr>{' '}
-              {site.company.cnpj}
+              </abbr>
+              <span className="sr-only"> ({f.cnpjTitle})</span> {site.company.cnpj}
             </span>
           </p>
           <p>
