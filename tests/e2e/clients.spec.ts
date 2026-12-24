@@ -15,7 +15,6 @@ const ORDER = [
   'mr.print',
   'Ampliz',
   'Ticto',
-  'CargoBR',
   'Grupo Invisto',
   'FineWolf',
 ]
@@ -325,6 +324,7 @@ test.describe('clients title keeps "WR" on its line (feature 007)', () => {
       await expect(
         page.getByRole('heading', {
           name: dictionaries[locale].clients.title.replace('\u00a0', ' '),
+          exact: true,
         }),
       ).toHaveCount(1)
       await expect(title.locator('svg[aria-hidden="true"]')).toHaveCount(1)

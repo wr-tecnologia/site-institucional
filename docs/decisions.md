@@ -590,6 +590,8 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - **Logo no título:** o componente troca o "WR" final do título pela logo (SVG decorativo) e mantém um "WR" só para leitores de tela, então o título falado continua "Empresas que confiam na WR". A logo fica grudada na palavra anterior e usa a cor de destaque de cada tema.
   - **Países:** "Clientes em dois países" seguido de dois selos com bandeira (Brasil, Estados Unidos). Sem preposição no rótulo porque "Clientes em Brasil" seria errado. As bandeiras são arquivos SVG simplificados em `public/flags/` (emoji de bandeira vira letras no Windows) e são decorativas; a constituição ganhou a exceção de cor para logos de clientes e bandeiras.
   - Constituição 4.0.0 (Princípio IV redefinido, VI ajustado).
+  - **CargoBR:** saiu da faixa de clientes a pedido do Wesley, porque não havia logo disponível; o componente continua aceitando nome escrito se um dia faltar uma logo.
+  - A logo WR do título ficou um pouco maior (1,2× a altura da fonte), a pedido do Wesley.
 - **Alternativas:** emoji de bandeira (não funciona no Windows); manter "Clientes no Brasil e nos Estados Unidos" com bandeiras no meio da frase (fica poluído e quebra mal no celular); sem JavaScript seguir o aparelho via CSS (exigiria duplicar todas as cores do tema claro).
 - **Consequência:** a pergunta "qual tema fica" foi encerrada: ficam os dois.
 

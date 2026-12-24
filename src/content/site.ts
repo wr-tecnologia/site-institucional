@@ -74,7 +74,6 @@ export const site: SiteConfig = {
     { name: 'mr.print', logo: '/clients/mrprint.webp', width: 359, height: 96, displayHeight: 39 },
     { name: 'Ampliz', logo: '/clients/ampliz.webp', width: 251, height: 56, displayHeight: 39 },
     { name: 'Ticto', logo: '/clients/ticto.svg', width: 105, height: 30, displayHeight: 45 },
-    { name: 'CargoBR', logo: null, width: 0, height: 0, displayHeight: 33 },
     {
       name: 'Grupo Invisto',
       logo: '/clients/grupo-invisto.webp',

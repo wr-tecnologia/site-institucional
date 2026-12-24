@@ -25,7 +25,7 @@ function TitleWithMark({ title }: { title: string }) {
         {'\u00a0'}
         <span className="sr-only">WR</span>
         <WrMark
-          className="text-primary inline-block h-[1em] w-[1.633em] align-[-0.15em]"
+          className="text-primary inline-block h-[1.2em] w-[1.96em] align-[-0.18em]"
           strokeWidth={20}
         />
       </span>
@@ -49,7 +49,8 @@ export function Clients({ t }: { t: Dictionary }) {
         <p id="clients-countries" className="text-muted text-lg">
           {t.clients.countriesLabel}
         </p>
-        <ul aria-labelledby="clients-countries" className="flex flex-wrap gap-3">
+        {/* role="list": Safari drops list semantics when list-style is none. */}
+        <ul role="list" aria-labelledby="clients-countries" className="flex flex-wrap gap-3">
           {countries.map((country) => (
             <li
               key={country.flag}

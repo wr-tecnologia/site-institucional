@@ -9,11 +9,6 @@ type ThemeToggleProps = {
   toLightLabel: string
 }
 
-/**
- * Switches between the dark and light themes and remembers the choice (features 015 and 016).
- * The accessible name comes from whichever label is visible for the current theme (CSS keyed on
- * html[data-theme]), so it is right before React hydrates. Hidden without JavaScript.
- */
 type Theme = keyof typeof THEME_COLOR
 
 function syncMetas(theme: Theme) {
@@ -25,6 +20,11 @@ function syncMetas(theme: Theme) {
     .forEach((meta) => meta.setAttribute('content', theme))
 }
 
+/**
+ * Switches between the dark and light themes and remembers the choice (features 015 and 016).
+ * The accessible name comes from whichever label is visible for the current theme (CSS keyed on
+ * html[data-theme]), so it is right before React hydrates. Hidden without JavaScript.
+ */
 export function ThemeToggle({ toDarkLabel, toLightLabel }: ThemeToggleProps) {
   const toggle = () => {
     const root = document.documentElement

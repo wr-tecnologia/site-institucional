@@ -3,7 +3,7 @@
 Decisões de produto que dependem do Wesley.
 
 - [ ] **Preview por PR:** só produção por enquanto (sugestão) ou ambiente de preview por PR?
-- [ ] **Logo que falta (features 006 e 009):** só a CargoBR aparece como nome escrito na faixa de clientes. Mandar o site oficial ou o arquivo (de preferência SVG). As outras vieram dos sites oficiais, dos repositórios do Grupo Elyon e do Grupo Invisto e da imagem do Grupo Kontik que você mandou (decisões 036 e 039).
+- [x] **Logo que falta (features 006 e 009):** a CargoBR saiu da faixa de clientes a pedido do Wesley (feature 016); todas as logos que ficaram são imagens.
 - [ ] **Faixa de clientes (feature 006):** revisar o subtítulo "Clientes no Brasil e nos Estados Unidos." / "Clients in Brazil and the United States." e a etiqueta "EUA"/"USA" na FineWolf (só na faixa; os cards dos grupos saíram na feature 007). Confirmar que cada cliente aceita ter a logo no site (Elyon e Grupo Invisto inclusive, já que mr.print, Ampliz, Grupo Invisto e FineWolf vieram de repositórios internos).
 - [x] **Foto do fundador:** foto nova de perfil (fundo verde-petróleo), publicada na feature 014; a primeira foi `perfil_2.jpg`, na feature 003.
 - [x] **Tema final:** os dois ficam; o site começa no modo do aparelho do visitante e o botão continua (feature 016, decisão 046).
@@ -20,4 +20,3 @@ Decisões de produto que dependem do Wesley.
 - [ ] **Textos em linguagem simples (feature 010):** revisar os textos novos (decisão 040). Confirmar se "6+ anos de atuação no mercado" pode ficar no hero, já que os 6 anos são sua experiência e não a idade da WR.
 
 - [ ] **Rótulo dos países (Clientes):** "Clientes em dois países" / "Clients in two countries" seguido de Brasil e Estados Unidos com bandeiras (feature 016). Revisar o texto.
-- [ ] **Logo da CargoBR:** o link do Econodata bloqueia acesso automatizado e `cargobr.com.br` não responde. Mandar o arquivo da logo.
