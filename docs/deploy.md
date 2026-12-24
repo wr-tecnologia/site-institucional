@@ -70,14 +70,16 @@ saíram daqui e devem ser refeitos no `wr-infra`.
   `cloudfront:GetInvalidation` na distribuição.
 
 **CloudFront e S3**
-- Bucket privado, lido só pelo CloudFront (OAC), com versionamento.
+- Bucket privado, lido só pelo CloudFront (OAC), com `s3:GetObject` **e** `s3:ListBucket`. Sem o
+  `ListBucket`, página inexistente vira 403 em vez de 404.
+- Versionamento ligado, com versões antigas apagadas depois de 30 dias.
 - `/pt/` serve `/pt/index.html` (índice de pasta); `/pt` redireciona (301) para `/pt/`.
 - `www.wrtecnologia.app` redireciona (301) para `wrtecnologia.app`, mantendo caminho e query string.
 - HTTP redireciona para HTTPS.
 - Página inexistente responde **404** com `/404.html`. Um 403 continua 403 (indica problema de
   permissão).
 - Headers de segurança iguais aos de `scripts/serve-headers.mjs`, mais HSTS (1 ano, com
-  subdomínios). Se mudar um lado, mude o outro: os testes locais usam os valores do script.
+  subdomínios, sem `preload`). Se mudar um lado, mude o outro: os testes locais usam os valores do script.
 - A CloudFront Function só normaliza URLs. Nenhuma regra de negócio (a escolha de idioma fica no
   navegador).
 
