@@ -45,7 +45,8 @@ const CHANNELS = [
 const PURPLE = new RegExp(
   [
     `#(?:${HEX.join('|')})\\b`,
-    ...CHANNELS.map(([r, g, b]) => `\\b${r}\\s*[ ,]\\s*${g}\\s*[ ,]\\s*${b}\\b`),
+    // Only inside rgb()/rgba(), so SVG path numbers never match; `_` is Tailwind's space.
+    ...CHANNELS.map(([r, g, b]) => `rgba?\\([\\s_]*${r}[\\s,_]+${g}[\\s,_]+${b}\\b`),
   ].join('|'),
   'i',
 )
@@ -73,27 +74,35 @@ test('the pattern catches every form of the old palette', () => {
     'color: #a58dff;',
     'rgb(124 92 252 / 0.2)',
     'rgba(124,92,252,0.4)',
-    'rgb(20_18_42/0.1)'.replaceAll('_', ' '),
+    'rgb(20 18 42 / 0.1)',
+    'shadow-[0_18px_40px_rgb(20_18_42/0.10)]',
     "themeColor: '#0a0816'",
   ]) {
     assert.match(sample, PURPLE, sample)
   }
   assert.doesNotMatch('#2f5f61 #3F7F75 rgb(63 127 117 / 0.2) #16292b', PURPLE)
+  assert.doesNotMatch('<path d="M10 8 22 L20 18 42" />', PURPLE)
 })
 
 test('no purple in src/ and scripts/', () => {
-  scan(walk(path.join(root, 'src'), ['.ts', '.tsx', '.css']))
+  scan(walk(path.join(root, 'src'), ['.ts', '.tsx', '.css', '.mjs']))
   scan(walk(path.join(root, 'scripts'), ['.ts', '.tsx', '.mjs']))
 })
 
-test('no purple in the brand reference files', () => {
+test('no purple in the brand reference files and public SVGs', () => {
   scan(walk(path.join(root, 'brand'), ['.html']))
+  scan(walk(path.join(root, 'public'), ['.svg']))
 })
 
+// CI runs this file again after the build with REQUIRE_BUILD=1, so the built output is always
+// checked there; locally it is skipped when there is no build yet.
+const built = existsSync(path.join(root, 'out'))
 test(
-  'no purple in the built CSS',
-  { skip: !existsSync(path.join(root, 'out')) && 'not built' },
+  'no purple in the built CSS and HTML',
+  { skip: !built && !process.env.REQUIRE_BUILD && 'not built' },
   () => {
+    assert.ok(built, 'out/ is missing: run the build first')
     scan(walk(path.join(root, 'out'), ['.css']))
+    scan(walk(path.join(root, 'out'), ['.html']))
   },
 )

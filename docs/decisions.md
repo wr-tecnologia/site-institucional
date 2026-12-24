@@ -544,13 +544,13 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - **Cores do site (tema escuro):** fundo `#16292B`, superfície `#1A2F31`, cartão `#1D3537`, texto `#F3F7F5`, texto secundário `#B4C8C4`, texto apagado `#9BB5B0` e `#8FAAA6`, destaque `#86BBAE`, foco `#A9D3C8` (sálvia), borda do seletor de idioma `#6F8E89`.
   - **Gradientes:** a marca usa `#2F5F61 → #3F7F75` (ícone, botões, chamada final). Texto e traço em destaque sobre o fundo escuro usam `#7FB5A8 → #A9D3C8`, que é o que o manual usa na "marca monolinha" para fundos escuros. Gradiente escuro em texto sobre fundo escuro ficaria ilegível (2:1).
   - **Por que o destaque não é a sálvia:** `#A9D3C8` fica quase igual ao texto secundário (1,07:1), e rótulos, números e links se confundiriam com o texto. Usei o verde dos rótulos do manual, `#86BBAE`. A sálvia ficou para o anel de foco e para o gradiente.
-  - **Botões cheios:** o gradiente verde contrasta pouco com o fundo (2,1 a 3,2:1). Não é falha de acessibilidade, porque o texto branco identifica o botão (7,2:1 e 4,7:1), mas ganharam um contorno fino em sálvia para se destacar.
-  - **Sombras:** o mapa trocava a sombra roxo-escura pela cor do fundo, que sumiria. Usei um verde quase preto, `rgb(6 14 15)`.
+  - **Botões cheios e painel da chamada final:** o gradiente verde contrasta pouco com o fundo (2,1 a 3,2:1). Não é falha de acessibilidade, porque o texto branco identifica o botão (7,2:1 e 4,7:1), mas ganharam um contorno fino em sálvia para se destacar. No hover eles escurecem em vez de ficar transparentes (a transparência baixava o texto branco para 4,2:1), e o anel de foco dentro do painel verde fica quase branco (a sálvia dava 2,85:1 na ponta clara).
+  - **Sombras:** o mapa trocava a sombra roxo-escura dos cartões pela cor do fundo, que sumiria. Usei um verde quase preto, `rgb(6 14 15)`. A sombra colorida sob os botões e o ícone virou um brilho verde, `rgb(63 127 117 / 0.35)`.
   - **Ordem das superfícies:** o manual chama `#1D3537` de "Superfície" e usa `#1A2F31` no cartão de visita. No site eles ficam na ordem fundo < superfície < cartão, como antes.
   - **O dourado `#F0C27A`** fica reservado para detalhes e não entrou no site por enquanto.
   - Ícones (192 e 180 px) e imagens de compartilhamento gerados de novo. Os PNGs do logo em `brand/` vieram do projeto de design, com o mesmo monograma. O manual e o protótipo em `brand/` também vieram de lá; no protótipo mantive "6+ anos".
   - O verde do Juntos continua o do app.
   - A constituição foi para a versão 2.1.0, porque o Princípio IV citava o gradiente roxo.
 - **Alternativas:** aplicar o mapa ao pé da letra (destaque em sálvia, sombras na cor do fundo), que deixaria a hierarquia e as sombras invisíveis.
-- **Consequência:** um teste (`tests/unit/no-purple.test.mjs`) reprova o build se qualquer cor da marca roxa voltar em `src/`, `scripts/`, `brand/` ou no CSS gerado.
+- **Consequência:** um teste (`tests/unit/no-purple.test.mjs`) reprova o CI se qualquer cor da marca roxa voltar em `src/`, `scripts/`, `brand/`, nos SVGs de `public/` ou no CSS e HTML gerados (no CI ele roda de novo depois do build). O `INSTRUCOES.md` é histórico e continua citando a paleta roxa de propósito.
 

@@ -67,13 +67,22 @@
 
 @utility bg-action {
   /* Brand gradient behind white text (7.2:1 and 4.7:1 at the ends); the inset outline keeps
-     filled buttons distinct from the page. */
+     filled buttons and the final CTA panel distinct from the page. Hover darkens instead of
+     fading (fading would drop white text under 4.5:1), and focus rings inside it turn
+     near-white (sage is under 3:1 on the light end). */
   background-image: linear-gradient(135deg, #2f5f61, #3f7f75);
   --tw-inset-ring-shadow: inset 0 0 0 1px rgb(169 211 200 / 0.25);
   box-shadow:
     var(--tw-inset-shadow, 0 0 #0000), var(--tw-inset-ring-shadow),
     var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000),
     var(--tw-shadow, 0 0 #0000);
+  &.interactive:hover {
+    opacity: 1;
+    filter: brightness(0.9);
+  }
+  & :focus-visible {
+    outline-color: var(--color-ink);
+  }
 }
 
 @utility text-brand {
