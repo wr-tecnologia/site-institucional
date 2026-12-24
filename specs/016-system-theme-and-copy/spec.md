@@ -27,6 +27,13 @@ A visitor whose device or browser is set to light sees the light theme on the fi
 2. The bio names the university in full with the acronym: "pela Universidade Federal da Paraíba (UFPB)" / "from the Federal University of Paraíba (UFPB)".
 3. The clients title shows the WR monogram instead of the written "WR", kept on the same line as the word before it, in the brand accent colour of each theme. Screen readers still hear "Empresas que confiam na WR" / "Companies that trust WR".
 
+### User Story 3 - Brazil and United States stand out (Priority: P2)
+
+The clients subtitle becomes two chips, one per country, each with a small flag and the country name ("Brasil" / "Estados Unidos", "Brazil" / "United States"), introduced by a short label ("Clientes em" / "Clients in"). The chips sit on the tag colours of each theme and are larger than body text, so the international reach reads at a glance.
+
+- Flags are simplified SVG files in `public/flags/` (not emoji, which Windows shows as letters), decorative (`alt=""`), so screen readers hear "Clientes em Brasil, Estados Unidos".
+- The "EUA"/"USA" tag on FineWolf in the logo strip stays.
+
 ### Edge Cases
 
 - Storage blocked: the device setting decides, and the button still switches for the current page.
@@ -40,6 +47,7 @@ A visitor whose device or browser is set to light sees the light theme on the fi
 - **FR-003**: The button keeps toggling and storing `light`/`dark`; the stored value wins over the device.
 - **FR-004**: The constitution's Principle IV is amended: the initial theme follows the visitor's device, dark is the fallback (no preference, no JavaScript), the button choice persists. MAJOR bump (4.0.0) because a MUST is redefined.
 - **FR-005**: Copy changes in both dictionaries (role, UFPB) and the WR monogram in the clients title (decorative SVG plus a screen-reader-only "WR").
+- **FR-005b**: The clients subtitle is a label plus a list of two country chips with decorative SVG flags; text and chip colours use theme tokens.
 - **FR-006**: Tests: theme on light/dark device with and without a saved choice, live device change, no-JS; role and bio text; clients title accessible name, logo present and on the same line as the previous word at 320 px and desktop. The Playwright default device scheme is set to dark so unrelated checks keep their dark expectations.
 
 ## Success Criteria _(mandatory)_
