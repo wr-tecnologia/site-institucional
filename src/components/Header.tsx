@@ -11,9 +11,10 @@ type HeaderProps = {
   t: Dictionary
   locale: Locale
   languageSwitch?: ReactNode
+  themeToggle?: ReactNode
 }
 
-export function Header({ t, locale, languageSwitch }: HeaderProps) {
+export function Header({ t, locale, languageSwitch, themeToggle }: HeaderProps) {
   const links = [
     { href: '#services', label: t.nav.services },
     { href: '#solutions', label: t.nav.solutions },
@@ -58,10 +59,12 @@ export function Header({ t, locale, languageSwitch }: HeaderProps) {
             </ul>
           </nav>
           {languageSwitch}
+          {themeToggle}
           {cta}
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
+          {themeToggle}
           <MobileMenu
             openLabel={t.nav.menuOpen}
             closeLabel={t.nav.menuClose}

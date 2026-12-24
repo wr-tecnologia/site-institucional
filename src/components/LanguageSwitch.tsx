@@ -28,7 +28,7 @@ export function LanguageSwitch({ locale, t }: LanguageSwitchProps) {
     if (target === locale) return
     event.preventDefault()
     // A full page load, not a client-side navigation: both locales share one root layout, and a
-    // client navigation would re-render <html> and drop the js state set before paint.
+    // client navigation would re-render <html> and drop the js state and theme set before paint.
     const section = sectionOnScreen()
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.assign(`/${target}/${section ? `#${section}` : ''}`)

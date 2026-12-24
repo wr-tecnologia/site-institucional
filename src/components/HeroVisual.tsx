@@ -72,8 +72,8 @@ export function HeroVisual({ t }: { t: Dictionary }) {
             x2="196"
             y2="120"
           >
-            <stop offset="0" stopColor="#7fb5a8" />
-            <stop offset="1" stopColor="#a9d3c8" />
+            <stop offset="0" style={{ stopColor: 'var(--brand-text-from)' }} />
+            <stop offset="1" style={{ stopColor: 'var(--brand-text-to)' }} />
           </linearGradient>
         </defs>
         <g
