@@ -93,7 +93,13 @@ export function Footer({ t }: { t: Dictionary }) {
 
         <div className="border-line text-subtle mt-12 flex flex-col gap-2 border-t pt-6 font-mono text-xs md:flex-row md:justify-between">
           <p>
-            © <LiveYear buildYear={new Date().getFullYear()} /> WR Tecnologia
+            © <LiveYear buildYear={new Date().getFullYear()} /> {site.company.legalName} ·{' '}
+            <span className="whitespace-nowrap" data-testid="cnpj">
+              <abbr title={f.cnpjTitle} className="no-underline">
+                {f.cnpjLabel}
+              </abbr>{' '}
+              {site.company.cnpj}
+            </span>
           </p>
           <p>
             {f.privacy} · {site.domainLabel}

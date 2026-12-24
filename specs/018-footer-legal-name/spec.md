@@ -13,17 +13,17 @@ A prospective client checking who stands behind the site finds the registered co
 
 **Acceptance Scenarios**:
 
-1. **Given** /pt/ or /en/, **Then** the footer bottom line reads "© {year} WR Tecnologia Ltda · CNPJ 49.613.025/0001-50" (the year stays live).
+1. **Given** /pt/ or /en/, **Then** the footer bottom line reads "© {year} WR Tecnologia Ltda. · CNPJ 49.613.025/0001-50", with "CNPJ" and the number never split across lines (the year stays live).
 2. **Given** a 320 px screen, **Then** the line wraps cleanly with no horizontal scroll.
 
 ### Edge Cases
 
 - The registered address (a fiscal address in São Paulo) is not shown; the footer keeps "João Pessoa, PB".
-- "CNPJ" is a proper name of the Brazilian registry and is kept in English too.
+- "CNPJ" is a proper name of the Brazilian registry and is kept in English too, as dictionary copy (`footer.cnpjLabel`) with an `<abbr title>` explaining it (`footer.cnpjTitle`).
 
 ## Requirements _(mandatory)_
 
-- **FR-001**: `site.company` holds `legalName` ("WR Tecnologia Ltda") and `cnpj` ("49.613.025/0001-50") as the single source.
+- **FR-001**: `site.company` holds `legalName` ("WR Tecnologia Ltda.", the usual abbreviation of "Limitada") and `cnpj` ("49.613.025/0001-50") as the single source.
 - **FR-002**: The footer bottom line shows the legal name and CNPJ after the live year, in both locales, in the existing muted mono style.
 - **FR-003**: Tests check the text in both locales and no horizontal scroll at 320 px; `docs/open-questions.md` closes the legal name, country label and logo authorization items.
 

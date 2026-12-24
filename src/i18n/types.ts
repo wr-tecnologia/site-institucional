@@ -91,6 +91,8 @@ export type Dictionary = {
     headings: { site: string; solutions: string; contact: string }
     contactLink: string
     privacy: string
+    cnpjLabel: string
+    cnpjTitle: string
   }
   whatsappGreeting: string
   root: { chooseLanguage: string; link: string }

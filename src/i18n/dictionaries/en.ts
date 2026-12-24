@@ -150,6 +150,8 @@ export const en: Dictionary = {
     headings: { site: 'NAVIGATION', solutions: 'SOLUTIONS', contact: 'CONTACT' },
     contactLink: 'Contact',
     privacy: 'This site uses no cookies.',
+    cnpjLabel: 'CNPJ',
+    cnpjTitle: 'Brazilian company registry number',
   },
   whatsappGreeting: "Hi! I found WR Tecnologia's website and would like to talk about a project.",
   root: { chooseLanguage: 'Choose your language:', link: 'View the site in English' },
