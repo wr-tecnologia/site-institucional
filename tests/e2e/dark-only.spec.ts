@@ -6,7 +6,8 @@ import { pt } from '../../src/i18n/dictionaries/pt'
 import { localePath } from './helpers'
 
 // Feature 012: one dark theme for everyone, whatever the device setting, with or without JS.
-const DARK_BG = 'rgb(10, 8, 22)'
+// Feature 013: in the petroleum green brand.
+const DARK_BG = 'rgb(22, 41, 43)'
 const toggleName = /\b(tema|theme)\b/i
 
 async function expectDark(page: Page) {
@@ -71,7 +72,7 @@ test.describe('dark theme only', () => {
       await page.goto(path)
       await expect(page.locator('meta[name="theme-color"]'), path).toHaveAttribute(
         'content',
-        '#0a0816',
+        '#16292b',
       )
       await expect(page.locator('meta[name="color-scheme"]'), path).toHaveAttribute(
         'content',
