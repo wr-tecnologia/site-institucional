@@ -605,3 +605,11 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 - **Alternativas:** animações por rolagem só com CSS (`animation-timeline`), que não precisam de biblioteca mas ainda não funcionam no Firefox e não são o que o Wesley pediu; GSAP, mais pesada e com licença própria.
 - **Consequência:** a página ganhou cerca de 32 KB de JavaScript comprimido (229 KB contra 197 KB, somando todos os arquivos JS do build), um pouco acima dos 25 KB estimados. O Lighthouse no CI continua exigindo 95+ no celular, e é ele quem garante que isso não pesou. Todos os testes rodam por padrão com "menos movimento"; os que conferem animação pedem o movimento explicitamente.
 
+## 048 — Razão social e CNPJ no rodapé
+
+- **Contexto:** o Wesley pediu razão social e CNPJ no site e disse que estavam no Google Drive dele.
+- **Decisão:** usar os dados da Certidão de Inteiro Teor da Junta Comercial e dos contratos: **WR Tecnologia Ltda.**, CNPJ **49.613.025/0001-50**. Ficam em `site.company` e aparecem na linha de baixo do rodapé: "© ano WR Tecnologia Ltda. · CNPJ 49.613.025/0001-50". "Ltda." com ponto, que é a abreviação usual de "Limitada". "CNPJ" e o número nunca se separam em linhas diferentes. O rótulo "CNPJ" vem do dicionário e tem uma explicação ao passar o mouse (em inglês: "Brazilian company registry number").
+  - O endereço registrado (Av. Paulista, em São Paulo, que é endereço fiscal) **não** aparece; o rodapé continua com João Pessoa.
+- **Alternativas:** colocar o endereço completo (expõe um endereço que não é onde a empresa atende); dados estruturados (JSON-LD) com `legalName` e `taxID`, que podem vir numa feature futura.
+- **Consequência:** fecha as perguntas de razão social, rótulo dos países e autorização das logos, que o Wesley respondeu na mesma mensagem.
+

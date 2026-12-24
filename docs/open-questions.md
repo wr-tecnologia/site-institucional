@@ -4,7 +4,7 @@ Decisões de produto que dependem do Wesley.
 
 - [ ] **Preview por PR:** só produção por enquanto (sugestão) ou ambiente de preview por PR?
 - [x] **Logo que falta (features 006 e 009):** a CargoBR saiu da faixa de clientes a pedido do Wesley (feature 016); todas as logos que ficaram são imagens.
-- [ ] **Faixa de clientes (feature 006):** revisar o subtítulo "Clientes no Brasil e nos Estados Unidos." / "Clients in Brazil and the United States." e a etiqueta "EUA"/"USA" na FineWolf (só na faixa; os cards dos grupos saíram na feature 007). Confirmar que cada cliente aceita ter a logo no site (Elyon e Grupo Invisto inclusive, já que mr.print, Ampliz, Grupo Invisto e FineWolf vieram de repositórios internos).
+- [x] **Faixa de clientes (feature 006):** o subtítulo virou os selos de países (feature 016); o Wesley confirmou que as logos dos clientes podem aparecer ("logos dos clientes tambem").
 - [x] **Foto do fundador:** foto nova de perfil (fundo verde-petróleo), publicada na feature 014; a primeira foi `perfil_2.jpg`, na feature 003.
 - [x] **Tema final:** os dois ficam; o site começa no modo do aparelho do visitante e o botão continua (feature 016, decisão 046).
 - [ ] **Mensagem pré-preenchida do WhatsApp** (decidida na clarificação da spec 001): "Olá! Vim pelo site da WR Tecnologia e quero conversar sobre um projeto." / "Hi! I found WR Tecnologia's website and would like to talk about a project." Ajustar o texto se quiser.
@@ -16,7 +16,7 @@ Decisões de produto que dependem do Wesley.
 - [ ] **BLOQUEIA O PRIMEIRO DEPLOY — IA do Juntos:** o site anuncia a categorização com IA como disponível, mas o agente `CategorizarGasto` ainda não é chamado por nenhuma rota da API do Juntos. Ligar a rota antes de publicar o site, ou trocar o destaque para "em breve" (`soon: true` em `src/i18n/dictionaries/pt.ts` e `en.ts`). O hero não fala mais de IA (decisão 035).
 - [ ] **Seção Soluções / Juntos (feature 004):** revisar os textos em PT e EN em `src/i18n/dictionaries`. Decidido com o Wesley: categorização com IA anunciada como **disponível** (o agente existe na API, mas ainda não é chamado por nenhuma rota — ligar antes de o site ir ao ar), servidor MCP como "em breve", "Gratuito, na web. iOS e Android em breve.", verde do Juntos só como destaque. O número do celular de exemplo (R$ 1.240) é fictício.
 - [ ] **Hero animado (feature 004):** inspirado no orddum.com só na técnica (animação única, calma, só CSS). Se quiser mais movimento (por exemplo, cartões flutuando sem parar), isso exige um botão de pausa (WCAG 2.2.2).
-- [ ] **Rodapé (feature 008):** revisar a frase "Sistemas, aplicativos e soluções com IA, feitos sob medida para empresas do Brasil e dos Estados Unidos." (texto atualizado na feature 010) e a linha "Este site não usa cookies.". Razão social e CNPJ não aparecem no rodapé porque não foram informados; mandar se quiser incluir.
+- [x] **Razão social e CNPJ:** WR Tecnologia Ltda., CNPJ 49.613.025/0001-50, no rodapé (feature 018, decisão 048).
 - [ ] **Textos em linguagem simples (feature 010):** revisar os textos novos (decisão 040). Confirmar se "6+ anos de atuação no mercado" pode ficar no hero, já que os 6 anos são sua experiência e não a idade da WR.
 
-- [ ] **Rótulo dos países (Clientes):** "Clientes em dois países" / "Clients in two countries" seguido de Brasil e Estados Unidos com bandeiras (feature 016). Revisar o texto.
+- [x] **Rótulo dos países (Clientes):** aprovado pelo Wesley ("rotulo ta ok").
