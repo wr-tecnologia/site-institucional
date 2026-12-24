@@ -6,6 +6,7 @@ import { ageOn } from '@/lib/age'
 
 import { FounderPlaceholder } from './FounderPlaceholder'
 import { LiveAge } from './LiveAge'
+import { Reveal } from './motion/Reveal'
 
 export function About({ t }: { t: Dictionary }) {
   const { founder } = site
@@ -14,7 +15,7 @@ export function About({ t }: { t: Dictionary }) {
   return (
     <section id="about" aria-labelledby="about-title" className="border-line section-band border-y">
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-16 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:px-12 md:py-22">
-        <div className="relative mx-auto w-full max-w-[380px]">
+        <Reveal scale className="relative mx-auto w-full max-w-[380px]">
           <div
             className="bg-brand absolute -inset-3.5 rounded-[28px] opacity-20 blur-2xl"
             aria-hidden="true"
@@ -32,9 +33,9 @@ export function About({ t }: { t: Dictionary }) {
               <FounderPlaceholder />
             )}
           </div>
-        </div>
+        </Reveal>
 
-        <div>
+        <Reveal index={1}>
           <p className="text-primary mb-3.5 font-mono text-xs tracking-[0.3em]">
             {t.about.eyebrow}
           </p>
@@ -51,7 +52,7 @@ export function About({ t }: { t: Dictionary }) {
             {t.about.bio1Post}
           </p>
           <p className="text-muted mt-4 max-w-[560px] text-[17px] leading-[1.65]">{t.about.bio2}</p>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

@@ -6,6 +6,7 @@ import type { Dictionary } from '@/i18n/types'
 import { LogoMarquee } from './LogoMarquee'
 import { Section } from './Section'
 import { WrMark } from './WrMark'
+import { Reveal } from './motion/Reveal'
 
 const WR_SUFFIX = '\u00a0WR'
 
@@ -51,9 +52,12 @@ export function Clients({ t }: { t: Dictionary }) {
         </p>
         {/* role="list": Safari drops list semantics when list-style is none. */}
         <ul role="list" aria-labelledby="clients-countries" className="flex flex-wrap gap-3">
-          {countries.map((country) => (
-            <li
+          {countries.map((country, index) => (
+            <Reveal
+              as="li"
               key={country.flag}
+              index={index}
+              blur
               className="border-tag-line bg-tag-bg text-ink font-display inline-flex items-center gap-2.5 rounded-full border px-4 py-2 text-[17px] font-semibold"
             >
               <Image
@@ -64,7 +68,7 @@ export function Clients({ t }: { t: Dictionary }) {
                 className="rounded-[3px] shadow-[0_0_0_1px_var(--color-line)]"
               />
               {country.name}
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
