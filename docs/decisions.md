@@ -578,3 +578,18 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
 - **Alternativas:** seguir a preferência do aparelho (o Wesley preferiu o escuro como padrão); faixas separadas para cada seção (não dá, porque são vizinhas).
 - **Consequência:** a pergunta "qual tema fica" voltou a ficar aberta; se o Wesley escolher um só, basta tirar o botão e o bloco do tema que sair.
 
+## 046 — O tema inicial segue o aparelho; textos do Sobre; logo e bandeiras em Clientes
+
+- **Contexto:** o Wesley gostou dos dois temas e pediu que o site comece no modo do aparelho do visitante, mantendo o botão. Também pediu "Engenheiro de software", o nome da UFPB por extenso, a logo WR no lugar do "WR" escrito no título dos clientes e mais destaque para "Brasil e Estados Unidos", com bandeiras.
+- **Decisão:**
+  - **Tema:** o script no `<head>` decide antes da primeira pintura: a escolha salva pelo botão, senão o modo do aparelho (`prefers-color-scheme`). Com JavaScript o `data-theme` fica sempre `light` ou `dark`; sem JavaScript o site fica escuro. Se o visitante mudar o modo do sistema com o site aberto e ainda não tiver usado o botão, o site acompanha. O botão marca `data-theme-chosen` no `<html>`, para a escolha valer mesmo quando o navegador bloqueia o armazenamento.
+  - O React às vezes acrescenta uma segunda cópia das metas `theme-color` e `color-scheme` (escura) depois do script; um `MutationObserver` no próprio script corrige qualquer meta nova na hora.
+  - O Chromium trata "sem preferência" como claro, então na prática quase todo mundo cai em claro ou escuro conforme o sistema.
+  - Nos testes, o Playwright simula aparelho escuro por padrão, e cada teste de tema escolhe o seu.
+  - **Textos:** "Fundador & CEO · Engenheiro de software" / "Software Engineer"; "pela Universidade Federal da Paraíba (UFPB)" / "from the Federal University of Paraíba (UFPB)".
+  - **Logo no título:** o componente troca o "WR" final do título pela logo (SVG decorativo) e mantém um "WR" só para leitores de tela, então o título falado continua "Empresas que confiam na WR". A logo fica grudada na palavra anterior e usa a cor de destaque de cada tema.
+  - **Países:** "Clientes em dois países" seguido de dois selos com bandeira (Brasil, Estados Unidos). Sem preposição no rótulo porque "Clientes em Brasil" seria errado. As bandeiras são arquivos SVG simplificados em `public/flags/` (emoji de bandeira vira letras no Windows) e são decorativas; a constituição ganhou a exceção de cor para logos de clientes e bandeiras.
+  - Constituição 4.0.0 (Princípio IV redefinido, VI ajustado).
+- **Alternativas:** emoji de bandeira (não funciona no Windows); manter "Clientes no Brasil e nos Estados Unidos" com bandeiras no meio da frase (fica poluído e quebra mal no celular); sem JavaScript seguir o aparelho via CSS (exigiria duplicar todas as cores do tema claro).
+- **Consequência:** a pergunta "qual tema fica" foi encerrada: ficam os dois.
+
