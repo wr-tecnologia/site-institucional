@@ -10,7 +10,7 @@ export function JuntosPhone({ t }: { t: Dictionary }) {
     <div
       aria-hidden="true"
       data-testid="juntos-phone"
-      className="border-line bg-bg mx-auto w-full max-w-[260px] rounded-[36px] border-[6px] p-4 shadow-[0_24px_60px_rgb(20_18_42/0.16)]"
+      className="border-line bg-bg mx-auto w-full max-w-[260px] rounded-[36px] border-[6px] p-4 shadow-[0_24px_60px_rgb(6_14_15/0.16)]"
     >
       <div className="bg-line mx-auto mb-5 h-1.5 w-14 rounded-full" />
 

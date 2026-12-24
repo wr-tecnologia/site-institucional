@@ -23,7 +23,7 @@ export function FinalCta({ t }: { t: Dictionary }) {
           <div className="relative mt-9 flex flex-wrap gap-4">
             <WhatsAppLink
               t={t}
-              className="interactive font-display inline-flex min-h-13 items-center rounded-[14px] bg-white px-7 py-4 text-base font-bold text-[#5b1aa8]"
+              className="interactive font-display inline-flex min-h-13 items-center rounded-[14px] bg-white px-7 py-4 text-base font-bold text-[#2f5f61]"
             >
               {t.finalCta.ctaWhatsapp}
             </WhatsAppLink>

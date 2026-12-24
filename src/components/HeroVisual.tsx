@@ -72,8 +72,8 @@ export function HeroVisual({ t }: { t: Dictionary }) {
             x2="196"
             y2="120"
           >
-            <stop offset="0" stopColor="#7c5cfc" />
-            <stop offset="1" stopColor="#c13bff" />
+            <stop offset="0" stopColor="#7fb5a8" />
+            <stop offset="1" stopColor="#a9d3c8" />
           </linearGradient>
         </defs>
         <g
@@ -90,7 +90,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </svg>
 
       <div
-        className="hero-card bg-surface border-line absolute top-[54%] left-0 hidden w-[58%] rounded-2xl border p-4 shadow-[0_18px_40px_rgb(20_18_42/0.10)] lg:block"
+        className="hero-card bg-surface border-line absolute top-[54%] left-0 hidden w-[58%] rounded-2xl border p-4 shadow-[0_18px_40px_rgb(6_14_15/0.10)] lg:block"
         style={delay(500)}
       >
         <div className="flex items-center gap-1.5">
@@ -111,7 +111,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line absolute top-[40%] right-0 w-[46%] max-w-[200px] rounded-2xl border p-2.5 shadow-[0_18px_40px_rgb(20_18_42/0.12)] sm:p-3 lg:top-[40%] lg:right-0 lg:w-[42%]"
+        className="hero-card bg-surface border-line absolute top-[40%] right-0 w-[46%] max-w-[200px] rounded-2xl border p-2.5 shadow-[0_18px_40px_rgb(6_14_15/0.12)] sm:p-3 lg:top-[40%] lg:right-0 lg:w-[42%]"
         style={delay(620)}
       >
         <p className="text-ink-2 font-mono text-[11px]">{v.codeFile}</p>
@@ -152,7 +152,7 @@ export function HeroVisual({ t }: { t: Dictionary }) {
       </div>
 
       <div
-        className="hero-card bg-surface border-line text-ink absolute top-[50%] left-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-2 font-mono text-[10px] shadow-[0_12px_28px_rgb(20_18_42/0.10)] lg:top-auto lg:right-[2%] lg:bottom-[1%] lg:left-auto lg:gap-2 lg:px-3.5 lg:text-xs"
+        className="hero-card bg-surface border-line text-ink absolute top-[50%] left-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-2 font-mono text-[10px] shadow-[0_12px_28px_rgb(6_14_15/0.10)] lg:top-auto lg:right-[2%] lg:bottom-[1%] lg:left-auto lg:gap-2 lg:px-3.5 lg:text-xs"
         style={delay(740)}
       >
         <span className="bg-success size-2 rounded-full" />

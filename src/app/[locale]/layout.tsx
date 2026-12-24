@@ -10,7 +10,7 @@ import { getDictionary } from '@/i18n/dictionaries'
 import { jsClassScript } from '@/lib/inline-scripts'
 
 /** Single dark theme (feature 012): browser UI, form controls and scrollbars match it. */
-export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#0a0816' }
+export const viewport: Viewport = { colorScheme: 'dark', themeColor: '#16292b' }
 
 export const dynamicParams = false
 
