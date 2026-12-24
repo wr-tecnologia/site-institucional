@@ -32,6 +32,7 @@
   --shadow-brand: 0 14px 34px rgb(63 127 117 / 0.35);
   --brand-text-from: #7fb5a8;
   --brand-text-to: #a9d3c8;
+  --color-band: #11201f;
 }
 
 :root[data-theme='light'] {
@@ -57,6 +58,7 @@
   --shadow-brand: 0 14px 34px rgb(47 95 97 / 0.25);
   --brand-text-from: #2f5f61;
   --brand-text-to: #3f7f75;
+  --color-band: #eaf0ed;
 }
 
 @theme inline {
@@ -407,4 +409,31 @@
     rgb(63 127 117 / 0.2),
     transparent 62%
   );
+}
+
+/*
+ * Highlighted sections (feature 015): Solutions (Juntos) and About sit on a full-width band, a step
+ * darker than the page in both themes, with a soft glow; cards on it stay lighter. The two
+ * sections are neighbours, so they read as one block split by About's top border.
+ */
+.section-band {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-band);
+}
+.section-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    min(900px, 90vw) 520px at var(--band-glow-at, 85% 0%),
+    var(--band-glow, rgb(63 127 117 / 0.18)),
+    transparent 65%
+  );
+}
+.section-band--juntos {
+  --band-glow: var(--color-juntos-soft);
+  --band-glow-at: 10% 30%;
 }

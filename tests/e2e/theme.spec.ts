@@ -117,3 +117,21 @@ test.describe('theme', () => {
     }
   })
 })
+
+test.describe('highlighted sections', () => {
+  for (const theme of ['dark', 'light'] as const) {
+    test(`Solutions and About form a band that stands out (${theme})`, async ({ page }) => {
+      if (theme === 'light') await saveLight(page)
+      await page.goto(localePath('pt'))
+      const band = theme === 'dark' ? 'rgb(17, 32, 31)' : 'rgb(234, 240, 237)'
+      const bg = (id: string) =>
+        page.locator(`#${id}`).evaluate((el) => getComputedStyle(el).backgroundColor)
+      expect(await bg('solutions')).toBe(band)
+      expect(await bg('about')).toBe(band)
+      expect(await bg('services')).not.toBe(band)
+      expect(await bg('clients')).not.toBe(band)
+      // A border splits the block into its two sections.
+      await expect(page.locator('#about')).not.toHaveCSS('border-top-width', '0px')
+    })
+  }
+})

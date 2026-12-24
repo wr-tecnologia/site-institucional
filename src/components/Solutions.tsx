@@ -10,7 +10,13 @@ export function Solutions({ t }: { t: Dictionary }) {
   const s = t.solutions
   const j = s.juntos
   return (
-    <Section id="solutions" eyebrow={s.eyebrow} title={s.title} tone="bg">
+    <Section
+      id="solutions"
+      eyebrow={s.eyebrow}
+      title={s.title}
+      tone="band"
+      bandClassName="section-band--juntos"
+    >
       <p className="text-muted mt-4 max-w-[640px] text-lg leading-relaxed">{s.support}</p>
 
       <article className="border-line bg-surface relative mt-12 grid gap-10 overflow-hidden rounded-3xl border p-6 md:p-10 lg:grid-cols-2 lg:items-center lg:gap-14">

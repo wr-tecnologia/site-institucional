@@ -12,7 +12,7 @@ export function About({ t }: { t: Dictionary }) {
   const age = ageOn(founder.birthDate, new Date())
 
   return (
-    <section id="about" aria-labelledby="about-title" className="border-line bg-bg border-t">
+    <section id="about" aria-labelledby="about-title" className="border-line section-band border-y">
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-16 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:px-12 md:py-22">
         <div className="relative mx-auto w-full max-w-[380px]">
           <div
