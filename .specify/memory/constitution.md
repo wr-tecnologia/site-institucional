@@ -1,4 +1,15 @@
 <!--
+Sync Impact Report — 4.0.0 (feature 016)
+- Redefined: IV. Brand Fidelity — the initial theme follows the visitor's device (light or dark),
+  dark is the fallback (no preference, no JavaScript), and the header button choice persists and
+  wins (was: dark by default on any device). Both themes stay: the open question is resolved.
+  Client logos and country flags are content assets, exempt from "no ad-hoc colors".
+- Updated: VI (smoke tests cover the device-driven theme, dark without JS and the saved choice).
+- MAJOR because a MUST was redefined.
+- Templates (`.specify/templates/*`): checked, no theme references, no change.
+- Docs: docs/decisions.md (046), README.
+-->
+<!--
 Sync Impact Report — 3.0.0 (feature 015)
 - Redefined: IV. Brand Fidelity — dark theme by default plus an optional light theme chosen with a
   header button and remembered in localStorage (was: single dark theme).
@@ -73,15 +84,16 @@ Rationale: the site is a portfolio piece; quality must be verifiable, not claime
 
 - Colors, gradients and typography MUST come from design tokens derived from
   `brand/identidade-visual.html` (gradient `#2F5F61 → #3F7F75`, Sora, JetBrains Mono,
-  IBM Plex Sans). No ad-hoc colors in components.
-- The site MUST be dark by default, whatever the visitor's device setting and with or without
-  JavaScript, with tokens from `brand/identidade-visual.html`. An optional light theme, driven by
-  the same tokens, is chosen with a header button, remembered in `localStorage` and applied before
-  the first paint; the browser is told the active scheme (`color-scheme` and `theme-color`).
-  Keeping both themes or only one is an open product decision (feature 015).
+  IBM Plex Sans). No ad-hoc colors in components. Content assets (client logos, country flags)
+  keep their own colours as files in `public/`.
+- The site MUST offer a dark and a light theme from the same tokens. The initial theme follows the
+  visitor's device preference; dark is the fallback when there is no preference or no
+  JavaScript. A header button switches themes; the choice is remembered in `localStorage` and
+  wins over the device. The theme is applied before the first paint and the browser is told the
+  active scheme (`color-scheme` and `theme-color`).
 - Fonts MUST be self-hosted through `next/font`; no runtime requests to third-party font CDNs.
 
-Rationale: one source of truth for the brand; dark by default keeps the identity, the light option lets visitors and the owner compare.
+Rationale: one source of truth for the brand; starting in the visitor's own mode is the most comfortable, and the button keeps the choice in their hands.
 
 ### V. Privacy and Security by Default
 
@@ -97,7 +109,8 @@ Rationale: there is no consent mechanism, so nothing that needs consent ships.
 - Every change MUST pass `npm run lint`, `npm run typecheck`, `npm run build` (static export) and
   `npm test` (Playwright) locally and in CI before merge.
 - Smoke tests MUST cover, at minimum: both locales render their sections, the root redirect, the
-  locale switch, the dark default on any device setting, the theme toggle, and the contact links.
+  locale switch, the initial theme from the device setting (dark without JavaScript), the theme
+  toggle and its saved choice, and the contact links.
 - Prefer the platform and the framework over extra dependencies. Every new dependency needs a
   reason recorded in `docs/decisions.md`.
 - Dependencies use the latest stable versions; a downgrade is allowed only with a recorded reason.
@@ -149,4 +162,4 @@ Rationale: a small static site should stay small and easy to explain in an inter
 - Every spec, plan and pull request review MUST check compliance with these principles. Any
   deviation MUST be justified in the plan's complexity tracking or in `docs/decisions.md`.
 
-**Version**: 3.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24
+**Version**: 4.0.0 | **Ratified**: 2026-12-18 | **Last Amended**: 2026-12-24
