@@ -167,7 +167,7 @@ jobs:
       AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
       SITE_URL: ${{ vars.SITE_URL }}
     steps:
-      # Until the AWS resources and variables exist (docs/deploy.md), skip the deploy and stay green.
+      # Until the AWS resources (wr-infra repo) and variables exist (docs/deploy.md), skip the deploy and stay green.
       - name: Check deploy configuration
         id: vars
         run: |
@@ -180,7 +180,7 @@ jobs:
             {
               echo "### Deploy skipped"
               echo "Missing variables on the \`production\` environment: \`${missing[*]}\`."
-              echo "Follow docs/deploy.md to create the AWS resources and set them."
+              echo "Create the AWS resources in wr-tecnologia/wr-infra and set the variables (docs/deploy.md)."
             } >> "$GITHUB_STEP_SUMMARY"
             echo "configured=false" >> "$GITHUB_OUTPUT"
           else

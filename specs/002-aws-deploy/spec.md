@@ -1,5 +1,7 @@
 # Feature Specification: Publish the website on AWS
 
+> **Superseded (feature 019, 2026-12-24):** the AWS infrastructure (the `infra/` files, the console runbook and their tests) moved to the `wr-tecnologia/wr-infra` repository, managed with Terraform. This repository keeps only the deploy job (build → S3 sync → CloudFront invalidation), described in `docs/deploy.md`. This document is kept as history.
+
 **Feature Branch**: `002-aws-deploy`
 
 **Created**: 2026-12-18
