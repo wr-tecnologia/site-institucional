@@ -439,14 +439,18 @@
 }
 
 /*
- * Scroll reveals (feature 017): Motion renders the hidden start inline. Without JavaScript, when
- * printing and for reduced motion the content shows in its final state; !important beats both the
- * inline style and Motion's animations.
+ * Scroll reveals (feature 017): Motion renders the hidden start inline. Until Motion has hydrated
+ * (html.motion-ready: no JavaScript, slow or failed script), when printing and for reduced motion
+ * the content shows in its final state; !important beats both the inline style and Motion's
+ * animations. Keyboard focus inside a block shows it at once.
  */
-html.no-js [data-reveal] {
+html:not(.motion-ready) [data-reveal] {
   opacity: 1 !important;
   transform: none !important;
   filter: none !important;
+}
+[data-reveal]:focus-within {
+  opacity: 1 !important;
 }
 @media print, (prefers-reduced-motion: reduce) {
   [data-reveal] {

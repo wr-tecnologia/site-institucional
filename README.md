@@ -35,7 +35,8 @@ flowchart LR
   used, and keeps `theme-color` and `color-scheme` in sync. Without JavaScript the site is dark.
 - **Scroll reveals.** Blocks below the hero fade and rise in once as they scroll into view, using
   [Motion](https://motion.dev) (`LazyMotion` + `domAnimation`) through `src/components/motion/Reveal.tsx`.
-  Without JavaScript, when printing and for reduced motion, CSS shows them in their final state.
+  Until Motion hydrates (no JavaScript, slow or failed scripts), when printing and for reduced
+  motion, CSS shows them in their final state.
 - **Values that change with time** (founder age, footer year) are computed at build time and
   updated in the browser.
 - **Open Graph images** are generated once by `npm run og` and committed to `public/og/`.

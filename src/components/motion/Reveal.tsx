@@ -47,7 +47,15 @@ export function Reveal({
         scale: scale ? 0.92 : 1,
         filter: blur ? 'blur(10px)' : 'none',
       }}
-      whileInView={{ opacity: 1, x: 0, y: 0, scale: 1, filter: 'none' }}
+      whileInView={{
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        // Drop the filter at the end so the box does not stay a separate layer.
+        transitionEnd: { filter: 'none' },
+      }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: index * 0.12 }}
     >

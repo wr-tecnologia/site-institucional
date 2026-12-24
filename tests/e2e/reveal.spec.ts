@@ -70,4 +70,40 @@ test.describe('scroll reveals', () => {
     await expect(page.locator('#services').getByRole('listitem')).toHaveCount(4)
     await expect(page.locator('#services li[data-reveal]')).toHaveCount(4)
   })
+
+  test('if the scripts fail to load, everything stays visible', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.route(/\/_next\/static\/chunks\/.*\.js$/, (route) => route.abort())
+    await page.goto(localePath('pt'))
+    const states = await page
+      .locator('[data-reveal]')
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).opacity))
+    expect(states.length).toBeGreaterThan(10)
+    for (const opacity of states) expect(opacity).toBe('1')
+  })
+
+  test('every block is revealed after scrolling through the page', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(localePath('pt'))
+    await expect(page.locator('html')).toHaveClass(/motion-ready/)
+    const height = await page.evaluate(() => document.documentElement.scrollHeight)
+    for (let y = 0; y <= height; y += 300) {
+      await page.mouse.wheel(0, 300)
+      await page.waitForTimeout(60)
+    }
+    await expect
+      .poll(
+        () =>
+          page
+            .locator('[data-reveal]')
+            .evaluateAll((els) => els.filter((el) => getComputedStyle(el).opacity !== '1').length),
+        { timeout: 5000 },
+      )
+      .toBe(0)
+    // Blurred items drop their filter once settled.
+    const filters = await page
+      .locator('[data-reveal]')
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).filter))
+    for (const filter of filters) expect(filter).toBe('none')
+  })
 })
