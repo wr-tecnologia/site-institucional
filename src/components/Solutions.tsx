@@ -5,6 +5,7 @@ import { JuntosIcon } from './JuntosIcon'
 import { JuntosPhone } from './JuntosPhone'
 import { Section } from './Section'
 import { Reveal } from './motion/Reveal'
+import { Parallax } from './motion/Parallax'
 
 /** "Our solutions": WR's own products. Juntos is the first one. */
 export function Solutions({ t }: { t: Dictionary }) {
@@ -30,8 +31,10 @@ export function Solutions({ t }: { t: Dictionary }) {
         />
 
         <div className="relative order-2 lg:order-1">
-          <Reveal scale index={1}>
-            <JuntosPhone t={t} />
+          <Reveal scale from="left" index={1}>
+            <Parallax>
+              <JuntosPhone t={t} />
+            </Parallax>
           </Reveal>
         </div>
 
@@ -53,6 +56,7 @@ export function Solutions({ t }: { t: Dictionary }) {
               <Reveal
                 as="li"
                 key={item.title}
+                from="right"
                 index={index + 1}
                 blur
                 className="border-line bg-card rounded-2xl border p-4"

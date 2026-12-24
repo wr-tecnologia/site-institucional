@@ -7,6 +7,7 @@ import { ageOn } from '@/lib/age'
 import { FounderPlaceholder } from './FounderPlaceholder'
 import { LiveAge } from './LiveAge'
 import { Reveal } from './motion/Reveal'
+import { Parallax } from './motion/Parallax'
 
 export function About({ t }: { t: Dictionary }) {
   const { founder } = site
@@ -15,27 +16,29 @@ export function About({ t }: { t: Dictionary }) {
   return (
     <section id="about" aria-labelledby="about-title" className="border-line section-band border-y">
       <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-5 py-16 md:grid-cols-[minmax(0,380px)_1fr] md:gap-14 md:px-12 md:py-22">
-        <Reveal scale className="relative mx-auto w-full max-w-[380px]">
+        <Reveal scale from="left" className="relative mx-auto w-full max-w-[380px]">
           <div
             className="bg-brand absolute -inset-3.5 rounded-[28px] opacity-20 blur-2xl"
             aria-hidden="true"
           />
-          <div className="border-line relative aspect-[380/440] overflow-hidden rounded-3xl border">
-            {founder.photo ? (
-              <Image
-                src={founder.photo}
-                alt={t.about.photoAlt}
-                fill
-                sizes="(min-width: 768px) 380px, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <FounderPlaceholder />
-            )}
-          </div>
+          <Parallax distance={30}>
+            <div className="border-line relative aspect-[380/440] overflow-hidden rounded-3xl border">
+              {founder.photo ? (
+                <Image
+                  src={founder.photo}
+                  alt={t.about.photoAlt}
+                  fill
+                  sizes="(min-width: 768px) 380px, 100vw"
+                  className="object-cover"
+                />
+              ) : (
+                <FounderPlaceholder />
+              )}
+            </div>
+          </Parallax>
         </Reveal>
 
-        <Reveal index={1}>
+        <Reveal from="right" index={1}>
           <p className="text-primary mb-3.5 font-mono text-xs tracking-[0.3em]">
             {t.about.eyebrow}
           </p>

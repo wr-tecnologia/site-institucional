@@ -455,3 +455,10 @@ html.no-js [data-reveal] {
     filter: none !important;
   }
 }
+/*
+ * Side reveals start up to 64 px outside their box: never let them widen the page. On #main, not
+ * body, because body overflow would move to the viewport, where clip acts as hidden.
+ */
+#main {
+  overflow-x: clip;
+}

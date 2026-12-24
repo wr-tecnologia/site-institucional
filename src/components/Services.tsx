@@ -20,6 +20,7 @@ export function Services({ t }: { t: Dictionary }) {
               as="li"
               key={item.id}
               index={index}
+              scale
               blur
               className="border-line bg-card rounded-[20px] border p-8 md:p-[38px]"
             >

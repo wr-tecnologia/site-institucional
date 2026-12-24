@@ -40,3 +40,8 @@ As the visitor scrolls, each block below the hero enters once with a short, soft
 - **SC-002**: With reduced motion, zero elements animate.
 - **SC-003**: With JavaScript off, zero elements stay hidden.
 - **SC-004**: Lighthouse ≥ 95 in all four categories and CLS < 0.1; the added JavaScript is measured and recorded (estimated under 25 KB gzipped; measured about 32 KB, accepted because Lighthouse stays at 95+).
+
+## Owner feedback (2026-12-24)
+
+"Too simple and too fast." Revised motion: about 0.9 s with a softer ease-out, 48 px rise, 0.12 s stagger, 25% visible to start; the founder photo and the Juntos phone slide in from the left and their text/highlights from the right (64 px); service cards also grow from 92%; the photo and the phone get a gentle scroll-linked parallax (±30–40 px) through a `Parallax` component that reduced motion and print cancel via the same `[data-reveal]` rule; `#main` clips horizontal overflow so side entries never widen the page.
+
