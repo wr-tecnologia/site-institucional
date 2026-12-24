@@ -636,3 +636,11 @@ _(Os valores de cor citados aqui eram roxos; ver a decisão 043.)_
   - Manter `infra/` aqui com Terraform: mistura o site com a infraestrutura de toda a WR.
   - Manter o passo a passo manual: era o plano de estudo (decisão 007), agora feito direto em Terraform.
 - **Consequência:** os testes da função de URL e das políticas IAM devem ser refeitos no `wr-infra`. Os headers de segurança existem em dois lugares (o script daqui e o Terraform de lá), e quem mudar um precisa mudar o outro; o comentário no script e o `docs/deploy.md` avisam isso.
+
+## 050 — Foto do fundador com luz corrigida no rosto
+
+- **Contexto:** o Wesley editou a foto de perfil para deixar o rosto mais claro ("Foto de perfil - LinkedIn - luz corrigida.jpg", 1060×1060, mesma pose e fundo da foto da decisão 044).
+- **Decisão:** a foto passou pelo mesmo script das decisões 032 e 044 (`npm run photo:founder`): corte central na proporção do quadro (380:440), 760×880, WebP sem metadados, 26,4 KB. Como a foto é quadrada, o corte tira só 60 px de cada lado (fundo e ombros); o rosto continua inteiro. A luminância média da região do rosto subiu de 79,5 para 82,6 (escala de 0 a 255). O nome do arquivo continua o mesmo, porque o site ainda não está no ar (o deploy segue pulado, sem as variáveis da AWS).
+- **Alternativas:** clarear mais a foto no próprio script (mexer na edição do Wesley sem pedir); trocar o nome do arquivo para furar cache (desnecessário antes do lançamento).
+- **Consequência:** a diferença é sutil, como na edição original. Se o Wesley quiser o rosto ainda mais claro, o ajuste deve ser feito na edição da foto, e o script roda de novo.
+

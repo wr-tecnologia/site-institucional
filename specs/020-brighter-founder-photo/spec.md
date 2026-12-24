@@ -2,7 +2,7 @@
 
 **Feature Branch**: `020-brighter-founder-photo`
 **Created**: 2026-12-24
-**Status**: Draft
+**Status**: Implemented
 **Input**: Owner: "my edited photo is in my downloads, use it instead of the current one, brighter on the face". Source: `~/Downloads/Foto de perfil - LinkedIn - luz corrigida.jpg` (1060×1060, same pose and background as the current photo, with corrected light on the face).
 
 ## User Scenarios & Testing _(mandatory)_
